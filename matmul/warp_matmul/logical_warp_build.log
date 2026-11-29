@@ -1,0 +1,67 @@
+cuda/warp_maumul/reduction_order_experiment.cu(216): warning #940-D: missing return statement at end of non-void function "previous_reduction_experiment_main"
+  }
+  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+cuda/warp_maumul/reduction_order_experiment.cu(216): warning #940-D: missing return statement at end of non-void function "previous_reduction_experiment_main"
+  }
+  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z22matmul_mmvq_lane_mergeILi1ELi4EEvPKfS1_Pfii' for 'sm_120'
+ptxas info    : Function properties for _Z22matmul_mmvq_lane_mergeILi1ELi4EEvPKfS1_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 1 barriers, 384 bytes smem
+ptxas info    : Compile time = 5.690 ms
+ptxas info    : Compiling entry function '_Z22matmul_mmvq_lane_mergeILi1ELi2EEvPKfS1_Pfii' for 'sm_120'
+ptxas info    : Function properties for _Z22matmul_mmvq_lane_mergeILi1ELi2EEvPKfS1_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 1 barriers, 128 bytes smem
+ptxas info    : Compile time = 4.920 ms
+ptxas info    : Compiling entry function '_Z17matmul_mmvq_styleILi1ELi2EEvPKfS1_Pfii' for 'sm_120'
+ptxas info    : Function properties for _Z17matmul_mmvq_styleILi1ELi2EEvPKfS1_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 1 barriers, 8 bytes smem
+ptxas info    : Compile time = 4.793 ms
+ptxas info    : Compiling entry function '_Z17matmul_mmvq_styleILi5ELi4EEvPKfS1_Pfii' for 'sm_120'
+ptxas info    : Function properties for _Z17matmul_mmvq_styleILi5ELi4EEvPKfS1_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 160 bytes smem
+ptxas info    : Compile time = 7.782 ms
+ptxas info    : Compiling entry function '_Z17matmul_mmvq_styleILi5ELi2EEvPKfS1_Pfii' for 'sm_120'
+ptxas info    : Function properties for _Z17matmul_mmvq_styleILi5ELi2EEvPKfS1_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 80 bytes smem
+ptxas info    : Compile time = 7.334 ms
+ptxas info    : Compiling entry function '_Z17matmul_mmvq_styleILi1ELi4EEvPKfS1_Pfii' for 'sm_120'
+ptxas info    : Function properties for _Z17matmul_mmvq_styleILi1ELi4EEvPKfS1_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 1 barriers, 16 bytes smem
+ptxas info    : Compile time = 4.676 ms
+ptxas info    : Compiling entry function '_Z22matmul_mmvq_lane_mergeILi5ELi2EEvPKfS1_Pfii' for 'sm_120'
+ptxas info    : Function properties for _Z22matmul_mmvq_lane_mergeILi5ELi2EEvPKfS1_Pfii
+    40 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 40 bytes cumulative stack size, 1280 bytes smem
+ptxas info    : Compile time = 7.715 ms
+ptxas info    : Compiling entry function '_Z22matmul_mmvq_lane_mergeILi5ELi4EEvPKfS1_Pfii' for 'sm_120'
+ptxas info    : Function properties for _Z22matmul_mmvq_lane_mergeILi5ELi4EEvPKfS1_Pfii
+    40 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 40 bytes cumulative stack size, 3840 bytes smem
+ptxas info    : Compile time = 8.381 ms
+ptxas info    : Compiling entry function '_Z20matmul_mmvq_logical4ILi5EEvPKfS1_Pfii' for 'sm_120'
+ptxas info    : Function properties for _Z20matmul_mmvq_logical4ILi5EEvPKfS1_Pfii
+    80 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 80 bytes cumulative stack size, 3840 bytes smem
+ptxas info    : Compile time = 12.397 ms
+ptxas info    : Compiling entry function '_Z12MatMulKernelPKfS0_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _Z12MatMulKernelPKfS0_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers
+ptxas info    : Compile time = 3.309 ms
+cuda/warp_maumul/reduction_order_experiment.cu: In function ‘int previous_reduction_experiment_main()’:
+cuda/warp_maumul/reduction_order_experiment.cu:216:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  216 | }
+      | ^

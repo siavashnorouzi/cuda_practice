@@ -1,0 +1,35 @@
+device: NVIDIA GeForce RTX 5090  (sm_120)  iters=100 warmup=10 tol=2.0e-02
+
+[sq2048     ]  2048 x  2048 x  2048
+  cuBLASLt           0.091 ms    188.18 TFLOP/s   (reference)
+  naive_simt         2.514 ms      6.83 TFLOP/s      3.6% of cuBLAS   [PASS rel_fro=3.94e-05]
+  shmem_simt         2.842 ms      6.05 TFLOP/s      3.2% of cuBLAS   [PASS rel_fro=3.94e-05]
+  simt_tiled         0.394 ms     43.66 TFLOP/s     23.2% of cuBLAS   [PASS rel_fro=3.94e-05]
+
+[sq4096     ]  4096 x  4096 x  4096
+  cuBLASLt           0.651 ms    211.07 TFLOP/s   (reference)
+  naive_simt        18.715 ms      7.34 TFLOP/s      3.5% of cuBLAS   [PASS rel_fro=5.57e-05]
+  shmem_simt        20.189 ms      6.81 TFLOP/s      3.2% of cuBLAS   [PASS rel_fro=5.57e-05]
+  simt_tiled         2.715 ms     50.62 TFLOP/s     24.0% of cuBLAS   [PASS rel_fro=5.57e-05]
+
+
+
+
+
+
+device: Orin  (sm_87)  iters=100 warmup=10 tol=2.0e-02
+
+[sq2048     ]  2048 x  2048 x  2048
+  cuBLASLt           2.362 ms      7.27 TFLOP/s   (reference)
+  naive_simt       120.117 ms      0.14 TFLOP/s      2.0% of cuBLAS   [PASS rel_fro=4.63e-05]
+  shmem_simt       104.360 ms      0.16 TFLOP/s      2.3% of cuBLAS   [PASS rel_fro=4.63e-05]
+  simt_tiled        14.769 ms      1.16 TFLOP/s     16.0% of cuBLAS   [PASS rel_fro=4.63e-05]
+
+[sq4096     ]  4096 x  4096 x  4096
+  cuBLASLt          15.740 ms      8.73 TFLOP/s   (reference)
+  naive_simt       993.284 ms      0.14 TFLOP/s      1.6% of cuBLAS   [PASS rel_fro=6.52e-05]
+  shmem_simt       856.223 ms      0.16 TFLOP/s      1.8% of cuBLAS   [PASS rel_fro=6.52e-05]
+  simt_tiled       114.083 ms      1.20 TFLOP/s     13.8% of cuBLAS   [PASS rel_fro=6.52e-05]
+
+[sq8192     ]  8192 x  8192 x  8192
+  cuBLASLt         125.557 ms      8.76 TFLOP/s   (reference)  

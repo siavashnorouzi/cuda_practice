@@ -1,0 +1,1290 @@
+GPU: NVIDIA GeForce RTX 5090 SM 120
+Relative error: abs(serial-batch)/max(abs(serial),abs(batch)); both zero => 0.
+CPU tolerance: abs(error) <= 1e-6 + 2e-6 * sum(abs(A*B)), double products/sums.
+RESULT,config,M,K,seed,pattern,mismatches,elements,max_abs,max_rel,max_ulp,cpu_serial_fail,cpu_batch_fail,cpu_serial_max_abs,cpu_batch_max_abs
+MISMATCH original M=1 K=1024 seed=1 pattern=random (0,0) serial=-4.87714481 batch=-4.87714386 bits=0xc09c1192/0xc09c1190 ulp=2
+MISMATCH original M=1 K=1024 seed=1 pattern=random (0,1) serial=-1.83043385 batch=-1.83043289 bits=0xbfea4ba8/0xbfea4ba0 ulp=8
+MISMATCH original M=1 K=1024 seed=1 pattern=random (0,3) serial=-8.17532063 batch=-8.17532158 bits=0xc102ce1d/0xc102ce1e ulp=1
+MISMATCH original M=1 K=1024 seed=1 pattern=random (0,4) serial=9.34971237 batch=9.34971046 bits=0x4115986c/0x4115986a ulp=2
+RESULT,original,1,1024,1,random,4,5,1.90734863281e-06,5.21009988282e-07,8,0,0,1.40675302873e-06,8.87490813284e-07
+RESULT,forced4,1,1024,1,random,0,5,0,0,0,0,0,1.40675302873e-06,1.40675302873e-06
+RESULT,forced2,1,1024,1,random,0,5,0,0,0,0,0,8.87490813284e-07,8.87490813284e-07
+MISMATCH original M=1 K=1024 seed=1 pattern=cancellation (0,0) serial=-0.00465220213 batch=-0.00465202332 bits=0xbb987180/0xbb987000 ulp=384
+MISMATCH original M=1 K=1024 seed=1 pattern=cancellation (0,1) serial=-0.00124871731 batch=-0.00124931335 bits=0xbaa3ac00/0xbaa3c000 ulp=5120
+MISMATCH original M=1 K=1024 seed=1 pattern=cancellation (0,2) serial=-0.00494885445 batch=-0.00494861603 bits=0xbba22a00/0xbba22800 ulp=512
+MISMATCH original M=1 K=1024 seed=1 pattern=cancellation (0,3) serial=0.00234150887 batch=0.00234031677 bits=0x3b197400/0x3b196000 ulp=5120
+MISMATCH original M=1 K=1024 seed=1 pattern=cancellation (0,4) serial=-0.00401210785 batch=-0.00401496887 bits=0xbb837800/0xbb839000 ulp=6144
+RESULT,original,1,1024,1,cancellation,5,5,2.86102294922e-06,0.000712589073634,6144,0,0,1.64789030144e-06,1.63192611635e-06
+RESULT,forced4,1,1024,1,cancellation,0,5,0,0,0,0,0,1.64789030144e-06,1.64789030144e-06
+RESULT,forced2,1,1024,1,cancellation,0,5,0,0,0,0,0,1.63192611635e-06,1.63192611635e-06
+MISMATCH original M=1 K=1024 seed=1234 pattern=random (0,2) serial=2.15130329 batch=2.1513021 bits=0x4009aef4/0x4009aeef ulp=5
+MISMATCH original M=1 K=1024 seed=1234 pattern=random (0,4) serial=-1.07518148 batch=-1.0751822 bits=0xbf899f8c/0xbf899f92 ulp=6
+RESULT,original,1,1024,1234,random,2,5,1.19209289551e-06,6.65241423874e-07,6,0,0,1.73193657815e-06,1.73193657815e-06
+RESULT,forced4,1,1024,1234,random,0,5,0,0,0,0,0,1.73193657815e-06,1.73193657815e-06
+RESULT,forced2,1,1024,1234,random,0,5,0,0,0,0,0,1.73193657815e-06,1.73193657815e-06
+MISMATCH original M=1 K=1024 seed=1234 pattern=cancellation (0,0) serial=-0.00172680616 batch=-0.00172781944 bits=0xbae25600/0xbae27800 ulp=8704
+MISMATCH original M=1 K=1024 seed=1234 pattern=cancellation (0,1) serial=-0.000326216221 batch=-0.000327825546 bits=0xb9ab0800/0xb9abe000 ulp=55296
+MISMATCH original M=1 K=1024 seed=1234 pattern=cancellation (0,2) serial=-0.000552177429 batch=-0.000554084778 bits=0xba10c000/0xba114000 ulp=32768
+MISMATCH original M=1 K=1024 seed=1234 pattern=cancellation (0,3) serial=-0.00032377243 batch=-0.000325202942 bits=0xb9a9c000/0xb9aa8000 ulp=49152
+MISMATCH original M=1 K=1024 seed=1234 pattern=cancellation (0,4) serial=-0.00105690956 batch=-0.00105667114 bits=0xba8a8800/0xba8a8000 ulp=2048
+RESULT,original,1,1024,1234,cancellation,5,5,1.90734863281e-06,0.00490909090909,55296,0,0,7.91235713615e-07,1.61616354588e-06
+RESULT,forced4,1,1024,1234,cancellation,0,5,0,0,0,0,0,7.91235713615e-07,7.91235713615e-07
+RESULT,forced2,1,1024,1234,cancellation,0,5,0,0,0,0,0,1.61616354588e-06,1.61616354588e-06
+MISMATCH original M=1 K=1024 seed=8675309 pattern=random (0,0) serial=6.98150253 batch=6.98150349 bits=0x40df6878/0x40df687a ulp=2
+MISMATCH original M=1 K=1024 seed=8675309 pattern=random (0,1) serial=0.0863518715 batch=0.0863516331 bits=0x3db0d940/0x3db0d920 ulp=32
+MISMATCH original M=1 K=1024 seed=8675309 pattern=random (0,2) serial=-5.74291325 batch=-5.74291229 bits=0xc0b7c5f2/0xc0b7c5f0 ulp=2
+RESULT,original,1,1024,8675309,random,3,5,9.53674316406e-07,2.76101229755e-06,32,0,0,9.07150251805e-07,5.55755164555e-07
+RESULT,forced4,1,1024,8675309,random,0,5,0,0,0,0,0,9.07150251805e-07,9.07150251805e-07
+RESULT,forced2,1,1024,8675309,random,0,5,0,0,0,0,0,5.55755164555e-07,5.55755164555e-07
+MISMATCH original M=1 K=1024 seed=8675309 pattern=cancellation (0,0) serial=-0.00316047668 batch=-0.00315952301 bits=0xbb4f2000/0xbb4f1000 ulp=4096
+MISMATCH original M=1 K=1024 seed=8675309 pattern=cancellation (0,1) serial=0.00122475624 batch=0.00122499466 bits=0x3aa08800/0x3aa09000 ulp=2048
+MISMATCH original M=1 K=1024 seed=8675309 pattern=cancellation (0,2) serial=0.00269699097 batch=0.00269985199 bits=0x3b30c000/0x3b30f000 ulp=12288
+MISMATCH original M=1 K=1024 seed=8675309 pattern=cancellation (0,3) serial=-0.00156855583 batch=-0.00156831741 bits=0xbacd9800/0xbacd9000 ulp=2048
+MISMATCH original M=1 K=1024 seed=8675309 pattern=cancellation (0,4) serial=-0.000362575054 batch=-0.000360965729 bits=0xb9be1800/0xb9bd4000 ulp=55296
+RESULT,original,1,1024,8675309,cancellation,5,5,2.86102294922e-06,0.00443859937531,55296,0,0,1.57454965921e-06,1.28647329001e-06
+RESULT,forced4,1,1024,8675309,cancellation,0,5,0,0,0,0,0,1.57454965921e-06,1.57454965921e-06
+RESULT,forced2,1,1024,8675309,cancellation,0,5,0,0,0,0,0,1.28647329001e-06,1.28647329001e-06
+MISMATCH original M=1 K=4096 seed=1 pattern=random (0,0) serial=7.62738514 batch=7.62738991 bits=0x40f4138a/0x40f41394 ulp=10
+MISMATCH original M=1 K=4096 seed=1 pattern=random (0,2) serial=-12.1014423 batch=-12.1014433 bits=0xc1419f82/0xc1419f83 ulp=1
+MISMATCH original M=1 K=4096 seed=1 pattern=random (0,4) serial=10.6225882 batch=10.622591 bits=0x4129f61f/0x4129f622 ulp=3
+RESULT,original,1,4096,1,random,3,5,4.76837158203e-06,6.2516426191e-07,10,0,0,3.17531079475e-06,3.17531079475e-06
+RESULT,forced4,1,4096,1,random,0,5,0,0,0,0,0,3.17531079475e-06,3.17531079475e-06
+RESULT,forced2,1,4096,1,random,0,5,0,0,0,0,0,3.17531079475e-06,3.17531079475e-06
+MISMATCH original M=1 K=4096 seed=1 pattern=cancellation (0,0) serial=0.00722277164 batch=0.0072259903 bits=0x3becad00/0x3becc800 ulp=6912
+MISMATCH original M=1 K=4096 seed=1 pattern=cancellation (0,2) serial=0.000357627869 batch=0.000361084938 bits=0x39bb8000/0x39bd5000 ulp=118784
+MISMATCH original M=1 K=4096 seed=1 pattern=cancellation (0,3) serial=-0.00061917305 batch=-0.000615119934 bits=0xba225000/0xba214000 ulp=69632
+MISMATCH original M=1 K=4096 seed=1 pattern=cancellation (0,4) serial=-6.77108765e-05 batch=-7.05718994e-05 bits=0xb88e0000/0xb8940000 ulp=393216
+RESULT,original,1,4096,1,cancellation,4,5,4.05311584473e-06,0.0405405405405,393216,0,0,4.82742290919e-06,3.61283870043e-06
+RESULT,forced4,1,4096,1,cancellation,0,5,0,0,0,0,0,4.82742290919e-06,4.82742290919e-06
+RESULT,forced2,1,4096,1,cancellation,0,5,0,0,0,0,0,3.61283870043e-06,3.61283870043e-06
+MISMATCH original M=1 K=4096 seed=1234 pattern=random (0,0) serial=-3.91335058 batch=-3.91334867 bits=0xc07a7456/0xc07a744e ulp=8
+MISMATCH original M=1 K=4096 seed=1234 pattern=random (0,1) serial=34.1438026 batch=34.1437988 bits=0x42089341/0x42089340 ulp=1
+MISMATCH original M=1 K=4096 seed=1234 pattern=random (0,2) serial=-27.4361362 batch=-27.4361305 bits=0xc1db7d35/0xc1db7d32 ulp=3
+MISMATCH original M=1 K=4096 seed=1234 pattern=random (0,4) serial=-10.4727631 batch=-10.4727621 bits=0xc1279070/0xc127906f ulp=1
+RESULT,original,1,4096,1234,random,4,5,5.72204589844e-06,4.87395287692e-07,8,0,0,2.59775238476e-06,6.08772805322e-06
+RESULT,forced4,1,4096,1234,random,0,5,0,0,0,0,0,2.59775238476e-06,2.59775238476e-06
+RESULT,forced2,1,4096,1234,random,0,5,0,0,0,0,0,6.08772805322e-06,6.08772805322e-06
+MISMATCH original M=1 K=4096 seed=1234 pattern=cancellation (0,0) serial=0.00247359276 batch=0.00247192383 bits=0x3b221c00/0x3b220000 ulp=7168
+MISMATCH original M=1 K=4096 seed=1234 pattern=cancellation (0,1) serial=0.00303769112 batch=0.00303983688 bits=0x3b471400/0x3b473800 ulp=9216
+MISMATCH original M=1 K=4096 seed=1234 pattern=cancellation (0,2) serial=0.00462865829 batch=0.00463056564 bits=0x3b97ac00/0x3b97bc00 ulp=4096
+MISMATCH original M=1 K=4096 seed=1234 pattern=cancellation (0,3) serial=-0.00337290764 batch=-0.00337672234 bits=0xbb5d0c00/0xbb5d4c00 ulp=16384
+MISMATCH original M=1 K=4096 seed=1234 pattern=cancellation (0,4) serial=0.00226593018 batch=0.0022649765 bits=0x3b148000/0x3b147000 ulp=4096
+RESULT,original,1,4096,1234,cancellation,5,5,3.81469726562e-06,0.00112970415872,16384,0,0,6.05626871164e-06,3.91050149973e-06
+RESULT,forced4,1,4096,1234,cancellation,0,5,0,0,0,0,0,6.05626871164e-06,6.05626871164e-06
+RESULT,forced2,1,4096,1234,cancellation,0,5,0,0,0,0,0,3.91050149973e-06,3.91050149973e-06
+MISMATCH original M=1 K=4096 seed=8675309 pattern=random (0,0) serial=-26.638649 batch=-26.6386452 bits=0xc1d51bf4/0xc1d51bf2 ulp=2
+MISMATCH original M=1 K=4096 seed=8675309 pattern=random (0,1) serial=-31.0528374 batch=-31.0528412 bits=0xc1f86c36/0xc1f86c38 ulp=2
+MISMATCH original M=1 K=4096 seed=8675309 pattern=random (0,2) serial=-5.97978306 batch=-5.9797821 bits=0xc0bf5a62/0xc0bf5a60 ulp=2
+MISMATCH original M=1 K=4096 seed=8675309 pattern=random (0,3) serial=-36.0068855 batch=-36.0068893 bits=0xc210070d/0xc210070e ulp=1
+MISMATCH original M=1 K=4096 seed=8675309 pattern=random (0,4) serial=-20.1992569 batch=-20.1992531 bits=0xc1a19814/0xc1a19812 ulp=2
+RESULT,original,1,4096,8675309,random,5,5,3.81469726562e-06,1.88853346689e-07,2,0,0,5.62339847932e-06,5.80052501675e-06
+RESULT,forced4,1,4096,8675309,random,0,5,0,0,0,0,0,5.62339847932e-06,5.62339847932e-06
+RESULT,forced2,1,4096,8675309,random,0,5,0,0,0,0,0,5.80052501675e-06,5.80052501675e-06
+MISMATCH original M=1 K=4096 seed=8675309 pattern=cancellation (0,0) serial=0.00564599037 batch=0.00564527512 bits=0x3bb90200/0x3bb8fc00 ulp=1536
+MISMATCH original M=1 K=4096 seed=8675309 pattern=cancellation (0,1) serial=-0.00683784485 batch=-0.00683760643 bits=0xbbe01000/0xbbe00e00 ulp=512
+MISMATCH original M=1 K=4096 seed=8675309 pattern=cancellation (0,2) serial=-0.00104689598 batch=-0.0010509491 bits=0xba893800/0xba89c000 ulp=34816
+MISMATCH original M=1 K=4096 seed=8675309 pattern=cancellation (0,3) serial=0.00243377686 batch=0.00242900848 bits=0x3b1f8000/0x3b1f3000 ulp=20480
+MISMATCH original M=1 K=4096 seed=8675309 pattern=cancellation (0,4) serial=-0.00379371643 batch=-0.00379514694 bits=0xbb78a000/0xbb78b800 ulp=6144
+RESULT,original,1,4096,8675309,cancellation,5,5,4.76837158203e-06,0.00385662431942,34816,0,0,2.65227386387e-06,4.23910078595e-06
+RESULT,forced4,1,4096,8675309,cancellation,0,5,0,0,0,0,0,2.65227386387e-06,2.65227386387e-06
+RESULT,forced2,1,4096,8675309,cancellation,0,5,0,0,0,0,0,4.23910078595e-06,4.23910078595e-06
+MISMATCH original M=1 K=16384 seed=1 pattern=random (0,0) serial=-12.1874523 batch=-12.1874504 bits=0xc142ffce/0xc142ffcc ulp=2
+MISMATCH original M=1 K=16384 seed=1 pattern=random (0,2) serial=14.4189692 batch=14.4189491 bits=0x4166b419/0x4166b404 ulp=21
+MISMATCH original M=1 K=16384 seed=1 pattern=random (0,3) serial=1.20627928 batch=1.20627689 bits=0x3f9a675c/0x3f9a6748 ulp=20
+MISMATCH original M=1 K=16384 seed=1 pattern=random (0,4) serial=4.89168692 batch=4.89168215 bits=0x409c88b3/0x409c88a9 ulp=10
+RESULT,original,1,16384,1,random,4,5,2.00271606445e-05,1.97647910802e-06,21,0,0,2.42188987016e-05,2.23115500688e-05
+RESULT,forced4,1,16384,1,random,0,5,0,0,0,0,0,2.42188987016e-05,2.42188987016e-05
+RESULT,forced2,1,16384,1,random,0,5,0,0,0,0,0,2.23115500688e-05,2.23115500688e-05
+MISMATCH original M=1 K=16384 seed=1 pattern=cancellation (0,0) serial=-0.00162315369 batch=-0.00162029266 bits=0xbad4c000/0xbad46000 ulp=24576
+MISMATCH original M=1 K=16384 seed=1 pattern=cancellation (0,1) serial=-0.0134994984 batch=-0.0135002136 bits=0xbc5d2d00/0xbc5d3000 ulp=768
+MISMATCH original M=1 K=16384 seed=1 pattern=cancellation (0,2) serial=5.53131104e-05 batch=2.47955322e-05 bits=0x38680000/0x37d00000 ulp=9961472
+MISMATCH original M=1 K=16384 seed=1 pattern=cancellation (0,3) serial=0.0038151741 batch=0.00381135941 bits=0x3b7a0800/0x3b79c800 ulp=16384
+MISMATCH original M=1 K=16384 seed=1 pattern=cancellation (0,4) serial=-0.00496530533 batch=-0.00496244431 bits=0xbba2b400/0xbba29c00 ulp=6144
+RESULT,original,1,16384,1,cancellation,5,5,3.0517578125e-05,0.551724137931,9961472,0,0,6.81949158954e-06,3.73362202113e-05
+RESULT,forced4,1,16384,1,cancellation,0,5,0,0,0,0,0,6.81949158954e-06,6.81949158954e-06
+RESULT,forced2,1,16384,1,cancellation,0,5,0,0,0,0,0,3.73362202113e-05,3.73362202113e-05
+MISMATCH original M=1 K=16384 seed=1234 pattern=random (0,0) serial=25.0890331 batch=25.0890312 bits=0x41c8b657/0x41c8b656 ulp=1
+MISMATCH original M=1 K=16384 seed=1234 pattern=random (0,1) serial=9.43539047 batch=9.43540573 bits=0x4116f75c/0x4116f76c ulp=16
+MISMATCH original M=1 K=16384 seed=1234 pattern=random (0,2) serial=90.7251816 batch=90.725174 bits=0x42b5734b/0x42b5734a ulp=1
+MISMATCH original M=1 K=16384 seed=1234 pattern=random (0,3) serial=-44.3976212 batch=-44.3976059 bits=0xc231972a/0xc2319726 ulp=4
+MISMATCH original M=1 K=16384 seed=1234 pattern=random (0,4) serial=-16.7777233 batch=-16.7777386 bits=0xc18638c7/0xc18638cf ulp=8
+RESULT,original,1,16384,1234,random,5,5,1.52587890625e-05,1.6171841993e-06,16,0,0,7.78208898566e-06,1.83286198592e-05
+RESULT,forced4,1,16384,1234,random,0,5,0,0,0,0,0,7.78208898566e-06,7.78208898566e-06
+RESULT,forced2,1,16384,1234,random,0,5,0,0,0,0,0,1.83286198592e-05,1.83286198592e-05
+MISMATCH original M=1 K=16384 seed=1234 pattern=cancellation (0,0) serial=-0.00381970406 batch=-0.00381088257 bits=0xbb7a5400/0xbb79c000 ulp=37888
+MISMATCH original M=1 K=16384 seed=1234 pattern=cancellation (0,1) serial=-0.000302314758 batch=-0.000297546387 bits=0xb99e8000/0xb99c0000 ulp=163840
+MISMATCH original M=1 K=16384 seed=1234 pattern=cancellation (0,2) serial=0.00236129761 batch=0.00237751007 bits=0x3b1ac000/0x3b1bd000 ulp=69632
+MISMATCH original M=1 K=16384 seed=1234 pattern=cancellation (0,3) serial=-0.0101072788 batch=-0.0101108551 bits=0xbc259900/0xbc25a800 ulp=3840
+MISMATCH original M=1 K=16384 seed=1234 pattern=cancellation (0,4) serial=-0.00206279755 batch=-0.0020813942 bits=0xbb073000/0xbb086800 ulp=79872
+RESULT,original,1,16384,1234,cancellation,5,5,1.85966491699e-05,0.0157728706625,163840,0,0,9.18969467945e-06,1.39580662615e-05
+RESULT,forced4,1,16384,1234,cancellation,0,5,0,0,0,0,0,9.18969467945e-06,9.18969467945e-06
+RESULT,forced2,1,16384,1234,cancellation,0,5,0,0,0,0,0,1.39580662615e-05,1.39580662615e-05
+MISMATCH original M=1 K=16384 seed=8675309 pattern=random (0,0) serial=-24.296196 batch=-24.2962112 bits=0xc1c25e9c/0xc1c25ea4 ulp=8
+MISMATCH original M=1 K=16384 seed=8675309 pattern=random (0,1) serial=12.236619 batch=12.236618 bits=0x4143c931/0x4143c930 ulp=1
+MISMATCH original M=1 K=16384 seed=8675309 pattern=random (0,2) serial=-2.03690338 batch=-2.03689861 bits=0xc0025ca0/0xc0025c8c ulp=20
+MISMATCH original M=1 K=16384 seed=8675309 pattern=random (0,3) serial=4.48224449 batch=4.48223686 bits=0x408f6e8c/0x408f6e7c ulp=16
+RESULT,original,1,16384,8675309,random,4,5,1.52587890625e-05,2.34099055738e-06,20,0,0,1.95198505963e-05,7.92031252672e-06
+RESULT,forced4,1,16384,8675309,random,0,5,0,0,0,0,0,1.95198505963e-05,1.95198505963e-05
+RESULT,forced2,1,16384,8675309,random,0,5,0,0,0,0,0,7.92031252672e-06,7.92031252672e-06
+MISMATCH original M=1 K=16384 seed=8675309 pattern=cancellation (0,0) serial=-0.00661206245 batch=-0.00660800934 bits=0xbbd8aa00/0xbbd88800 ulp=8704
+MISMATCH original M=1 K=16384 seed=8675309 pattern=cancellation (0,1) serial=-0.00781297684 batch=-0.00778865814 bits=0xbc000200/0xbbff3800 ulp=51712
+MISMATCH original M=1 K=16384 seed=8675309 pattern=cancellation (0,2) serial=0.00944900513 batch=0.00945663452 bits=0x3c1ad000/0x3c1af000 ulp=8192
+MISMATCH original M=1 K=16384 seed=8675309 pattern=cancellation (0,3) serial=0.00443458557 batch=0.00441932678 bits=0x3b915000/0x3b90d000 ulp=32768
+MISMATCH original M=1 K=16384 seed=8675309 pattern=cancellation (0,4) serial=-0.00623655319 batch=-0.00623083115 bits=0xbbcc5c00/0xbbcc2c00 ulp=12288
+RESULT,original,1,16384,8675309,cancellation,5,5,2.43186950684e-05,0.00344086021505,51712,0,0,1.49293854745e-05,1.27418863023e-05
+RESULT,forced4,1,16384,8675309,cancellation,0,5,0,0,0,0,0,1.49293854745e-05,1.49293854745e-05
+RESULT,forced2,1,16384,8675309,cancellation,0,5,0,0,0,0,0,1.27418863023e-05,1.27418863023e-05
+MISMATCH original M=2 K=1024 seed=1 pattern=random (0,0) serial=-23.7305889 batch=-23.730587 bits=0xc1bdd83f/0xc1bdd83e ulp=1
+MISMATCH original M=2 K=1024 seed=1 pattern=random (0,2) serial=13.3989191 batch=13.3989201 bits=0x415661f9/0x415661fa ulp=1
+MISMATCH original M=2 K=1024 seed=1 pattern=random (0,3) serial=-6.5921669 batch=-6.59216595 bits=0xc0d2f308/0xc0d2f306 ulp=2
+MISMATCH original M=2 K=1024 seed=1 pattern=random (0,4) serial=8.94760036 batch=8.94759846 bits=0x410f295f/0x410f295d ulp=2
+MISMATCH original M=2 K=1024 seed=1 pattern=random (1,0) serial=3.21198559 batch=3.21198463 bits=0x404d912c/0x404d9128 ulp=4
+MISMATCH original M=2 K=1024 seed=1 pattern=random (1,1) serial=1.62728548 batch=1.62728584 bits=0x3fd04ae4/0x3fd04ae7 ulp=3
+MISMATCH original M=2 K=1024 seed=1 pattern=random (1,2) serial=4.31939793 batch=4.31939983 bits=0x408a3882/0x408a3886 ulp=4
+MISMATCH original M=2 K=1024 seed=1 pattern=random (1,3) serial=15.2914724 batch=15.2914734 bits=0x4174a9df/0x4174a9e0 ulp=1
+MISMATCH original M=2 K=1024 seed=1 pattern=random (1,4) serial=2.15092468 batch=2.15092564 bits=0x4009a8c0/0x4009a8c4 ulp=4
+RESULT,original,2,1024,1,random,9,10,1.90734863281e-06,4.4337856238e-07,4,0,0,2.50507346777e-06,1.62165879658e-06
+RESULT,forced4,2,1024,1,random,0,10,0,0,0,0,0,2.50507346777e-06,2.50507346777e-06
+RESULT,forced2,2,1024,1,random,0,10,0,0,0,0,0,1.62165879658e-06,1.62165879658e-06
+MISMATCH original M=2 K=1024 seed=1 pattern=cancellation (0,0) serial=-0.00176334381 batch=-0.00176429749 bits=0xbae72000/0xbae74000 ulp=8192
+MISMATCH original M=2 K=1024 seed=1 pattern=cancellation (0,1) serial=0.00222045183 batch=0.00222122669 bits=0x3b118500/0x3b119200 ulp=3328
+MISMATCH original M=2 K=1024 seed=1 pattern=cancellation (0,2) serial=-0.00111794472 batch=-0.00111722946 bits=0xba928800/0xba927000 ulp=6144
+MISMATCH original M=2 K=1024 seed=1 pattern=cancellation (0,3) serial=0.000928580761 batch=0.000929236412 bits=0x3a736c00/0x3a739800 ulp=11264
+MISMATCH original M=2 K=1024 seed=1 pattern=cancellation (0,4) serial=0.000694990158 batch=0.000694274902 bits=0x3a363000/0x3a360000 ulp=12288
+MISMATCH original M=2 K=1024 seed=1 pattern=cancellation (1,0) serial=8.42809677e-05 batch=8.39233398e-05 bits=0x38b0c000/0x38b00000 ulp=49152
+MISMATCH original M=2 K=1024 seed=1 pattern=cancellation (1,1) serial=-0.00154569745 batch=-0.00154709816 bits=0xbaca9900/0xbacac800 ulp=12032
+MISMATCH original M=2 K=1024 seed=1 pattern=cancellation (1,2) serial=0.000722885132 batch=0.000724315643 bits=0x3a3d8000/0x3a3de000 ulp=24576
+MISMATCH original M=2 K=1024 seed=1 pattern=cancellation (1,3) serial=-0.00170275569 batch=-0.00170516968 bits=0xbadf2f00/0xbadf8000 ulp=20736
+MISMATCH original M=2 K=1024 seed=1 pattern=cancellation (1,4) serial=0.00167739391 batch=0.00167906284 bits=0x3adbdc00/0x3adc1400 ulp=14336
+RESULT,original,2,1024,1,cancellation,10,10,2.4139881134e-06,0.004243281471,49152,0,0,1.73026018974e-06,1.49072277988e-06
+RESULT,forced4,2,1024,1,cancellation,0,10,0,0,0,0,0,1.73026018974e-06,1.73026018974e-06
+RESULT,forced2,2,1024,1,cancellation,0,10,0,0,0,0,0,1.49072277988e-06,1.49072277988e-06
+MISMATCH original M=2 K=1024 seed=1234 pattern=random (0,1) serial=-14.1417131 batch=-14.1417122 bits=0xc1624475/0xc1624474 ulp=1
+MISMATCH original M=2 K=1024 seed=1234 pattern=random (0,2) serial=4.58184433 batch=4.5818429 bits=0x40929e78/0x40929e75 ulp=3
+MISMATCH original M=2 K=1024 seed=1234 pattern=random (0,3) serial=10.4871359 batch=10.4871349 bits=0x4127cb4f/0x4127cb4e ulp=1
+MISMATCH original M=2 K=1024 seed=1234 pattern=random (0,4) serial=-0.753257513 batch=-0.753257751 bits=0xbf40d57c/0xbf40d580 ulp=4
+MISMATCH original M=2 K=1024 seed=1234 pattern=random (1,1) serial=-6.68430662 batch=-6.68430519 bits=0xc0d5e5d7/0xc0d5e5d4 ulp=3
+MISMATCH original M=2 K=1024 seed=1234 pattern=random (1,2) serial=-2.64219236 batch=-2.64219332 bits=0xc02919ae/0xc02919b2 ulp=4
+MISMATCH original M=2 K=1024 seed=1234 pattern=random (1,3) serial=3.71454453 batch=3.71454406 bits=0x406dbb19/0x406dbb17 ulp=2
+MISMATCH original M=2 K=1024 seed=1234 pattern=random (1,4) serial=-14.9466553 batch=-14.9466534 bits=0xc16f2580/0xc16f257e ulp=2
+RESULT,original,2,1024,1234,random,8,10,1.90734863281e-06,3.6094040134e-07,4,0,0,1.81762017348e-06,1.81762017348e-06
+RESULT,forced4,2,1024,1234,random,0,10,0,0,0,0,0,1.81762017348e-06,1.81762017348e-06
+RESULT,forced2,2,1024,1234,random,0,10,0,0,0,0,0,1.81762017348e-06,1.81762017348e-06
+MISMATCH original M=2 K=1024 seed=1234 pattern=cancellation (0,1) serial=0.00258827209 batch=0.00258779526 bits=0x3b29a000/0x3b299800 ulp=2048
+MISMATCH original M=2 K=1024 seed=1234 pattern=cancellation (0,2) serial=-0.00167715549 batch=-0.00167965889 bits=0xbadbd400/0xbadc2800 ulp=21504
+MISMATCH original M=2 K=1024 seed=1234 pattern=cancellation (0,3) serial=-0.00198221207 batch=-0.00198328495 bits=0xbb01e800/0xbb01fa00 ulp=4608
+MISMATCH original M=2 K=1024 seed=1234 pattern=cancellation (0,4) serial=-0.000668525696 batch=-0.00066947937 bits=0xba2f4000/0xba2f8000 ulp=16384
+MISMATCH original M=2 K=1024 seed=1234 pattern=cancellation (1,0) serial=0.0019338131 batch=0.00193405151 bits=0x3afd7800/0x3afd8000 ulp=2048
+MISMATCH original M=2 K=1024 seed=1234 pattern=cancellation (1,1) serial=-0.000242114067 batch=-0.000242471695 bits=0xb97de000/0xb97e4000 ulp=24576
+MISMATCH original M=2 K=1024 seed=1234 pattern=cancellation (1,2) serial=-0.000805616379 batch=-0.000808477402 bits=0xba533000/0xba53f000 ulp=49152
+MISMATCH original M=2 K=1024 seed=1234 pattern=cancellation (1,3) serial=7.1644783e-05 batch=7.00205564e-05 bits=0x38964000/0x3892d800 ulp=223232
+MISMATCH original M=2 K=1024 seed=1234 pattern=cancellation (1,4) serial=-0.0003708601 batch=-0.000367164612 bits=0xb9c27000/0xb9c08000 ulp=126976
+RESULT,original,2,1024,1234,cancellation,9,10,3.69548797607e-06,0.0226705490849,223232,0,0,1.34055492396e-06,3.24554171516e-06
+RESULT,forced4,2,1024,1234,cancellation,0,10,0,0,0,0,0,1.34055492396e-06,1.34055492396e-06
+RESULT,forced2,2,1024,1234,cancellation,0,10,0,0,0,0,0,3.24554171516e-06,3.24554171516e-06
+MISMATCH original M=2 K=1024 seed=8675309 pattern=random (0,0) serial=1.22164774 batch=1.22164845 bits=0x3f9c5ef4/0x3f9c5efa ulp=6
+MISMATCH original M=2 K=1024 seed=8675309 pattern=random (0,1) serial=-4.07158566 batch=-4.07158613 bits=0xc0824a6e/0xc0824a6f ulp=1
+MISMATCH original M=2 K=1024 seed=8675309 pattern=random (1,0) serial=2.76111627 batch=2.76111698 bits=0x4030b621/0x4030b624 ulp=3
+MISMATCH original M=2 K=1024 seed=8675309 pattern=random (1,1) serial=-5.10697937 batch=-5.10698032 bits=0xc0a36c60/0xc0a36c62 ulp=2
+MISMATCH original M=2 K=1024 seed=8675309 pattern=random (1,3) serial=-1.10528851 batch=-1.10528898 bits=0xbf8d7a18/0xbf8d7a1c ulp=4
+RESULT,original,2,1024,8675309,random,5,10,9.53674316406e-07,5.85484092885e-07,6,0,0,2.20371059356e-06,2.20371059356e-06
+RESULT,forced4,2,1024,8675309,random,0,10,0,0,0,0,0,2.20371059356e-06,2.20371059356e-06
+RESULT,forced2,2,1024,8675309,random,0,10,0,0,0,0,0,2.20371059356e-06,2.20371059356e-06
+MISMATCH original M=2 K=1024 seed=8675309 pattern=cancellation (0,0) serial=0.00109887123 batch=0.00109910965 bits=0x3a900800/0x3a901000 ulp=2048
+MISMATCH original M=2 K=1024 seed=8675309 pattern=cancellation (0,1) serial=0.00372064114 batch=0.00372076035 bits=0x3b73d600/0x3b73d800 ulp=512
+MISMATCH original M=2 K=1024 seed=8675309 pattern=cancellation (0,2) serial=0.000827789307 batch=0.000826835632 bits=0x3a590000/0x3a58c000 ulp=16384
+MISMATCH original M=2 K=1024 seed=8675309 pattern=cancellation (0,3) serial=0.00211018324 batch=0.00210905075 bits=0x3b0a4b00/0x3b0a3800 ulp=4864
+MISMATCH original M=2 K=1024 seed=8675309 pattern=cancellation (0,4) serial=0.00151622295 batch=0.001516819 bits=0x3ac6bc00/0x3ac6d000 ulp=5120
+MISMATCH original M=2 K=1024 seed=8675309 pattern=cancellation (1,0) serial=0.00285631418 batch=0.00285577774 bits=0x3b3b3100/0x3b3b2800 ulp=2304
+MISMATCH original M=2 K=1024 seed=8675309 pattern=cancellation (1,1) serial=0.00334858894 batch=0.00334882736 bits=0x3b5b7400/0x3b5b7800 ulp=1024
+MISMATCH original M=2 K=1024 seed=8675309 pattern=cancellation (1,2) serial=0.0024971962 batch=0.00249826908 bits=0x3b23a800/0x3b23ba00 ulp=4608
+MISMATCH original M=2 K=1024 seed=8675309 pattern=cancellation (1,3) serial=-0.00286352634 batch=-0.00286602974 bits=0xbb3baa00/0xbb3bd400 ulp=10752
+MISMATCH original M=2 K=1024 seed=8675309 pattern=cancellation (1,4) serial=-0.000738143921 batch=-0.00074005127 bits=0xba418000/0xba420000 ulp=32768
+RESULT,original,2,1024,8675309,cancellation,10,10,2.50339508057e-06,0.00257731958763,32768,0,0,2.46098104206e-06,1.14448587962e-06
+RESULT,forced4,2,1024,8675309,cancellation,0,10,0,0,0,0,0,2.46098104206e-06,2.46098104206e-06
+RESULT,forced2,2,1024,8675309,cancellation,0,10,0,0,0,0,0,1.14448587962e-06,1.14448587962e-06
+MISMATCH original M=2 K=4096 seed=1 pattern=random (0,0) serial=-11.4135494 batch=-11.4135475 bits=0xc1369de6/0xc1369de4 ulp=2
+MISMATCH original M=2 K=4096 seed=1 pattern=random (0,1) serial=3.96305799 batch=3.96305847 bits=0x407da2be/0x407da2c0 ulp=2
+MISMATCH original M=2 K=4096 seed=1 pattern=random (0,3) serial=-22.5109253 batch=-22.5109215 bits=0xc1b41660/0xc1b4165e ulp=2
+MISMATCH original M=2 K=4096 seed=1 pattern=random (0,4) serial=5.03173542 batch=5.03173351 bits=0x40a103fa/0x40a103f6 ulp=4
+MISMATCH original M=2 K=4096 seed=1 pattern=random (1,0) serial=4.45641899 batch=4.45641708 bits=0x408e9afc/0x408e9af8 ulp=4
+MISMATCH original M=2 K=4096 seed=1 pattern=random (1,1) serial=-4.02871323 batch=-4.0287199 bits=0xc080eb38/0xc080eb46 ulp=14
+MISMATCH original M=2 K=4096 seed=1 pattern=random (1,3) serial=-7.60024309 batch=-7.60024357 bits=0xc0f33531/0xc0f33532 ulp=1
+MISMATCH original M=2 K=4096 seed=1 pattern=random (1,4) serial=20.9661331 batch=20.9661312 bits=0x41a7baa4/0x41a7baa3 ulp=1
+RESULT,original,2,4096,1,random,8,10,6.67572021484e-06,1.65703260022e-06,14,0,0,3.19059370213e-06,3.48512651271e-06
+RESULT,forced4,2,4096,1,random,0,10,0,0,0,0,0,3.19059370213e-06,3.19059370213e-06
+RESULT,forced2,2,4096,1,random,0,10,0,0,0,0,0,3.48512651271e-06,3.48512651271e-06
+MISMATCH original M=2 K=4096 seed=1 pattern=cancellation (0,0) serial=-0.004155159 batch=-0.00415563583 bits=0xbb882800/0xbb882c00 ulp=1024
+MISMATCH original M=2 K=4096 seed=1 pattern=cancellation (0,2) serial=0.00477433205 batch=0.0047750473 bits=0x3b9c7200/0x3b9c7800 ulp=1536
+MISMATCH original M=2 K=4096 seed=1 pattern=cancellation (0,3) serial=0.00105690956 batch=0.00105667114 bits=0x3a8a8800/0x3a8a8000 ulp=2048
+MISMATCH original M=2 K=4096 seed=1 pattern=cancellation (0,4) serial=-0.00170898438 batch=-0.00170612335 bits=0xbae00000/0xbadfa000 ulp=24576
+MISMATCH original M=2 K=4096 seed=1 pattern=cancellation (1,0) serial=0.00268721581 batch=0.00268745422 bits=0x3b301c00/0x3b302000 ulp=1024
+MISMATCH original M=2 K=4096 seed=1 pattern=cancellation (1,1) serial=-0.00605535507 batch=-0.00606250763 bits=0xbbc66c00/0xbbc6a800 ulp=15360
+MISMATCH original M=2 K=4096 seed=1 pattern=cancellation (1,2) serial=0.0032658577 batch=0.00326442719 bits=0x3b560800/0x3b55f000 ulp=6144
+MISMATCH original M=2 K=4096 seed=1 pattern=cancellation (1,3) serial=-0.00115680695 batch=-0.00115537643 bits=0xba97a000/0xba977000 ulp=12288
+MISMATCH original M=2 K=4096 seed=1 pattern=cancellation (1,4) serial=-0.00281262398 batch=-0.00281476974 bits=0xbb385400/0xbb387800 ulp=9216
+RESULT,original,2,4096,1,cancellation,9,10,7.15255737305e-06,0.00167410714286,24576,0,0,2.55646365277e-06,4.9442536898e-06
+RESULT,forced4,2,4096,1,cancellation,0,10,0,0,0,0,0,2.55646365277e-06,2.55646365277e-06
+RESULT,forced2,2,4096,1,cancellation,0,10,0,0,0,0,0,4.9442536898e-06,4.9442536898e-06
+MISMATCH original M=2 K=4096 seed=1234 pattern=random (0,0) serial=-7.90864182 batch=-7.90864658 bits=0xc0fd1398/0xc0fd13a2 ulp=10
+MISMATCH original M=2 K=4096 seed=1234 pattern=random (0,2) serial=20.2626648 batch=20.2626667 bits=0x41a219f0/0x41a219f1 ulp=1
+MISMATCH original M=2 K=4096 seed=1234 pattern=random (0,3) serial=35.2997398 batch=35.2997437 bits=0x420d32ef/0x420d32f0 ulp=1
+MISMATCH original M=2 K=4096 seed=1234 pattern=random (0,4) serial=4.59383583 batch=4.59384155 bits=0x409300b4/0x409300c0 ulp=12
+MISMATCH original M=2 K=4096 seed=1234 pattern=random (1,0) serial=-12.6031084 batch=-12.6031017 bits=0xc149a655/0xc149a64e ulp=7
+MISMATCH original M=2 K=4096 seed=1234 pattern=random (1,1) serial=17.0897083 batch=17.0897141 bits=0x4188b7b9/0x4188b7bc ulp=3
+MISMATCH original M=2 K=4096 seed=1234 pattern=random (1,2) serial=29.1751289 batch=29.1751347 bits=0x41e966aa/0x41e966ad ulp=3
+MISMATCH original M=2 K=4096 seed=1234 pattern=random (1,3) serial=4.21083355 batch=4.2108326 bits=0x4086bf26/0x4086bf24 ulp=2
+MISMATCH original M=2 K=4096 seed=1234 pattern=random (1,4) serial=-18.9722958 batch=-18.9722939 bits=0xc197c743/0xc197c742 ulp=1
+RESULT,original,2,4096,1234,random,9,10,6.67572021484e-06,1.24559060924e-06,12,0,0,4.78784929214e-06,4.38212501308e-06
+RESULT,forced4,2,4096,1234,random,0,10,0,0,0,0,0,4.78784929214e-06,4.78784929214e-06
+RESULT,forced2,2,4096,1234,random,0,10,0,0,0,0,0,4.38212501308e-06,4.38212501308e-06
+MISMATCH original M=2 K=4096 seed=1234 pattern=cancellation (0,0) serial=-0.00377213955 batch=-0.00377845764 bits=0xbb773600/0xbb77a000 ulp=27136
+MISMATCH original M=2 K=4096 seed=1234 pattern=cancellation (0,1) serial=0.00334978104 batch=0.00334787369 bits=0x3b5b8800/0x3b5b6800 ulp=8192
+MISMATCH original M=2 K=4096 seed=1234 pattern=cancellation (0,2) serial=-0.00330078602 batch=-0.00330251455 bits=0xbb585200/0xbb586f00 ulp=7424
+MISMATCH original M=2 K=4096 seed=1234 pattern=cancellation (0,3) serial=-0.000233650208 batch=-0.000227928162 bits=0xb9750000/0xb96f0000 ulp=393216
+MISMATCH original M=2 K=4096 seed=1234 pattern=cancellation (0,4) serial=0.000473022461 batch=0.000483512878 bits=0x39f80000/0x39fd8000 ulp=360448
+MISMATCH original M=2 K=4096 seed=1234 pattern=cancellation (1,0) serial=-0.000919103622 batch=-0.000911712646 bits=0xba70f000/0xba6f0000 ulp=126976
+MISMATCH original M=2 K=4096 seed=1234 pattern=cancellation (1,1) serial=-0.00230073929 batch=-0.00229883194 bits=0xbb16c800/0xbb16a800 ulp=8192
+MISMATCH original M=2 K=4096 seed=1234 pattern=cancellation (1,2) serial=-0.00201749802 batch=-0.00201797485 bits=0xbb043800/0xbb044000 ulp=2048
+MISMATCH original M=2 K=4096 seed=1234 pattern=cancellation (1,3) serial=-0.00129938126 batch=-0.00130009651 bits=0xbaaa5000/0xbaaa6800 ulp=6144
+MISMATCH original M=2 K=4096 seed=1234 pattern=cancellation (1,4) serial=0.00334644318 batch=0.0033493042 bits=0x3b5b5000/0x3b5b8000 ulp=12288
+RESULT,original,2,4096,1234,cancellation,10,10,1.04904174805e-05,0.0244897959184,393216,0,0,4.61974791233e-06,5.87066956814e-06
+RESULT,forced4,2,4096,1234,cancellation,0,10,0,0,0,0,0,4.61974791233e-06,4.61974791233e-06
+RESULT,forced2,2,4096,1234,cancellation,0,10,0,0,0,0,0,5.87066956814e-06,5.87066956814e-06
+MISMATCH original M=2 K=4096 seed=8675309 pattern=random (0,0) serial=-1.9359045 batch=-1.93591118 bits=0xbff7cbb8/0xbff7cbf0 ulp=56
+MISMATCH original M=2 K=4096 seed=8675309 pattern=random (0,1) serial=3.83292866 batch=3.83293533 bits=0x40754eb4/0x40754ed0 ulp=28
+MISMATCH original M=2 K=4096 seed=8675309 pattern=random (0,3) serial=-24.3388233 batch=-24.3388252 bits=0xc1c2b5e9/0xc1c2b5ea ulp=1
+MISMATCH original M=2 K=4096 seed=8675309 pattern=random (0,4) serial=14.4773693 batch=14.477375 bits=0x4167a34e/0x4167a354 ulp=6
+MISMATCH original M=2 K=4096 seed=8675309 pattern=random (1,0) serial=-17.4718933 batch=-17.4718895 bits=0xc18bc670/0xc18bc66e ulp=2
+MISMATCH original M=2 K=4096 seed=8675309 pattern=random (1,1) serial=-2.9188633 batch=-2.9188571 bits=0xc03acea8/0xc03ace8e ulp=26
+MISMATCH original M=2 K=4096 seed=8675309 pattern=random (1,2) serial=-14.7286425 batch=-14.7286415 bits=0xc16ba885/0xc16ba884 ulp=1
+MISMATCH original M=2 K=4096 seed=8675309 pattern=random (1,3) serial=-6.61561108 batch=-6.61560822 bits=0xc0d3b316/0xc0d3b310 ulp=6
+MISMATCH original M=2 K=4096 seed=8675309 pattern=random (1,4) serial=-2.28539515 batch=-2.28539658 bits=0xc01243ea/0xc01243f0 ulp=6
+RESULT,original,2,4096,8675309,random,9,10,6.67572021484e-06,3.44836079706e-06,56,0,0,4.93069433105e-06,6.45915203279e-06
+RESULT,forced4,2,4096,8675309,random,0,10,0,0,0,0,0,4.93069433105e-06,4.93069433105e-06
+RESULT,forced2,2,4096,8675309,random,0,10,0,0,0,0,0,6.45915203279e-06,6.45915203279e-06
+MISMATCH original M=2 K=4096 seed=8675309 pattern=cancellation (0,0) serial=-0.00322341919 batch=-0.00323009491 bits=0xbb534000/0xbb53b000 ulp=28672
+MISMATCH original M=2 K=4096 seed=8675309 pattern=cancellation (0,1) serial=-0.00149536133 batch=-0.00149059296 bits=0xbac40000/0xbac36000 ulp=40960
+MISMATCH original M=2 K=4096 seed=8675309 pattern=cancellation (0,2) serial=-0.0019313097 batch=-0.0019288063 bits=0xbafd2400/0xbafcd000 ulp=21504
+MISMATCH original M=2 K=4096 seed=8675309 pattern=cancellation (0,3) serial=0.00324082375 batch=0.00323867798 bits=0x3b546400/0x3b544000 ulp=9216
+MISMATCH original M=2 K=4096 seed=8675309 pattern=cancellation (0,4) serial=0.000614404678 batch=0.00062084198 bits=0x3a211000/0x3a22c000 ulp=110592
+MISMATCH original M=2 K=4096 seed=8675309 pattern=cancellation (1,0) serial=-0.00467526913 batch=-0.00467395782 bits=0xbb993300/0xbb992800 ulp=2816
+MISMATCH original M=2 K=4096 seed=8675309 pattern=cancellation (1,1) serial=-0.00246024132 batch=-0.00245857239 bits=0xbb213c00/0xbb212000 ulp=7168
+MISMATCH original M=2 K=4096 seed=8675309 pattern=cancellation (1,2) serial=-0.000453233719 batch=-0.000457763672 bits=0xb9eda000/0xb9f00000 ulp=155648
+MISMATCH original M=2 K=4096 seed=8675309 pattern=cancellation (1,3) serial=0.00378578901 batch=0.00378131866 bits=0x3b781b00/0x3b77d000 ulp=19200
+MISMATCH original M=2 K=4096 seed=8675309 pattern=cancellation (1,4) serial=-0.00229287148 batch=-0.00229120255 bits=0xbb164400/0xbb162800 ulp=7168
+RESULT,original,2,4096,8675309,cancellation,10,10,6.67572021484e-06,0.0103686635945,155648,0,0,4.02970274171e-06,5.83600822879e-06
+RESULT,forced4,2,4096,8675309,cancellation,0,10,0,0,0,0,0,4.02970274171e-06,4.02970274171e-06
+RESULT,forced2,2,4096,8675309,cancellation,0,10,0,0,0,0,0,5.83600822879e-06,5.83600822879e-06
+MISMATCH original M=2 K=16384 seed=1 pattern=random (0,0) serial=-23.8921585 batch=-23.8921394 bits=0xc1bf2324/0xc1bf231a ulp=10
+MISMATCH original M=2 K=16384 seed=1 pattern=random (0,1) serial=-56.7173615 batch=-56.7173386 bits=0xc262de94/0xc262de8e ulp=6
+MISMATCH original M=2 K=16384 seed=1 pattern=random (0,2) serial=50.8098297 batch=50.809845 bits=0x424b3d44/0x424b3d48 ulp=4
+MISMATCH original M=2 K=16384 seed=1 pattern=random (0,3) serial=21.6616096 batch=21.6615982 bits=0x41ad4afa/0x41ad4af4 ulp=6
+MISMATCH original M=2 K=16384 seed=1 pattern=random (0,4) serial=11.3406086 batch=11.3406029 bits=0x41357322/0x4135731c ulp=6
+MISMATCH original M=2 K=16384 seed=1 pattern=random (1,0) serial=-7.1341095 batch=-7.13407898 bits=0xc0e44aa0/0xc0e44a60 ulp=64
+MISMATCH original M=2 K=16384 seed=1 pattern=random (1,1) serial=-12.0940409 batch=-12.0940304 bits=0xc1418131/0xc1418126 ulp=11
+MISMATCH original M=2 K=16384 seed=1 pattern=random (1,2) serial=10.1605034 batch=10.1605072 bits=0x4122916c/0x41229170 ulp=4
+MISMATCH original M=2 K=16384 seed=1 pattern=random (1,3) serial=-67.5571747 batch=-67.5571594 bits=0xc2871d46/0xc2871d44 ulp=2
+MISMATCH original M=2 K=16384 seed=1 pattern=random (1,4) serial=-3.7266264 batch=-3.72663832 bits=0xc06e810c/0xc06e813e ulp=50
+RESULT,original,2,16384,1,random,10,10,3.0517578125e-05,4.27769970976e-06,64,0,0,1.07337693578e-05,3.55466835629e-05
+RESULT,forced4,2,16384,1,random,0,10,0,0,0,0,0,1.07337693578e-05,1.07337693578e-05
+RESULT,forced2,2,16384,1,random,0,10,0,0,0,0,0,3.55466835629e-05,3.55466835629e-05
+MISMATCH original M=2 K=16384 seed=1 pattern=cancellation (0,0) serial=0.00976467133 batch=0.00978279114 bits=0x3c1ffc00/0x3c204800 ulp=19456
+MISMATCH original M=2 K=16384 seed=1 pattern=cancellation (0,1) serial=-0.00333404541 batch=-0.00331687927 bits=0xbb5a8000/0xbb596000 ulp=73728
+MISMATCH original M=2 K=16384 seed=1 pattern=cancellation (0,2) serial=0.00427722931 batch=0.00430560112 bits=0x3b8c2800/0x3b8d1600 ulp=60928
+MISMATCH original M=2 K=16384 seed=1 pattern=cancellation (0,3) serial=0.000551223755 batch=0.000542640686 bits=0x3a108000/0x3a0e4000 ulp=147456
+MISMATCH original M=2 K=16384 seed=1 pattern=cancellation (0,4) serial=0.00791501999 batch=0.00792217255 bits=0x3c01ae00/0x3c01cc00 ulp=7680
+MISMATCH original M=2 K=16384 seed=1 pattern=cancellation (1,0) serial=-0.00322246552 batch=-0.00318717957 bits=0xbb533000/0xbb50e000 ulp=151552
+MISMATCH original M=2 K=16384 seed=1 pattern=cancellation (1,1) serial=2.62260437e-05 batch=4.8160553e-05 bits=0x37dc0000/0x384a0000 ulp=7208960
+MISMATCH original M=2 K=16384 seed=1 pattern=cancellation (1,2) serial=0.00190782547 batch=0.0019197464 bits=0x3afa1000/0x3afba000 ulp=102400
+MISMATCH original M=2 K=16384 seed=1 pattern=cancellation (1,3) serial=0.00717401505 batch=0.00716972351 bits=0x3beb1400/0x3beaf000 ulp=9216
+MISMATCH original M=2 K=16384 seed=1 pattern=cancellation (1,4) serial=-0.00739383698 batch=-0.00740718842 bits=0xbbf24800/0xbbf2b800 ulp=28672
+RESULT,original,2,16384,1,cancellation,10,10,3.5285949707e-05,0.455445544554,7208960,0,0,1.72973582517e-05,2.72553136103e-05
+RESULT,forced4,2,16384,1,cancellation,0,10,0,0,0,0,0,1.72973582517e-05,1.72973582517e-05
+RESULT,forced2,2,16384,1,cancellation,0,10,0,0,0,0,0,2.72553136103e-05,2.72553136103e-05
+MISMATCH original M=2 K=16384 seed=1234 pattern=random (0,0) serial=27.1132469 batch=27.1132145 bits=0x41d8e7ee/0x41d8e7dd ulp=17
+MISMATCH original M=2 K=16384 seed=1234 pattern=random (0,1) serial=-26.0829659 batch=-26.0829582 bits=0xc1d0a9ea/0xc1d0a9e6 ulp=4
+MISMATCH original M=2 K=16384 seed=1234 pattern=random (0,2) serial=9.39412498 batch=9.39414215 bits=0x41164e56/0x41164e68 ulp=18
+MISMATCH original M=2 K=16384 seed=1234 pattern=random (0,3) serial=27.9693775 batch=27.9693661 bits=0x41dfc149/0x41dfc143 ulp=6
+MISMATCH original M=2 K=16384 seed=1234 pattern=random (0,4) serial=-66.9926682 batch=-66.9926453 bits=0xc285fc3f/0xc285fc3c ulp=3
+MISMATCH original M=2 K=16384 seed=1234 pattern=random (1,0) serial=35.727314 batch=35.7273102 bits=0x420ee8c5/0x420ee8c4 ulp=1
+MISMATCH original M=2 K=16384 seed=1234 pattern=random (1,1) serial=-19.1978722 batch=-19.1978703 bits=0xc199953e/0xc199953d ulp=1
+MISMATCH original M=2 K=16384 seed=1234 pattern=random (1,2) serial=-2.65464592 batch=-2.65464973 bits=0xc029e5b8/0xc029e5c8 ulp=16
+MISMATCH original M=2 K=16384 seed=1234 pattern=random (1,3) serial=61.8107224 batch=61.8107109 bits=0x42773e2e/0x42773e2b ulp=3
+MISMATCH original M=2 K=16384 seed=1234 pattern=random (1,4) serial=-69.1301498 batch=-69.1301575 bits=0xc28a42a3/0xc28a42a4 ulp=1
+RESULT,original,2,16384,1234,random,10,10,3.24249267578e-05,1.82732360439e-06,18,0,0,1.33359923495e-05,4.11728816232e-05
+RESULT,forced4,2,16384,1234,random,0,10,0,0,0,0,0,1.33359923495e-05,1.33359923495e-05
+RESULT,forced2,2,16384,1234,random,0,10,0,0,0,0,0,4.11728816232e-05,4.11728816232e-05
+MISMATCH original M=2 K=16384 seed=1234 pattern=cancellation (0,0) serial=-0.00922679901 batch=-0.00922393799 bits=0xbc172c00/0xbc172000 ulp=3072
+MISMATCH original M=2 K=16384 seed=1234 pattern=cancellation (0,1) serial=0.000786781311 batch=0.000776290894 bits=0x3a4e4000/0x3a4b8000 ulp=180224
+MISMATCH original M=2 K=16384 seed=1234 pattern=cancellation (0,2) serial=-8.84532928e-05 batch=-6.10351562e-05 bits=0xb8b98000/0xb8800000 ulp=3768320
+MISMATCH original M=2 K=16384 seed=1234 pattern=cancellation (0,3) serial=-0.0100054741 batch=-0.0100135803 bits=0xbc23ee00/0xbc241000 ulp=8704
+MISMATCH original M=2 K=16384 seed=1234 pattern=cancellation (0,4) serial=-0.00169658661 batch=-0.00169086456 bits=0xbade6000/0xbadda000 ulp=49152
+MISMATCH original M=2 K=16384 seed=1234 pattern=cancellation (1,0) serial=-0.0092420578 batch=-0.00923347473 bits=0xbc176c00/0xbc174800 ulp=9216
+MISMATCH original M=2 K=16384 seed=1234 pattern=cancellation (1,1) serial=-0.000858783722 batch=-0.000876426697 bits=0xba612000/0xba65c000 ulp=303104
+MISMATCH original M=2 K=16384 seed=1234 pattern=cancellation (1,2) serial=0.0127577782 batch=0.0127725601 bits=0x3c510600/0x3c514400 ulp=15872
+MISMATCH original M=2 K=16384 seed=1234 pattern=cancellation (1,3) serial=0.00997543335 batch=0.00997161865 bits=0x3c237000/0x3c236000 ulp=4096
+MISMATCH original M=2 K=16384 seed=1234 pattern=cancellation (1,4) serial=0.00731515884 batch=0.00731658936 bits=0x3befb400/0x3befc000 ulp=3072
+RESULT,original,2,16384,1234,cancellation,10,10,2.74181365967e-05,0.309973045822,3768320,0,0,1.10669455986e-05,2.6765184316e-05
+RESULT,forced4,2,16384,1234,cancellation,0,10,0,0,0,0,0,1.10669455986e-05,1.10669455986e-05
+RESULT,forced2,2,16384,1234,cancellation,0,10,0,0,0,0,0,2.6765184316e-05,2.6765184316e-05
+MISMATCH original M=2 K=16384 seed=8675309 pattern=random (0,1) serial=59.6186142 batch=59.6186066 bits=0x426e7976/0x426e7974 ulp=2
+MISMATCH original M=2 K=16384 seed=8675309 pattern=random (0,2) serial=-23.6157379 batch=-23.6157341 bits=0xc1bced08/0xc1bced06 ulp=2
+MISMATCH original M=2 K=16384 seed=8675309 pattern=random (0,3) serial=30.6936684 batch=30.6936455 bits=0x41f58ca2/0x41f58c96 ulp=12
+MISMATCH original M=2 K=16384 seed=8675309 pattern=random (0,4) serial=2.811306 batch=2.81131363 bits=0x4033ec70/0x4033ec90 ulp=32
+MISMATCH original M=2 K=16384 seed=8675309 pattern=random (1,0) serial=7.78143787 batch=7.78143597 bits=0x40f9018a/0x40f90186 ulp=4
+MISMATCH original M=2 K=16384 seed=8675309 pattern=random (1,1) serial=-11.5788193 batch=-11.5788116 bits=0xc13942d8/0xc13942d0 ulp=8
+MISMATCH original M=2 K=16384 seed=8675309 pattern=random (1,2) serial=-29.9693565 batch=-29.9693794 bits=0xc1efc13e/0xc1efc14a ulp=12
+MISMATCH original M=2 K=16384 seed=8675309 pattern=random (1,3) serial=77.3463821 batch=77.3463898 bits=0x429ab159/0x429ab15a ulp=1
+MISMATCH original M=2 K=16384 seed=8675309 pattern=random (1,4) serial=-40.6562347 batch=-40.6562195 bits=0xc2229ffc/0xc2229ff8 ulp=4
+RESULT,original,2,16384,8675309,random,9,10,2.28881835938e-05,2.713818356e-06,32,0,0,1.61702350567e-05,1.45421020221e-05
+RESULT,forced4,2,16384,8675309,random,0,10,0,0,0,0,0,1.61702350567e-05,1.61702350567e-05
+RESULT,forced2,2,16384,8675309,random,0,10,0,0,0,0,0,1.45421020221e-05,1.45421020221e-05
+MISMATCH original M=2 K=16384 seed=8675309 pattern=cancellation (0,0) serial=-0.0101332664 batch=-0.0101289749 bits=0xbc260600/0xbc25f400 ulp=4608
+MISMATCH original M=2 K=16384 seed=8675309 pattern=cancellation (0,1) serial=-0.000110626221 batch=-9.15527344e-05 bits=0xb8e80000/0xb8c00000 ulp=2621440
+MISMATCH original M=2 K=16384 seed=8675309 pattern=cancellation (0,2) serial=-0.000877380371 batch=-0.000847816467 bits=0xba660000/0xba5e4000 ulp=507904
+MISMATCH original M=2 K=16384 seed=8675309 pattern=cancellation (0,3) serial=0.0164823532 batch=0.0164518356 bits=0x3c870600/0x3c86c600 ulp=16384
+MISMATCH original M=2 K=16384 seed=8675309 pattern=cancellation (0,4) serial=-0.000978946686 batch=-0.000972747803 bits=0xba805000/0xba7f0000 ulp=86016
+MISMATCH original M=2 K=16384 seed=8675309 pattern=cancellation (1,0) serial=0.000250339508 batch=0.000240802765 bits=0x39834000/0x397c8000 ulp=442368
+MISMATCH original M=2 K=16384 seed=8675309 pattern=cancellation (1,1) serial=0.00283050537 batch=0.00282287598 bits=0x3b398000/0x3b390000 ulp=32768
+MISMATCH original M=2 K=16384 seed=8675309 pattern=cancellation (1,2) serial=0.00640726089 batch=0.00637626648 bits=0x3bd1f400/0x3bd0f000 ulp=66560
+MISMATCH original M=2 K=16384 seed=8675309 pattern=cancellation (1,3) serial=0.0146622658 batch=0.0146589279 bits=0x3c703a00/0x3c702c00 ulp=3584
+MISMATCH original M=2 K=16384 seed=8675309 pattern=cancellation (1,4) serial=-0.00578355789 batch=-0.00579357147 bits=0xbbbd8400/0xbbbdd800 ulp=21504
+RESULT,original,2,16384,8675309,cancellation,10,10,3.09944152832e-05,0.172413793103,2621440,0,0,2.37039175791e-05,2.42234854442e-05
+RESULT,forced4,2,16384,8675309,cancellation,0,10,0,0,0,0,0,2.37039175791e-05,2.37039175791e-05
+RESULT,forced2,2,16384,8675309,cancellation,0,10,0,0,0,0,0,2.42234854442e-05,2.42234854442e-05
+MISMATCH original M=3 K=1024 seed=1 pattern=random (0,2) serial=-2.65140915 batch=-2.65140772 bits=0xc029b0b0/0xc029b0aa ulp=6
+MISMATCH original M=3 K=1024 seed=1 pattern=random (0,3) serial=-17.3003407 batch=-17.3003445 bits=0xc18a6719/0xc18a671b ulp=2
+MISMATCH original M=3 K=1024 seed=1 pattern=random (1,0) serial=8.67393398 batch=8.67393494 bits=0x410ac86f/0x410ac870 ulp=1
+MISMATCH original M=3 K=1024 seed=1 pattern=random (1,1) serial=-10.3029757 batch=-10.3029747 bits=0xc124d8fd/0xc124d8fc ulp=1
+MISMATCH original M=3 K=1024 seed=1 pattern=random (1,2) serial=-2.10490632 batch=-2.10490608 bits=0xc006b6c9/0xc006b6c8 ulp=1
+MISMATCH original M=3 K=1024 seed=1 pattern=random (1,4) serial=7.19570351 batch=7.19570065 bits=0x40e64334/0x40e6432e ulp=6
+MISMATCH original M=3 K=1024 seed=1 pattern=random (2,0) serial=13.1418877 batch=13.1418886 bits=0x4152452c/0x4152452d ulp=1
+MISMATCH original M=3 K=1024 seed=1 pattern=random (2,1) serial=2.77100968 batch=2.77100706 bits=0x40315839/0x4031582e ulp=11
+MISMATCH original M=3 K=1024 seed=1 pattern=random (2,2) serial=6.0186677 batch=6.01866817 bits=0x40c098ed/0x40c098ee ulp=1
+RESULT,original,3,1024,1,random,9,15,3.81469726562e-06,9.46443596221e-07,11,0,0,2.18308153421e-06,2.21138394352e-06
+RESULT,forced4,3,1024,1,random,0,15,0,0,0,0,0,2.18308153421e-06,2.18308153421e-06
+RESULT,forced2,3,1024,1,random,0,15,0,0,0,0,0,2.21138394352e-06,2.21138394352e-06
+MISMATCH original M=3 K=1024 seed=1 pattern=cancellation (0,0) serial=-0.000115633011 batch=-0.000114202499 bits=0xb8f28000/0xb8ef8000 ulp=196608
+MISMATCH original M=3 K=1024 seed=1 pattern=cancellation (0,1) serial=-0.000509023666 batch=-0.000509262085 bits=0xba057000/0xba058000 ulp=4096
+MISMATCH original M=3 K=1024 seed=1 pattern=cancellation (0,2) serial=0.00228476524 batch=0.00228357315 bits=0x3b15bc00/0x3b15a800 ulp=5120
+MISMATCH original M=3 K=1024 seed=1 pattern=cancellation (0,3) serial=0.000382661819 batch=0.000383377075 bits=0x39c8a000/0x39c90000 ulp=24576
+MISMATCH original M=3 K=1024 seed=1 pattern=cancellation (0,4) serial=0.000467896461 batch=0.00046813488 bits=0x39f55000/0x39f57000 ulp=8192
+MISMATCH original M=3 K=1024 seed=1 pattern=cancellation (1,0) serial=0.000531733036 batch=0.000532388687 bits=0x3a0b6400/0x3a0b9000 ulp=11264
+MISMATCH original M=3 K=1024 seed=1 pattern=cancellation (1,1) serial=0.000351667404 batch=0.000351905823 bits=0x39b86000/0x39b88000 ulp=8192
+MISMATCH original M=3 K=1024 seed=1 pattern=cancellation (1,2) serial=-0.00235128403 batch=-0.00235104561 bits=0xbb1a1800/0xbb1a1400 ulp=1024
+MISMATCH original M=3 K=1024 seed=1 pattern=cancellation (1,3) serial=0.000498771667 batch=0.000496864319 bits=0x3a02c000/0x3a024000 ulp=32768
+MISMATCH original M=3 K=1024 seed=1 pattern=cancellation (2,0) serial=-0.00192165375 batch=-0.00192141533 bits=0xbafbe000/0xbafbd800 ulp=2048
+RESULT,original,3,1024,1,cancellation,14,15,1.90734863281e-06,0.0123711340206,196608,0,0,1.21039246093e-06,2.00189985322e-06
+RESULT,forced4,3,1024,1,cancellation,0,15,0,0,0,0,0,1.21039246093e-06,1.21039246093e-06
+RESULT,forced2,3,1024,1,cancellation,0,15,0,0,0,0,0,2.00189985322e-06,2.00189985322e-06
+MISMATCH original M=3 K=1024 seed=1234 pattern=random (0,0) serial=-10.1623211 batch=-10.1623192 bits=0xc12298de/0xc12298dc ulp=2
+MISMATCH original M=3 K=1024 seed=1234 pattern=random (0,1) serial=-5.79101753 batch=-5.79101658 bits=0xc0b95004/0xc0b95002 ulp=2
+MISMATCH original M=3 K=1024 seed=1234 pattern=random (0,2) serial=-7.97156286 batch=-7.97156239 bits=0xc0ff170b/0xc0ff170a ulp=1
+MISMATCH original M=3 K=1024 seed=1234 pattern=random (0,3) serial=10.7407742 batch=10.7407732 bits=0x412bda36/0x412bda35 ulp=1
+MISMATCH original M=3 K=1024 seed=1234 pattern=random (0,4) serial=-19.6322021 batch=-19.6322041 bits=0xc19d0ec0/0xc19d0ec1 ulp=1
+MISMATCH original M=3 K=1024 seed=1234 pattern=random (1,0) serial=-0.331624031 batch=-0.331622601 bits=0xbea9caa0/0xbea9ca70 ulp=48
+MISMATCH original M=3 K=1024 seed=1234 pattern=random (1,1) serial=-1.31025958 batch=-1.31026125 bits=0xbfa7b696/0xbfa7b6a4 ulp=14
+MISMATCH original M=3 K=1024 seed=1234 pattern=random (1,2) serial=1.44773722 batch=1.4477371 bits=0x3fb94f74/0x3fb94f73 ulp=1
+MISMATCH original M=3 K=1024 seed=1234 pattern=random (1,3) serial=3.8470571 batch=3.84705734 bits=0x4076362f/0x40763630 ulp=1
+MISMATCH original M=3 K=1024 seed=1234 pattern=random (1,4) serial=11.2599125 batch=11.2599115 bits=0x4134289a/0x41342899 ulp=1
+RESULT,original,3,1024,1234,random,15,15,3.81469726562e-06,4.31365444177e-06,48,0,0,1.97816217451e-06,2.22412212736e-06
+RESULT,forced4,3,1024,1234,random,0,15,0,0,0,0,0,1.97816217451e-06,1.97816217451e-06
+RESULT,forced2,3,1024,1234,random,0,15,0,0,0,0,0,2.22412212736e-06,2.22412212736e-06
+MISMATCH original M=3 K=1024 seed=1234 pattern=cancellation (0,0) serial=0.00249958038 batch=0.00250029564 bits=0x3b23d000/0x3b23dc00 ulp=3072
+MISMATCH original M=3 K=1024 seed=1234 pattern=cancellation (0,1) serial=-0.000345349312 batch=-0.000346302986 bits=0xb9b51000/0xb9b59000 ulp=32768
+MISMATCH original M=3 K=1024 seed=1234 pattern=cancellation (0,2) serial=0.00463962555 batch=0.00464057922 bits=0x3b980800/0x3b981000 ulp=2048
+MISMATCH original M=3 K=1024 seed=1234 pattern=cancellation (0,3) serial=0.000817537308 batch=0.000819087029 bits=0x3a565000/0x3a56b800 ulp=26624
+MISMATCH original M=3 K=1024 seed=1234 pattern=cancellation (0,4) serial=-0.000483632088 batch=-0.000482559204 bits=0xb9fd9000/0xb9fd0000 ulp=36864
+MISMATCH original M=3 K=1024 seed=1234 pattern=cancellation (1,0) serial=0.00265038013 batch=0.00265049934 bits=0x3b2db200/0x3b2db400 ulp=512
+MISMATCH original M=3 K=1024 seed=1234 pattern=cancellation (1,1) serial=0.00172185898 batch=0.00172162056 bits=0x3ae1b000/0x3ae1a800 ulp=2048
+MISMATCH original M=3 K=1024 seed=1234 pattern=cancellation (1,2) serial=0.00236672163 batch=0.00236678123 bits=0x3b1b1b00/0x3b1b1c00 ulp=256
+MISMATCH original M=3 K=1024 seed=1234 pattern=cancellation (1,3) serial=-0.00104093552 batch=-0.00104188919 bits=0xba887000/0xba889000 ulp=8192
+MISMATCH original M=3 K=1024 seed=1234 pattern=cancellation (1,4) serial=0.000599980354 batch=0.000600099564 bits=0x3a1d4800/0x3a1d5000 ulp=2048
+RESULT,original,3,1024,1234,cancellation,15,15,1.78813934326e-06,0.00325309043591,36864,0,0,1.1196798132e-06,1.62754177679e-06
+RESULT,forced4,3,1024,1234,cancellation,0,15,0,0,0,0,0,1.1196798132e-06,1.1196798132e-06
+RESULT,forced2,3,1024,1234,cancellation,0,15,0,0,0,0,0,1.62754177679e-06,1.62754177679e-06
+MISMATCH original M=3 K=1024 seed=8675309 pattern=random (0,0) serial=-1.11952019 batch=-1.11951971 bits=0xbf8f4c70/0xbf8f4c6c ulp=4
+MISMATCH original M=3 K=1024 seed=8675309 pattern=random (0,3) serial=4.35162735 batch=4.35162544 bits=0x408b4088/0x408b4084 ulp=4
+MISMATCH original M=3 K=1024 seed=8675309 pattern=random (0,4) serial=-5.06526518 batch=-5.0652647 bits=0xc0a216a7/0xc0a216a6 ulp=1
+MISMATCH original M=3 K=1024 seed=8675309 pattern=random (1,0) serial=6.86853218 batch=6.86853409 bits=0x40dbcb04/0x40dbcb08 ulp=4
+MISMATCH original M=3 K=1024 seed=8675309 pattern=random (1,1) serial=2.53884625 batch=2.53884459 bits=0x40227c75/0x40227c6e ulp=7
+MISMATCH original M=3 K=1024 seed=8675309 pattern=random (1,2) serial=-3.95382285 batch=-3.95382309 bits=0xc07d0b6f/0xc07d0b70 ulp=1
+MISMATCH original M=3 K=1024 seed=8675309 pattern=random (1,3) serial=1.12823391 batch=1.12823343 bits=0x3f9069f8/0x3f9069f4 ulp=4
+MISMATCH original M=3 K=1024 seed=8675309 pattern=random (1,4) serial=-16.3560123 batch=-16.3560104 bits=0xc182d91d/0xc182d91c ulp=1
+MISMATCH original M=3 K=1024 seed=8675309 pattern=random (2,0) serial=-2.31780958 batch=-2.31781006 bits=0xc01456fe/0xc0145700 ulp=2
+MISMATCH original M=3 K=1024 seed=8675309 pattern=random (2,1) serial=12.5593615 batch=12.5593634 bits=0x4148f325/0x4148f327 ulp=2
+RESULT,original,3,1024,8675309,random,12,15,1.90734863281e-06,1.62988823856e-06,24,0,0,1.491809968e-06,1.82677702298e-06
+RESULT,forced4,3,1024,8675309,random,0,15,0,0,0,0,0,1.491809968e-06,1.491809968e-06
+RESULT,forced2,3,1024,8675309,random,0,15,0,0,0,0,0,1.82677702298e-06,1.82677702298e-06
+MISMATCH original M=3 K=1024 seed=8675309 pattern=cancellation (0,0) serial=-0.00415062904 batch=-0.00414848328 bits=0xbb880200/0xbb87f000 ulp=4608
+MISMATCH original M=3 K=1024 seed=8675309 pattern=cancellation (0,2) serial=-0.00307226181 batch=-0.00307154655 bits=0xbb495800/0xbb494c00 ulp=3072
+MISMATCH original M=3 K=1024 seed=8675309 pattern=cancellation (0,3) serial=-0.00100064278 batch=-0.0010008812 bits=0xba832800/0xba833000 ulp=2048
+MISMATCH original M=3 K=1024 seed=8675309 pattern=cancellation (0,4) serial=0.000344991684 batch=0.000346541405 bits=0x39b4e000/0x39b5b000 ulp=53248
+MISMATCH original M=3 K=1024 seed=8675309 pattern=cancellation (1,0) serial=-0.00191128254 batch=-0.00191044807 bits=0xbafa8400/0xbafa6800 ulp=7168
+MISMATCH original M=3 K=1024 seed=8675309 pattern=cancellation (1,1) serial=0.000538110733 batch=0.000537395477 bits=0x3a0d1000/0x3a0ce000 ulp=12288
+MISMATCH original M=3 K=1024 seed=8675309 pattern=cancellation (1,2) serial=0.00545489788 batch=0.00545477867 bits=0x3bb2bf00/0x3bb2be00 ulp=256
+MISMATCH original M=3 K=1024 seed=8675309 pattern=cancellation (1,3) serial=0.000963807106 batch=0.000962734222 bits=0x3a7ca800/0x3a7c6000 ulp=18432
+MISMATCH original M=3 K=1024 seed=8675309 pattern=cancellation (1,4) serial=-0.000626802444 batch=-0.00062417984 bits=0xba245000/0xba23a000 ulp=45056
+MISMATCH original M=3 K=1024 seed=8675309 pattern=cancellation (2,0) serial=0.00236403942 batch=0.00236415863 bits=0x3b1aee00/0x3b1af000 ulp=512
+RESULT,original,3,1024,8675309,cancellation,14,15,2.62260437012e-06,0.00447196422429,53248,0,0,1.43964821064e-06,1.65549000331e-06
+RESULT,forced4,3,1024,8675309,cancellation,0,15,0,0,0,0,0,1.43964821064e-06,1.43964821064e-06
+RESULT,forced2,3,1024,8675309,cancellation,0,15,0,0,0,0,0,1.65549000331e-06,1.65549000331e-06
+MISMATCH original M=3 K=4096 seed=1 pattern=random (0,0) serial=6.44056797 batch=6.44057846 bits=0x40ce1922/0x40ce1938 ulp=22
+MISMATCH original M=3 K=4096 seed=1 pattern=random (0,2) serial=-13.7673569 batch=-13.7673588 bits=0xc15c4718/0xc15c471a ulp=2
+MISMATCH original M=3 K=4096 seed=1 pattern=random (0,3) serial=20.1371727 batch=20.1371765 bits=0x41a118ee/0x41a118f0 ulp=2
+MISMATCH original M=3 K=4096 seed=1 pattern=random (1,0) serial=1.95458794 batch=1.9545927 bits=0x3ffa2ff0/0x3ffa3018 ulp=40
+MISMATCH original M=3 K=4096 seed=1 pattern=random (1,1) serial=4.55913734 batch=4.5591383 bits=0x4091e474/0x4091e476 ulp=2
+MISMATCH original M=3 K=4096 seed=1 pattern=random (1,2) serial=-17.1220379 batch=-17.1220398 bits=0xc188f9ef/0xc188f9f0 ulp=1
+MISMATCH original M=3 K=4096 seed=1 pattern=random (1,3) serial=8.82966995 batch=8.82966709 bits=0x410d4654/0x410d4651 ulp=3
+MISMATCH original M=3 K=4096 seed=1 pattern=random (1,4) serial=-2.75725484 batch=-2.75725555 bits=0xc03076dd/0xc03076e0 ulp=3
+MISMATCH original M=3 K=4096 seed=1 pattern=random (2,0) serial=7.01437664 batch=7.01437378 bits=0x40e075c6/0x40e075c0 ulp=6
+MISMATCH original M=3 K=4096 seed=1 pattern=random (2,2) serial=-8.53101826 batch=-8.53102112 bits=0xc1087f0d/0xc1087f10 ulp=3
+RESULT,original,3,4096,1,random,11,15,1.04904174805e-05,2.43957299666e-06,40,0,0,5.73775693624e-06,5.94381776864e-06
+RESULT,forced4,3,4096,1,random,0,15,0,0,0,0,0,5.73775693624e-06,5.73775693624e-06
+RESULT,forced2,3,4096,1,random,0,15,0,0,0,0,0,5.94381776864e-06,5.94381776864e-06
+MISMATCH original M=3 K=4096 seed=1 pattern=cancellation (0,0) serial=0.00143265724 batch=0.00143527985 bits=0x3abbc800/0x3abc2000 ulp=22528
+MISMATCH original M=3 K=4096 seed=1 pattern=cancellation (0,1) serial=-0.000743865967 batch=-0.000741958618 bits=0xba430000/0xba428000 ulp=32768
+MISMATCH original M=3 K=4096 seed=1 pattern=cancellation (0,2) serial=-0.00315356255 batch=-0.00315093994 bits=0xbb4eac00/0xbb4e8000 ulp=11264
+MISMATCH original M=3 K=4096 seed=1 pattern=cancellation (0,3) serial=0.000442504883 batch=0.000441551208 bits=0x39e80000/0x39e78000 ulp=32768
+MISMATCH original M=3 K=4096 seed=1 pattern=cancellation (0,4) serial=0.00170254707 batch=0.00170612335 bits=0x3adf2800/0x3adfa000 ulp=30720
+MISMATCH original M=3 K=4096 seed=1 pattern=cancellation (1,0) serial=0.00350761414 batch=0.00350904465 bits=0x3b65e000/0x3b65f800 ulp=6144
+MISMATCH original M=3 K=4096 seed=1 pattern=cancellation (1,2) serial=0.000278949738 batch=0.000275611877 bits=0x39924000/0x39908000 ulp=114688
+MISMATCH original M=3 K=4096 seed=1 pattern=cancellation (1,3) serial=-0.00165700912 batch=-0.0016617775 bits=0xbad93000/0xbad9d000 ulp=40960
+MISMATCH original M=3 K=4096 seed=1 pattern=cancellation (1,4) serial=-0.000315070152 batch=-0.000314950943 bits=0xb9a53000/0xb9a52000 ulp=4096
+MISMATCH original M=3 K=4096 seed=1 pattern=cancellation (2,0) serial=-0.00128173828 batch=-0.00128364563 bits=0xbaa80000/0xbaa84000 ulp=16384
+RESULT,original,3,4096,1,cancellation,14,15,4.76837158203e-06,0.0119658119658,114688,0,0,5.86819588366e-06,1.06365674657e-05
+RESULT,forced4,3,4096,1,cancellation,0,15,0,0,0,0,0,5.86819588366e-06,5.86819588366e-06
+RESULT,forced2,3,4096,1,cancellation,0,15,0,0,0,0,0,1.06365674657e-05,1.06365674657e-05
+MISMATCH original M=3 K=4096 seed=1234 pattern=random (0,0) serial=-0.85402751 batch=-0.854031563 bits=0xbf5aa18c/0xbf5aa1d0 ulp=68
+MISMATCH original M=3 K=4096 seed=1234 pattern=random (0,2) serial=13.9472656 batch=13.9472675 bits=0x415f2800/0x415f2802 ulp=2
+MISMATCH original M=3 K=4096 seed=1234 pattern=random (0,4) serial=14.8844452 batch=14.8844528 bits=0x416e26b0/0x416e26b8 ulp=8
+MISMATCH original M=3 K=4096 seed=1234 pattern=random (1,0) serial=18.3427773 batch=18.3427849 bits=0x4192be02/0x4192be06 ulp=4
+MISMATCH original M=3 K=4096 seed=1234 pattern=random (1,1) serial=-10.484066 batch=-10.4840603 bits=0xc127bebc/0xc127beb6 ulp=6
+MISMATCH original M=3 K=4096 seed=1234 pattern=random (1,2) serial=1.65583611 batch=1.6558342 bits=0x3fd3f270/0x3fd3f260 ulp=16
+MISMATCH original M=3 K=4096 seed=1234 pattern=random (1,4) serial=10.915267 batch=10.9152622 bits=0x412ea4ef/0x412ea4ea ulp=5
+MISMATCH original M=3 K=4096 seed=1234 pattern=random (2,1) serial=-28.338726 batch=-28.3387222 bits=0xc1e2b5b6/0xc1e2b5b4 ulp=2
+MISMATCH original M=3 K=4096 seed=1234 pattern=random (2,2) serial=21.7011395 batch=21.7011414 bits=0x41ad9bef/0x41ad9bf0 ulp=1
+MISMATCH original M=3 K=4096 seed=1234 pattern=random (2,3) serial=5.3656683 batch=5.36566734 bits=0x40abb38e/0x40abb38c ulp=2
+RESULT,original,3,4096,1234,random,11,15,7.62939453125e-06,4.7458618876e-06,68,0,0,6.4596754612e-06,6.96009124113e-06
+RESULT,forced4,3,4096,1234,random,0,15,0,0,0,0,0,6.4596754612e-06,6.4596754612e-06
+RESULT,forced2,3,4096,1234,random,0,15,0,0,0,0,0,6.96009124113e-06,6.96009124113e-06
+MISMATCH original M=3 K=4096 seed=1234 pattern=cancellation (0,0) serial=0.00336158276 batch=0.00336074829 bits=0x3b5c4e00/0x3b5c4000 ulp=3584
+MISMATCH original M=3 K=4096 seed=1234 pattern=cancellation (0,1) serial=0.00124430656 batch=0.00124549866 bits=0x3aa31800/0x3aa34000 ulp=10240
+MISMATCH original M=3 K=4096 seed=1234 pattern=cancellation (0,2) serial=0.000530719757 batch=0.000535488129 bits=0x3a0b2000/0x3a0c6000 ulp=81920
+MISMATCH original M=3 K=4096 seed=1234 pattern=cancellation (0,3) serial=0.00711393356 batch=0.00710821152 bits=0x3be91c00/0x3be8ec00 ulp=12288
+MISMATCH original M=3 K=4096 seed=1234 pattern=cancellation (1,0) serial=0.00098824501 batch=0.000999331474 bits=0x3a818800/0x3a82fc00 ulp=95232
+MISMATCH original M=3 K=4096 seed=1234 pattern=cancellation (1,1) serial=0.00136518478 batch=0.00137710571 bits=0x3ab2f000/0x3ab48000 ulp=102400
+MISMATCH original M=3 K=4096 seed=1234 pattern=cancellation (1,3) serial=0.00549125671 batch=0.00549554825 bits=0x3bb3f000/0x3bb41400 ulp=9216
+MISMATCH original M=3 K=4096 seed=1234 pattern=cancellation (1,4) serial=0.00495886803 batch=0.00495767593 bits=0x3ba27e00/0x3ba27400 ulp=2560
+MISMATCH original M=3 K=4096 seed=1234 pattern=cancellation (2,0) serial=0.0054526329 batch=0.00545191765 bits=0x3bb2ac00/0x3bb2a600 ulp=1536
+MISMATCH original M=3 K=4096 seed=1234 pattern=cancellation (2,2) serial=0.00494074821 batch=0.00494527817 bits=0x3ba1e600/0x3ba20c00 ulp=9728
+RESULT,original,3,4096,1234,cancellation,12,15,1.19209289551e-05,0.0884086444008,1474560,0,0,4.60568098293e-06,9.06993115446e-06
+RESULT,forced4,3,4096,1234,cancellation,0,15,0,0,0,0,0,4.60568098293e-06,4.60568098293e-06
+RESULT,forced2,3,4096,1234,cancellation,0,15,0,0,0,0,0,9.06993115446e-06,9.06993115446e-06
+MISMATCH original M=3 K=4096 seed=8675309 pattern=random (0,0) serial=-6.77929592 batch=-6.77930021 bits=0xc0d8effe/0xc0d8f007 ulp=9
+MISMATCH original M=3 K=4096 seed=8675309 pattern=random (0,1) serial=11.2172813 batch=11.2172785 bits=0x413379fc/0x413379f9 ulp=3
+MISMATCH original M=3 K=4096 seed=8675309 pattern=random (0,2) serial=-13.5926914 batch=-13.5926857 bits=0xc1597baa/0xc1597ba4 ulp=6
+MISMATCH original M=3 K=4096 seed=8675309 pattern=random (0,4) serial=1.1432457 batch=1.14324689 bits=0x3f9255e0/0x3f9255ea ulp=10
+MISMATCH original M=3 K=4096 seed=8675309 pattern=random (1,0) serial=-8.98500919 batch=-8.98500824 bits=0xc10fc299/0xc10fc298 ulp=1
+MISMATCH original M=3 K=4096 seed=8675309 pattern=random (1,1) serial=4.91052055 batch=4.91052008 bits=0x409d22fc/0x409d22fb ulp=1
+MISMATCH original M=3 K=4096 seed=8675309 pattern=random (1,4) serial=-35.7262878 batch=-35.726284 bits=0xc20ee7b8/0xc20ee7b7 ulp=1
+MISMATCH original M=3 K=4096 seed=8675309 pattern=random (2,0) serial=-9.91402626 batch=-9.9140358 bits=0xc11e9fda/0xc11e9fe4 ulp=10
+MISMATCH original M=3 K=4096 seed=8675309 pattern=random (2,1) serial=7.17710018 batch=7.17710209 bits=0x40e5aace/0x40e5aad2 ulp=4
+MISMATCH original M=3 K=4096 seed=8675309 pattern=random (2,3) serial=7.33622074 batch=7.33622169 bits=0x40eac252/0x40eac254 ulp=2
+RESULT,original,3,4096,8675309,random,11,15,9.53674316406e-06,1.04272568494e-06,10,0,0,4.35814223465e-06,6.0917845417e-06
+RESULT,forced4,3,4096,8675309,random,0,15,0,0,0,0,0,4.35814223465e-06,4.35814223465e-06
+RESULT,forced2,3,4096,8675309,random,0,15,0,0,0,0,0,6.0917845417e-06,6.0917845417e-06
+MISMATCH original M=3 K=4096 seed=8675309 pattern=cancellation (0,0) serial=0.00148057938 batch=0.00148439407 bits=0x3ac21000/0x3ac29000 ulp=32768
+MISMATCH original M=3 K=4096 seed=8675309 pattern=cancellation (0,1) serial=6.55651093e-05 batch=6.10351562e-05 bits=0x38898000/0x38800000 ulp=622592
+MISMATCH original M=3 K=4096 seed=8675309 pattern=cancellation (0,2) serial=-0.00554871559 batch=-0.00554919243 bits=0xbbb5d200/0xbbb5d600 ulp=1024
+MISMATCH original M=3 K=4096 seed=8675309 pattern=cancellation (0,3) serial=-0.000957012177 batch=-0.000954627991 bits=0xba7ae000/0xba7a4000 ulp=40960
+MISMATCH original M=3 K=4096 seed=8675309 pattern=cancellation (0,4) serial=-0.00694990158 batch=-0.00694465637 bits=0xbbe3bc00/0xbbe39000 ulp=11264
+MISMATCH original M=3 K=4096 seed=8675309 pattern=cancellation (1,0) serial=0.00286602974 batch=0.00286912918 bits=0x3b3bd400/0x3b3c0800 ulp=13312
+MISMATCH original M=3 K=4096 seed=8675309 pattern=cancellation (1,1) serial=-0.000532865524 batch=-0.000524997711 bits=0xba0bb000/0xba09a000 ulp=135168
+MISMATCH original M=3 K=4096 seed=8675309 pattern=cancellation (1,2) serial=-0.000597476959 batch=-0.000594854355 bits=0xba1ca000/0xba1bf000 ulp=45056
+MISMATCH original M=3 K=4096 seed=8675309 pattern=cancellation (1,3) serial=0.00521755219 batch=0.00521421432 bits=0x3baaf800/0x3baadc00 ulp=7168
+MISMATCH original M=3 K=4096 seed=8675309 pattern=cancellation (1,4) serial=0.00195097923 batch=0.00194835663 bits=0x3affb800/0x3aff6000 ulp=22528
+RESULT,original,3,4096,8675309,cancellation,15,15,7.86781311035e-06,0.0690909090909,622592,0,0,3.94764718425e-06,4.95764335318e-06
+RESULT,forced4,3,4096,8675309,cancellation,0,15,0,0,0,0,0,3.94764718425e-06,3.94764718425e-06
+RESULT,forced2,3,4096,8675309,cancellation,0,15,0,0,0,0,0,4.95764335318e-06,4.95764335318e-06
+MISMATCH original M=3 K=16384 seed=1 pattern=random (0,0) serial=-35.9913979 batch=-35.9914169 bits=0xc20ff731/0xc20ff736 ulp=5
+MISMATCH original M=3 K=16384 seed=1 pattern=random (0,1) serial=-32.7628555 batch=-32.7628288 bits=0xc2030d2a/0xc2030d23 ulp=7
+MISMATCH original M=3 K=16384 seed=1 pattern=random (0,2) serial=3.28120422 batch=3.28121185 bits=0x4051ff40/0x4051ff60 ulp=32
+MISMATCH original M=3 K=16384 seed=1 pattern=random (0,3) serial=-19.5044632 batch=-19.5044651 bits=0xc19c0924/0xc19c0925 ulp=1
+MISMATCH original M=3 K=16384 seed=1 pattern=random (0,4) serial=-33.9564857 batch=-33.9564896 bits=0xc207d371/0xc207d372 ulp=1
+MISMATCH original M=3 K=16384 seed=1 pattern=random (1,0) serial=-23.5198212 batch=-23.5198059 bits=0xc1bc2898/0xc1bc2890 ulp=8
+MISMATCH original M=3 K=16384 seed=1 pattern=random (1,1) serial=-40.7612648 batch=-40.7612724 bits=0xc2230b89/0xc2230b8b ulp=2
+MISMATCH original M=3 K=16384 seed=1 pattern=random (1,2) serial=-59.0066605 batch=-59.0066452 bits=0xc26c06d2/0xc26c06ce ulp=4
+MISMATCH original M=3 K=16384 seed=1 pattern=random (1,3) serial=26.1629429 batch=26.1629467 bits=0x41d14db5/0x41d14db7 ulp=2
+MISMATCH original M=3 K=16384 seed=1 pattern=random (1,4) serial=9.29115677 batch=9.29114723 bits=0x4114a894/0x4114a88a ulp=10
+RESULT,original,3,16384,1,random,15,15,2.67028808594e-05,2.49156724275e-06,32,0,0,1.67688094308e-05,2.20963404445e-05
+RESULT,forced4,3,16384,1,random,0,15,0,0,0,0,0,1.67688094308e-05,1.67688094308e-05
+RESULT,forced2,3,16384,1,random,0,15,0,0,0,0,0,2.20963404445e-05,2.20963404445e-05
+MISMATCH original M=3 K=16384 seed=1 pattern=cancellation (0,0) serial=0.012365818 batch=0.0123338699 bits=0x3c4a9a00/0x3c4a1400 ulp=34304
+MISMATCH original M=3 K=16384 seed=1 pattern=cancellation (0,1) serial=-0.016954422 batch=-0.0169386864 bits=0xbc8ae400/0xbc8ac300 ulp=8448
+MISMATCH original M=3 K=16384 seed=1 pattern=cancellation (0,2) serial=0.000202178955 batch=0.000225067139 bits=0x39540000/0x396c0000 ulp=1572864
+MISMATCH original M=3 K=16384 seed=1 pattern=cancellation (0,3) serial=0.000997066498 batch=0.000998973846 bits=0x3a82b000/0x3a82f000 ulp=16384
+MISMATCH original M=3 K=16384 seed=1 pattern=cancellation (0,4) serial=0.00709247589 batch=0.00709533691 bits=0x3be86800/0x3be88000 ulp=6144
+MISMATCH original M=3 K=16384 seed=1 pattern=cancellation (1,0) serial=-0.00463914871 batch=-0.00464439392 bits=0xbb980400/0xbb983000 ulp=11264
+MISMATCH original M=3 K=16384 seed=1 pattern=cancellation (1,1) serial=3.31401825e-05 batch=3.07559967e-05 bits=0x380b0000/0x38010000 ulp=655360
+MISMATCH original M=3 K=16384 seed=1 pattern=cancellation (1,2) serial=-0.00978565216 batch=-0.00975704193 bits=0xbc205400/0xbc1fdc00 ulp=30720
+MISMATCH original M=3 K=16384 seed=1 pattern=cancellation (1,3) serial=0.0164880753 batch=0.0165081024 bits=0x3c871200/0x3c873c00 ulp=10752
+MISMATCH original M=3 K=16384 seed=1 pattern=cancellation (1,4) serial=-0.0108499527 batch=-0.010848999 bits=0xbc31c400/0xbc31c000 ulp=1024
+RESULT,original,3,16384,1,cancellation,15,15,3.19480895996e-05,0.101694915254,1572864,0,0,1.85674434169e-05,3.26214809281e-05
+RESULT,forced4,3,16384,1,cancellation,0,15,0,0,0,0,0,1.85674434169e-05,1.85674434169e-05
+RESULT,forced2,3,16384,1,cancellation,0,15,0,0,0,0,0,3.26214809281e-05,3.26214809281e-05
+MISMATCH original M=3 K=16384 seed=1234 pattern=random (0,0) serial=32.4788284 batch=32.4788513 bits=0x4201ea52/0x4201ea58 ulp=6
+MISMATCH original M=3 K=16384 seed=1234 pattern=random (0,1) serial=3.6229372 batch=3.62293339 bits=0x4067de34/0x4067de24 ulp=16
+MISMATCH original M=3 K=16384 seed=1234 pattern=random (0,2) serial=-16.8750343 batch=-16.8750648 bits=0xc1870012/0xc1870022 ulp=16
+MISMATCH original M=3 K=16384 seed=1234 pattern=random (0,3) serial=47.1274681 batch=47.1274834 bits=0x423c8287/0x423c828b ulp=4
+MISMATCH original M=3 K=16384 seed=1234 pattern=random (0,4) serial=-9.09776306 batch=-9.09777355 bits=0xc1119070/0xc111907b ulp=11
+MISMATCH original M=3 K=16384 seed=1234 pattern=random (1,0) serial=60.2968979 batch=60.2968903 bits=0x42713006/0x42713004 ulp=2
+MISMATCH original M=3 K=16384 seed=1234 pattern=random (1,1) serial=26.1860657 batch=26.18606 bits=0x41d17d10/0x41d17d0d ulp=3
+MISMATCH original M=3 K=16384 seed=1234 pattern=random (1,2) serial=2.5793488 batch=2.57936096 bits=0x4025140d/0x40251440 ulp=51
+MISMATCH original M=3 K=16384 seed=1234 pattern=random (1,3) serial=37.1924286 batch=37.1924133 bits=0x4214c50c/0x4214c508 ulp=4
+MISMATCH original M=3 K=16384 seed=1234 pattern=random (2,0) serial=-1.15650225 batch=-1.15650368 bits=0xbf940844/0xbf940850 ulp=12
+RESULT,original,3,16384,1234,random,13,15,3.0517578125e-05,4.71409303068e-06,51,0,0,1.81509550288e-05,2.35100783073e-05
+RESULT,forced4,3,16384,1234,random,0,15,0,0,0,0,0,1.81509550288e-05,1.81509550288e-05
+RESULT,forced2,3,16384,1234,random,0,15,0,0,0,0,0,2.35100783073e-05,2.35100783073e-05
+MISMATCH original M=3 K=16384 seed=1234 pattern=cancellation (0,0) serial=0.00178956985 batch=0.00180530548 bits=0x3aea9000/0x3aeca000 ulp=135168
+MISMATCH original M=3 K=16384 seed=1234 pattern=cancellation (0,1) serial=-0.00200653076 batch=-0.00200796127 bits=0xbb038000/0xbb039800 ulp=6144
+MISMATCH original M=3 K=16384 seed=1234 pattern=cancellation (0,2) serial=-0.0120549202 batch=-0.0120716095 bits=0xbc458200/0xbc45c800 ulp=17920
+MISMATCH original M=3 K=16384 seed=1234 pattern=cancellation (0,3) serial=0.00683259964 batch=0.00684738159 bits=0x3bdfe400/0x3be06000 ulp=31744
+MISMATCH original M=3 K=16384 seed=1234 pattern=cancellation (0,4) serial=-0.00158405304 batch=-0.00159645081 bits=0xbacfa000/0xbad14000 ulp=106496
+MISMATCH original M=3 K=16384 seed=1234 pattern=cancellation (1,0) serial=-0.00312232971 batch=-0.00310707092 bits=0xbb4ca000/0xbb4ba000 ulp=65536
+MISMATCH original M=3 K=16384 seed=1234 pattern=cancellation (1,1) serial=-0.0148131847 batch=-0.0148134232 bits=0xbc72b300/0xbc72b400 ulp=256
+MISMATCH original M=3 K=16384 seed=1234 pattern=cancellation (1,2) serial=-0.00230312347 batch=-0.00229167938 bits=0xbb16f000/0xbb163000 ulp=49152
+MISMATCH original M=3 K=16384 seed=1234 pattern=cancellation (1,3) serial=-0.0110383034 batch=-0.0110440254 bits=0xbc34da00/0xbc34f200 ulp=6144
+MISMATCH original M=3 K=16384 seed=1234 pattern=cancellation (1,4) serial=-0.00436782837 batch=-0.00436210632 bits=0xbb8f2000/0xbb8ef000 ulp=12288
+RESULT,original,3,16384,1234,cancellation,15,15,1.78813934326e-05,0.00871632329635,135168,0,0,1.80801805897e-05,1.75971588856e-05
+RESULT,forced4,3,16384,1234,cancellation,0,15,0,0,0,0,0,1.80801805897e-05,1.80801805897e-05
+RESULT,forced2,3,16384,1234,cancellation,0,15,0,0,0,0,0,1.75971588856e-05,1.75971588856e-05
+MISMATCH original M=3 K=16384 seed=8675309 pattern=random (0,0) serial=8.00046349 batch=8.00046921 bits=0x410001e6/0x410001ec ulp=6
+MISMATCH original M=3 K=16384 seed=8675309 pattern=random (0,1) serial=-26.8983173 batch=-26.8982849 bits=0xc1d72fc1/0xc1d72fb0 ulp=17
+MISMATCH original M=3 K=16384 seed=8675309 pattern=random (0,2) serial=-18.1023674 batch=-18.1023579 bits=0xc190d1a6/0xc190d1a1 ulp=5
+MISMATCH original M=3 K=16384 seed=8675309 pattern=random (0,3) serial=48.9288101 batch=48.9288406 bits=0x4243b71a/0x4243b722 ulp=8
+MISMATCH original M=3 K=16384 seed=8675309 pattern=random (0,4) serial=-3.12426805 batch=-3.12426662 bits=0xc047f402/0xc047f3fc ulp=6
+MISMATCH original M=3 K=16384 seed=8675309 pattern=random (1,0) serial=6.42029619 batch=6.42028141 bits=0x40cd7311/0x40cd72f2 ulp=31
+MISMATCH original M=3 K=16384 seed=8675309 pattern=random (1,1) serial=15.4961967 batch=15.496192 bits=0x4177f06c/0x4177f067 ulp=5
+MISMATCH original M=3 K=16384 seed=8675309 pattern=random (1,2) serial=-0.981182098 batch=-0.981178284 bits=0xbf7b2ec0/0xbf7b2e80 ulp=64
+MISMATCH original M=3 K=16384 seed=8675309 pattern=random (1,3) serial=79.321701 batch=79.3217163 bits=0x429ea4b6/0x429ea4b8 ulp=2
+MISMATCH original M=3 K=16384 seed=8675309 pattern=random (2,1) serial=81.7042923 batch=81.7042999 bits=0x42a36899/0x42a3689a ulp=1
+RESULT,original,3,16384,8675309,random,13,15,3.24249267578e-05,3.88785860636e-06,64,0,0,1.67886099831e-05,2.85767767423e-05
+RESULT,forced4,3,16384,8675309,random,0,15,0,0,0,0,0,1.67886099831e-05,1.67886099831e-05
+RESULT,forced2,3,16384,8675309,random,0,15,0,0,0,0,0,2.85767767423e-05,2.85767767423e-05
+MISMATCH original M=3 K=16384 seed=8675309 pattern=cancellation (0,0) serial=-0.00857639313 batch=-0.00857067108 bits=0xbc0c8400/0xbc0c6c00 ulp=6144
+MISMATCH original M=3 K=16384 seed=8675309 pattern=cancellation (0,1) serial=-8.58306885e-05 batch=-7.43865967e-05 bits=0xb8b40000/0xb89c0000 ulp=1572864
+MISMATCH original M=3 K=16384 seed=8675309 pattern=cancellation (0,2) serial=-0.00091791153 batch=-0.000896453857 bits=0xba70a000/0xba6b0000 ulp=368640
+MISMATCH original M=3 K=16384 seed=8675309 pattern=cancellation (0,3) serial=-0.0012178421 batch=-0.0011920929 bits=0xba9fa000/0xba9c4000 ulp=221184
+MISMATCH original M=3 K=16384 seed=8675309 pattern=cancellation (0,4) serial=0.00466501713 batch=0.00467395782 bits=0x3b98dd00/0x3b992800 ulp=19200
+MISMATCH original M=3 K=16384 seed=8675309 pattern=cancellation (1,0) serial=0.000575304031 batch=0.000564098358 bits=0x3a16d000/0x3a13e000 ulp=192512
+MISMATCH original M=3 K=16384 seed=8675309 pattern=cancellation (1,1) serial=-0.00375747681 batch=-0.00375556946 bits=0xbb764000/0xbb762000 ulp=8192
+MISMATCH original M=3 K=16384 seed=8675309 pattern=cancellation (1,2) serial=-0.0075006485 batch=-0.00750160217 bits=0xbbf5c800/0xbbf5d000 ulp=2048
+MISMATCH original M=3 K=16384 seed=8675309 pattern=cancellation (1,3) serial=-0.00761604309 batch=-0.00761985779 bits=0xbbf99000/0xbbf9b000 ulp=8192
+MISMATCH original M=3 K=16384 seed=8675309 pattern=cancellation (1,4) serial=0.00755810738 batch=0.00754928589 bits=0x3bf7aa00/0x3bf76000 ulp=18944
+RESULT,original,3,16384,8675309,cancellation,15,15,2.5749206543e-05,0.133333333333,1572864,0,0,1.68048818026e-05,2.5983997098e-05
+RESULT,forced4,3,16384,8675309,cancellation,0,15,0,0,0,0,0,1.68048818026e-05,1.68048818026e-05
+RESULT,forced2,3,16384,8675309,cancellation,0,15,0,0,0,0,0,2.5983997098e-05,2.5983997098e-05
+MISMATCH original M=17 K=1024 seed=1 pattern=random (0,1) serial=-7.50886154 batch=-7.50886106 bits=0xc0f04898/0xc0f04897 ulp=1
+MISMATCH original M=17 K=1024 seed=1 pattern=random (0,2) serial=-3.33304358 batch=-3.3330431 bits=0xc0555096/0xc0555094 ulp=2
+MISMATCH original M=17 K=1024 seed=1 pattern=random (0,3) serial=1.5098877 batch=1.50988722 bits=0x3fc14400/0x3fc143fc ulp=4
+MISMATCH original M=17 K=1024 seed=1 pattern=random (0,4) serial=1.71742201 batch=1.71742535 bits=0x3fdbd47c/0x3fdbd498 ulp=28
+MISMATCH original M=17 K=1024 seed=1 pattern=random (1,0) serial=-0.299386263 batch=-0.299386501 bits=0xbe994928/0xbe994930 ulp=8
+MISMATCH original M=17 K=1024 seed=1 pattern=random (1,2) serial=-6.55982399 batch=-6.55982351 bits=0xc0d1ea14/0xc0d1ea13 ulp=1
+MISMATCH original M=17 K=1024 seed=1 pattern=random (1,4) serial=-23.3453445 batch=-23.3453465 bits=0xc1bac344/0xc1bac345 ulp=1
+MISMATCH original M=17 K=1024 seed=1 pattern=random (2,0) serial=-7.9608202 batch=-7.96081877 bits=0xc0febf0a/0xc0febf07 ulp=3
+MISMATCH original M=17 K=1024 seed=1 pattern=random (2,1) serial=-5.49052048 batch=-5.49052 bits=0xc0afb258/0xc0afb257 ulp=1
+MISMATCH original M=17 K=1024 seed=1 pattern=random (2,2) serial=2.93163466 batch=2.931633 bits=0x403b9fe7/0x403b9fe0 ulp=7
+RESULT,original,17,1024,1,random,64,85,3.81469726562e-06,2.18439576883e-05,256,0,0,2.55343633171e-06,3.30274983185e-06
+RESULT,forced4,17,1024,1,random,0,85,0,0,0,0,0,2.55343633171e-06,2.55343633171e-06
+RESULT,forced2,17,1024,1,random,0,85,0,0,0,0,0,3.30274983185e-06,3.30274983185e-06
+MISMATCH original M=17 K=1024 seed=1 pattern=cancellation (0,0) serial=-0.000535964966 batch=-0.000534534454 bits=0xba0c8000/0xba0c2000 ulp=24576
+MISMATCH original M=17 K=1024 seed=1 pattern=cancellation (0,1) serial=0.000649273396 batch=0.000649929047 bits=0x3a2a3400/0x3a2a6000 ulp=11264
+MISMATCH original M=17 K=1024 seed=1 pattern=cancellation (0,2) serial=0.00290155411 batch=0.00290226936 bits=0x3b3e2800/0x3b3e3400 ulp=3072
+MISMATCH original M=17 K=1024 seed=1 pattern=cancellation (0,3) serial=0.00371354818 batch=0.00371384621 bits=0x3b735f00/0x3b736400 ulp=1280
+MISMATCH original M=17 K=1024 seed=1 pattern=cancellation (0,4) serial=0.00279569626 batch=0.00279760361 bits=0x3b373800/0x3b375800 ulp=8192
+MISMATCH original M=17 K=1024 seed=1 pattern=cancellation (1,0) serial=-0.00144791603 batch=-0.00144886971 bits=0xbabdc800/0xbabde800 ulp=8192
+MISMATCH original M=17 K=1024 seed=1 pattern=cancellation (1,1) serial=0.00180923939 batch=0.00180506706 bits=0x3aed2400/0x3aec9800 ulp=35840
+MISMATCH original M=17 K=1024 seed=1 pattern=cancellation (1,2) serial=-0.000500679016 batch=-0.000501155853 bits=0xba034000/0xba036000 ulp=8192
+MISMATCH original M=17 K=1024 seed=1 pattern=cancellation (1,3) serial=-0.000835418701 batch=-0.000835180283 bits=0xba5b0000/0xba5af000 ulp=4096
+MISMATCH original M=17 K=1024 seed=1 pattern=cancellation (1,4) serial=0.000211954117 batch=0.000211238861 bits=0x395e4000/0x395d8000 ulp=49152
+RESULT,original,17,1024,1,cancellation,80,85,4.17232513428e-06,0.00678733031674,98304,0,0,2.57826556171e-06,2.58408041764e-06
+RESULT,forced4,17,1024,1,cancellation,0,85,0,0,0,0,0,2.57826556171e-06,2.57826556171e-06
+RESULT,forced2,17,1024,1,cancellation,0,85,0,0,0,0,0,2.58408041764e-06,2.58408041764e-06
+MISMATCH original M=17 K=1024 seed=1234 pattern=random (0,0) serial=1.82168961 batch=1.82169151 bits=0x3fe92d20/0x3fe92d30 ulp=16
+MISMATCH original M=17 K=1024 seed=1234 pattern=random (0,1) serial=4.15713024 batch=4.1571312 bits=0x40850736/0x40850738 ulp=2
+MISMATCH original M=17 K=1024 seed=1234 pattern=random (0,3) serial=22.1867409 batch=22.1867428 bits=0x41b17e72/0x41b17e73 ulp=1
+MISMATCH original M=17 K=1024 seed=1234 pattern=random (1,2) serial=-0.4990049 batch=-0.499004364 bits=0xbeff7d92/0xbeff7d80 ulp=18
+MISMATCH original M=17 K=1024 seed=1234 pattern=random (1,3) serial=-14.9102907 batch=-14.9102898 bits=0xc16e908d/0xc16e908c ulp=1
+MISMATCH original M=17 K=1024 seed=1234 pattern=random (1,4) serial=5.56729698 batch=5.56729603 bits=0x40b2274c/0x40b2274a ulp=2
+MISMATCH original M=17 K=1024 seed=1234 pattern=random (2,2) serial=1.45042944 batch=1.45043087 bits=0x3fb9a7ac/0x3fb9a7b8 ulp=12
+MISMATCH original M=17 K=1024 seed=1234 pattern=random (2,3) serial=9.58110905 batch=9.58111 bits=0x41194c39/0x41194c3a ulp=1
+MISMATCH original M=17 K=1024 seed=1234 pattern=random (2,4) serial=-6.86316919 batch=-6.86317015 bits=0xc0db9f15/0xc0db9f17 ulp=2
+MISMATCH original M=17 K=1024 seed=1234 pattern=random (3,0) serial=1.16138649 batch=1.16138506 bits=0x3f94a850/0x3f94a844 ulp=12
+RESULT,original,17,1024,1234,random,60,85,3.81469726562e-06,1.20070441326e-05,144,0,0,1.92660534992e-06,3.28134726146e-06
+RESULT,forced4,17,1024,1234,random,0,85,0,0,0,0,0,1.92660534992e-06,1.92660534992e-06
+RESULT,forced2,17,1024,1234,random,0,85,0,0,0,0,0,3.28134726146e-06,3.28134726146e-06
+MISMATCH original M=17 K=1024 seed=1234 pattern=cancellation (0,0) serial=-0.000980913639 batch=-0.00098156929 bits=0xba809200/0xba80a800 ulp=5632
+MISMATCH original M=17 K=1024 seed=1234 pattern=cancellation (0,1) serial=0.00103640556 batch=0.00103664398 bits=0x3a87d800/0x3a87e000 ulp=2048
+MISMATCH original M=17 K=1024 seed=1234 pattern=cancellation (0,2) serial=0.00189161301 batch=0.00189208984 bits=0x3af7f000/0x3af80000 ulp=4096
+MISMATCH original M=17 K=1024 seed=1234 pattern=cancellation (0,3) serial=-0.000555038452 batch=-0.000553607941 bits=0xba118000/0xba112000 ulp=24576
+MISMATCH original M=17 K=1024 seed=1234 pattern=cancellation (0,4) serial=0.00230801105 batch=0.00230932236 bits=0x3b174200/0x3b175800 ulp=5632
+MISMATCH original M=17 K=1024 seed=1234 pattern=cancellation (1,1) serial=-0.00172817707 batch=-0.0017285347 bits=0xbae28400/0xbae29000 ulp=3072
+MISMATCH original M=17 K=1024 seed=1234 pattern=cancellation (1,2) serial=0.000825941563 batch=0.000826358795 bits=0x3a588400/0x3a58a000 ulp=7168
+MISMATCH original M=17 K=1024 seed=1234 pattern=cancellation (1,3) serial=0.00205910206 batch=0.00205945969 bits=0x3b06f200/0x3b06f800 ulp=1536
+MISMATCH original M=17 K=1024 seed=1234 pattern=cancellation (1,4) serial=-0.00203347206 batch=-0.00203323364 bits=0xbb054400/0xbb054000 ulp=1024
+MISMATCH original M=17 K=1024 seed=1234 pattern=cancellation (2,0) serial=0.00191450119 batch=0.00191354752 bits=0x3afaf000/0x3afad000 ulp=8192
+RESULT,original,17,1024,1234,cancellation,82,85,3.09944152832e-06,0.0738255033557,720896,0,0,2.59462883212e-06,2.18543915143e-06
+RESULT,forced4,17,1024,1234,cancellation,0,85,0,0,0,0,0,2.59462883212e-06,2.59462883212e-06
+RESULT,forced2,17,1024,1234,cancellation,0,85,0,0,0,0,0,2.18543915143e-06,2.18543915143e-06
+MISMATCH original M=17 K=1024 seed=8675309 pattern=random (0,0) serial=0.207982779 batch=0.207983494 bits=0x3e54f970/0x3e54f9a0 ulp=48
+MISMATCH original M=17 K=1024 seed=8675309 pattern=random (0,1) serial=-5.42297792 batch=-5.4229784 bits=0xc0ad8909/0xc0ad890a ulp=1
+MISMATCH original M=17 K=1024 seed=8675309 pattern=random (0,2) serial=1.91822934 batch=1.91823125 bits=0x3ff5888a/0x3ff5889a ulp=16
+MISMATCH original M=17 K=1024 seed=8675309 pattern=random (0,3) serial=15.361701 batch=15.361702 bits=0x4175c987/0x4175c988 ulp=1
+MISMATCH original M=17 K=1024 seed=8675309 pattern=random (0,4) serial=1.4104867 batch=1.41048813 bits=0x3fb48ad4/0x3fb48ae0 ulp=12
+MISMATCH original M=17 K=1024 seed=8675309 pattern=random (1,0) serial=1.98630571 batch=1.98630595 bits=0x3ffe3f44/0x3ffe3f46 ulp=2
+MISMATCH original M=17 K=1024 seed=8675309 pattern=random (1,1) serial=-7.94003773 batch=-7.94003868 bits=0xc0fe14ca/0xc0fe14cc ulp=2
+MISMATCH original M=17 K=1024 seed=8675309 pattern=random (1,3) serial=1.50413179 batch=1.50413132 bits=0x3fc08764/0x3fc08760 ulp=4
+MISMATCH original M=17 K=1024 seed=8675309 pattern=random (1,4) serial=-1.75491428 batch=-1.7549119 bits=0xbfe0a108/0xbfe0a0f4 ulp=20
+MISMATCH original M=17 K=1024 seed=8675309 pattern=random (2,0) serial=-13.2283764 batch=-13.2283745 bits=0xc153a76e/0xc153a76c ulp=2
+RESULT,original,17,1024,8675309,random,71,85,5.72204589844e-06,7.76089008096e-06,120,0,0,2.81727710671e-06,2.90476879172e-06
+RESULT,forced4,17,1024,8675309,random,0,85,0,0,0,0,0,2.81727710671e-06,2.81727710671e-06
+RESULT,forced2,17,1024,8675309,random,0,85,0,0,0,0,0,2.90476879172e-06,2.90476879172e-06
+MISMATCH original M=17 K=1024 seed=8675309 pattern=cancellation (0,0) serial=0.003008008 batch=0.00300860405 bits=0x3b452200/0x3b452c00 ulp=2560
+MISMATCH original M=17 K=1024 seed=8675309 pattern=cancellation (0,1) serial=-6.87837601e-05 batch=-6.80685043e-05 bits=0xb8904000/0xb88ec000 ulp=98304
+MISMATCH original M=17 K=1024 seed=8675309 pattern=cancellation (0,3) serial=-0.0019466877 batch=-0.00194740295 bits=0xbaff2800/0xbaff4000 ulp=6144
+MISMATCH original M=17 K=1024 seed=8675309 pattern=cancellation (0,4) serial=-0.00186991692 batch=-0.00186920166 bits=0xbaf51800/0xbaf50000 ulp=6144
+MISMATCH original M=17 K=1024 seed=8675309 pattern=cancellation (1,0) serial=0.00130736828 batch=0.00130677223 bits=0x3aab5c00/0x3aab4800 ulp=5120
+MISMATCH original M=17 K=1024 seed=8675309 pattern=cancellation (1,1) serial=-0.000590980053 batch=-0.000591993332 bits=0xba1aec00/0xba1b3000 ulp=17408
+MISMATCH original M=17 K=1024 seed=8675309 pattern=cancellation (1,2) serial=0.00153541565 batch=0.00153553486 bits=0x3ac94000/0x3ac94400 ulp=1024
+MISMATCH original M=17 K=1024 seed=8675309 pattern=cancellation (1,4) serial=0.00449609756 batch=0.00449824333 bits=0x3b935400/0x3b936600 ulp=4608
+MISMATCH original M=17 K=1024 seed=8675309 pattern=cancellation (2,0) serial=0.000559091568 batch=0.000561237335 bits=0x3a129000/0x3a132000 ulp=36864
+MISMATCH original M=17 K=1024 seed=8675309 pattern=cancellation (2,1) serial=-0.000915765762 batch=-0.000915050507 bits=0xba701000/0xba6fe000 ulp=12288
+RESULT,original,17,1024,8675309,cancellation,82,85,3.09944152832e-06,0.0892857142857,1310720,0,0,2.55293821438e-06,2.81091013821e-06
+RESULT,forced4,17,1024,8675309,cancellation,0,85,0,0,0,0,0,2.55293821438e-06,2.55293821438e-06
+RESULT,forced2,17,1024,8675309,cancellation,0,85,0,0,0,0,0,2.81091013821e-06,2.81091013821e-06
+MISMATCH original M=17 K=4096 seed=1 pattern=random (0,0) serial=18.2315826 batch=18.2315865 bits=0x4191da48/0x4191da4a ulp=2
+MISMATCH original M=17 K=4096 seed=1 pattern=random (0,1) serial=26.410059 batch=26.4100513 bits=0x41d347cd/0x41d347c9 ulp=4
+MISMATCH original M=17 K=4096 seed=1 pattern=random (0,2) serial=-25.1489906 batch=-25.1489944 bits=0xc1c93122/0xc1c93124 ulp=2
+MISMATCH original M=17 K=4096 seed=1 pattern=random (0,3) serial=0.190475941 batch=0.19047451 bits=0x3e430c20/0x3e430bc0 ulp=96
+MISMATCH original M=17 K=4096 seed=1 pattern=random (0,4) serial=-34.6938629 batch=-34.6938705 bits=0xc20ac684/0xc20ac686 ulp=2
+MISMATCH original M=17 K=4096 seed=1 pattern=random (1,0) serial=-6.58322763 batch=-6.58322525 bits=0xc0d2a9cd/0xc0d2a9c8 ulp=5
+MISMATCH original M=17 K=4096 seed=1 pattern=random (1,2) serial=18.6420231 batch=18.6420212 bits=0x419522dd/0x419522dc ulp=1
+MISMATCH original M=17 K=4096 seed=1 pattern=random (1,3) serial=18.2811394 batch=18.2811432 bits=0x41923fc6/0x41923fc8 ulp=2
+MISMATCH original M=17 K=4096 seed=1 pattern=random (1,4) serial=29.387291 batch=29.3872948 bits=0x41eb192c/0x41eb192e ulp=2
+MISMATCH original M=17 K=4096 seed=1 pattern=random (2,0) serial=13.4936695 batch=13.4936752 bits=0x4157e612/0x4157e618 ulp=6
+RESULT,original,17,4096,1,random,68,85,1.33514404297e-05,9.09906279653e-05,896,0,0,4.98040849095e-06,1.08375444796e-05
+RESULT,forced4,17,4096,1,random,0,85,0,0,0,0,0,4.98040849095e-06,4.98040849095e-06
+RESULT,forced2,17,4096,1,random,0,85,0,0,0,0,0,1.08375444796e-05,1.08375444796e-05
+MISMATCH original M=17 K=4096 seed=1 pattern=cancellation (0,0) serial=0.00743854046 batch=0.00743818283 bits=0x3bf3bf00/0x3bf3bc00 ulp=768
+MISMATCH original M=17 K=4096 seed=1 pattern=cancellation (0,1) serial=-0.000407218933 batch=-0.000416755676 bits=0xb9d58000/0xb9da8000 ulp=327680
+MISMATCH original M=17 K=4096 seed=1 pattern=cancellation (0,2) serial=0.00134241581 batch=0.00134038925 bits=0x3aaff400/0x3aafb000 ulp=17408
+MISMATCH original M=17 K=4096 seed=1 pattern=cancellation (0,3) serial=0.00364291668 batch=0.00363969803 bits=0x3b6ebe00/0x3b6e8800 ulp=13824
+MISMATCH original M=17 K=4096 seed=1 pattern=cancellation (0,4) serial=0.00238597393 batch=0.00238370895 bits=0x3b1c5e00/0x3b1c3800 ulp=9728
+MISMATCH original M=17 K=4096 seed=1 pattern=cancellation (1,0) serial=0.000639915466 batch=0.000638961792 bits=0x3a27c000/0x3a278000 ulp=16384
+MISMATCH original M=17 K=4096 seed=1 pattern=cancellation (1,2) serial=-0.00377607346 batch=-0.00377178192 bits=0xbb777800/0xbb773000 ulp=18432
+MISMATCH original M=17 K=4096 seed=1 pattern=cancellation (1,3) serial=0.00358748436 batch=0.00359272957 bits=0x3b6b1c00/0x3b6b7400 ulp=22528
+MISMATCH original M=17 K=4096 seed=1 pattern=cancellation (2,0) serial=-0.00376796722 batch=-0.00377178192 bits=0xbb76f000/0xbb773000 ulp=16384
+MISMATCH original M=17 K=4096 seed=1 pattern=cancellation (2,1) serial=-2.62260437e-06 batch=8.58306885e-06 bits=0xb6300000/0x37100000 ulp=1832910849
+RESULT,original,17,4096,1,cancellation,82,85,1.12056732178e-05,1.30555555556,1832910849,0,0,5.24155159654e-06,9.22603183462e-06
+RESULT,forced4,17,4096,1,cancellation,0,85,0,0,0,0,0,5.24155159654e-06,5.24155159654e-06
+RESULT,forced2,17,4096,1,cancellation,0,85,0,0,0,0,0,9.22603183462e-06,9.22603183462e-06
+MISMATCH original M=17 K=4096 seed=1234 pattern=random (0,0) serial=18.7940788 batch=18.794075 bits=0x41965a46/0x41965a44 ulp=2
+MISMATCH original M=17 K=4096 seed=1234 pattern=random (0,1) serial=40.3606644 batch=40.3606606 bits=0x42217152/0x42217151 ulp=1
+MISMATCH original M=17 K=4096 seed=1234 pattern=random (0,2) serial=-25.617012 batch=-25.6170139 bits=0xc1ccefa4/0xc1ccefa5 ulp=1
+MISMATCH original M=17 K=4096 seed=1234 pattern=random (0,3) serial=26.2754574 batch=26.2754555 bits=0x41d23423/0x41d23422 ulp=1
+MISMATCH original M=17 K=4096 seed=1234 pattern=random (0,4) serial=35.5647354 batch=35.5647316 bits=0x420e424a/0x420e4249 ulp=1
+MISMATCH original M=17 K=4096 seed=1234 pattern=random (1,0) serial=-30.5582275 batch=-30.558218 bits=0xc1f47740/0xc1f4773b ulp=5
+MISMATCH original M=17 K=4096 seed=1234 pattern=random (1,1) serial=9.3733654 batch=9.37337112 bits=0x4115f94e/0x4115f954 ulp=6
+MISMATCH original M=17 K=4096 seed=1234 pattern=random (1,2) serial=12.3926144 batch=12.3926163 bits=0x41464826/0x41464828 ulp=2
+MISMATCH original M=17 K=4096 seed=1234 pattern=random (1,3) serial=-17.2299232 batch=-17.2299194 bits=0xc189d6e2/0xc189d6e0 ulp=2
+MISMATCH original M=17 K=4096 seed=1234 pattern=random (2,0) serial=-14.5847797 batch=-14.5847778 bits=0xc1695b42/0xc1695b40 ulp=2
+RESULT,original,17,4096,1234,random,75,85,1.14440917969e-05,8.35087016067e-06,96,0,0,6.97164809083e-06,8.25082108236e-06
+RESULT,forced4,17,4096,1234,random,0,85,0,0,0,0,0,6.97164809083e-06,6.97164809083e-06
+RESULT,forced2,17,4096,1234,random,0,85,0,0,0,0,0,8.25082108236e-06,8.25082108236e-06
+MISMATCH original M=17 K=4096 seed=1234 pattern=cancellation (0,0) serial=0.00602197647 batch=0.00602149963 bits=0x3bc55400/0x3bc55000 ulp=1024
+MISMATCH original M=17 K=4096 seed=1234 pattern=cancellation (0,1) serial=-0.00231456757 batch=-0.00231933594 bits=0xbb17b000/0xbb180000 ulp=20480
+MISMATCH original M=17 K=4096 seed=1234 pattern=cancellation (0,2) serial=0.000930309296 batch=0.000929355621 bits=0x3a73e000/0x3a73a000 ulp=16384
+MISMATCH original M=17 K=4096 seed=1234 pattern=cancellation (0,3) serial=0.000318288803 batch=0.000318527222 bits=0x39a6e000/0x39a70000 ulp=8192
+MISMATCH original M=17 K=4096 seed=1234 pattern=cancellation (0,4) serial=0.00339221954 batch=0.00339174271 bits=0x3b5e5000/0x3b5e4800 ulp=2048
+MISMATCH original M=17 K=4096 seed=1234 pattern=cancellation (1,0) serial=-0.00146627426 batch=-0.00146389008 bits=0xbac03000/0xbabfe000 ulp=20480
+MISMATCH original M=17 K=4096 seed=1234 pattern=cancellation (1,1) serial=-0.00324249268 batch=-0.00323700905 bits=0xbb548000/0xbb542400 ulp=23552
+MISMATCH original M=17 K=4096 seed=1234 pattern=cancellation (1,2) serial=0.0024034977 batch=0.00239944458 bits=0x3b1d8400/0x3b1d4000 ulp=17408
+MISMATCH original M=17 K=4096 seed=1234 pattern=cancellation (1,3) serial=0.000818014145 batch=0.000816345215 bits=0x3a567000/0x3a560000 ulp=28672
+MISMATCH original M=17 K=4096 seed=1234 pattern=cancellation (1,4) serial=-0.00292754173 batch=-0.00293302536 bits=0xbb3fdc00/0xbb403800 ulp=23552
+RESULT,original,17,4096,1234,cancellation,83,85,9.05990600586e-06,0.295774647887,4587520,0,0,5.71139723338e-06,9.27835288411e-06
+RESULT,forced4,17,4096,1234,cancellation,0,85,0,0,0,0,0,5.71139723338e-06,5.71139723338e-06
+RESULT,forced2,17,4096,1234,cancellation,0,85,0,0,0,0,0,9.27835288411e-06,9.27835288411e-06
+MISMATCH original M=17 K=4096 seed=8675309 pattern=random (0,0) serial=5.88468885 batch=5.88469315 bits=0x40bc4f5f/0x40bc4f68 ulp=9
+MISMATCH original M=17 K=4096 seed=8675309 pattern=random (0,1) serial=1.90419722 batch=1.90419388 bits=0x3ff3bcbc/0x3ff3bca0 ulp=28
+MISMATCH original M=17 K=4096 seed=8675309 pattern=random (0,4) serial=39.9238663 batch=39.9238701 bits=0x421fb20a/0x421fb20b ulp=1
+MISMATCH original M=17 K=4096 seed=8675309 pattern=random (1,0) serial=31.7470016 batch=31.7469978 bits=0x41fdf9dc/0x41fdf9da ulp=2
+MISMATCH original M=17 K=4096 seed=8675309 pattern=random (1,1) serial=-15.8109512 batch=-15.8109484 bits=0xc17cf9a8/0xc17cf9a5 ulp=3
+MISMATCH original M=17 K=4096 seed=8675309 pattern=random (1,2) serial=7.49775696 batch=7.49775314 bits=0x40efeda0/0x40efed98 ulp=8
+MISMATCH original M=17 K=4096 seed=8675309 pattern=random (1,3) serial=30.1190948 batch=30.1190987 bits=0x41f0f3e8/0x41f0f3ea ulp=2
+MISMATCH original M=17 K=4096 seed=8675309 pattern=random (1,4) serial=19.7751827 batch=19.7751751 bits=0x419e3393/0x419e338f ulp=4
+MISMATCH original M=17 K=4096 seed=8675309 pattern=random (2,0) serial=-28.346653 batch=-28.3466549 bits=0xc1e2c5f2/0xc1e2c5f3 ulp=1
+MISMATCH original M=17 K=4096 seed=8675309 pattern=random (2,1) serial=8.03270531 batch=8.03270912 bits=0x410085f6/0x410085fa ulp=4
+RESULT,original,17,4096,8675309,random,74,85,1.14440917969e-05,8.61681735905e-06,124,0,0,8.68761406991e-06,9.0775307342e-06
+RESULT,forced4,17,4096,8675309,random,0,85,0,0,0,0,0,8.68761406991e-06,8.68761406991e-06
+RESULT,forced2,17,4096,8675309,random,0,85,0,0,0,0,0,9.0775307342e-06,9.0775307342e-06
+MISMATCH original M=17 K=4096 seed=8675309 pattern=cancellation (0,0) serial=-0.00204801559 batch=-0.00204086304 bits=0xbb063800/0xbb05c000 ulp=30720
+MISMATCH original M=17 K=4096 seed=8675309 pattern=cancellation (0,1) serial=0.000308990479 batch=0.000306129456 bits=0x39a20000/0x39a08000 ulp=98304
+MISMATCH original M=17 K=4096 seed=8675309 pattern=cancellation (0,2) serial=-0.0033121109 batch=-0.00331306458 bits=0xbb591000/0xbb592000 ulp=4096
+MISMATCH original M=17 K=4096 seed=8675309 pattern=cancellation (0,3) serial=-0.00184345245 batch=-0.00184392929 bits=0xbaf1a000/0xbaf1b000 ulp=4096
+MISMATCH original M=17 K=4096 seed=8675309 pattern=cancellation (0,4) serial=-0.0021853447 batch=-0.00218248367 bits=0xbb0f3800/0xbb0f0800 ulp=12288
+MISMATCH original M=17 K=4096 seed=8675309 pattern=cancellation (1,0) serial=0.0046620369 batch=0.00466156006 bits=0x3b98c400/0x3b98c000 ulp=1024
+MISMATCH original M=17 K=4096 seed=8675309 pattern=cancellation (1,1) serial=0.00345611572 batch=0.0034570694 bits=0x3b628000/0x3b629000 ulp=4096
+MISMATCH original M=17 K=4096 seed=8675309 pattern=cancellation (1,2) serial=0.000967621803 batch=0.000972747803 bits=0x3a7da800/0x3a7f0000 ulp=88064
+MISMATCH original M=17 K=4096 seed=8675309 pattern=cancellation (1,3) serial=-0.00652623177 batch=-0.00651741028 bits=0xbbd5da00/0xbbd59000 ulp=18944
+MISMATCH original M=17 K=4096 seed=8675309 pattern=cancellation (1,4) serial=0.00655317307 batch=0.00654792786 bits=0x3bd6bc00/0x3bd69000 ulp=11264
+RESULT,original,17,4096,8675309,cancellation,83,85,1.07288360596e-05,0.0286677908938,278528,0,0,6.46740659249e-06,8.68422623823e-06
+RESULT,forced4,17,4096,8675309,cancellation,0,85,0,0,0,0,0,6.46740659249e-06,6.46740659249e-06
+RESULT,forced2,17,4096,8675309,cancellation,0,85,0,0,0,0,0,8.68422623823e-06,8.68422623823e-06
+MISMATCH original M=17 K=16384 seed=1 pattern=random (0,0) serial=15.1746721 batch=15.1746578 bits=0x4172cb75/0x4172cb66 ulp=15
+MISMATCH original M=17 K=16384 seed=1 pattern=random (0,1) serial=-43.7827911 batch=-43.7827988 bits=0xc22f2194/0xc22f2196 ulp=2
+MISMATCH original M=17 K=16384 seed=1 pattern=random (0,2) serial=14.0673313 batch=14.0673389 bits=0x416113ca/0x416113d2 ulp=8
+MISMATCH original M=17 K=16384 seed=1 pattern=random (0,3) serial=-32.7045288 batch=-32.7044983 bits=0xc202d170/0xc202d168 ulp=8
+MISMATCH original M=17 K=16384 seed=1 pattern=random (0,4) serial=-17.803875 batch=-17.8038731 bits=0xc18e6e56/0xc18e6e55 ulp=1
+MISMATCH original M=17 K=16384 seed=1 pattern=random (1,0) serial=18.350317 batch=18.3502998 bits=0x4192cd73/0x4192cd6a ulp=9
+MISMATCH original M=17 K=16384 seed=1 pattern=random (1,2) serial=-66.5026932 batch=-66.5026703 bits=0xc2850161/0xc285015e ulp=3
+MISMATCH original M=17 K=16384 seed=1 pattern=random (1,3) serial=48.6443291 batch=48.6443176 bits=0x424293cb/0x424293c8 ulp=3
+MISMATCH original M=17 K=16384 seed=1 pattern=random (1,4) serial=64.0511246 batch=64.0511322 bits=0x42801a2d/0x42801a2e ulp=1
+MISMATCH original M=17 K=16384 seed=1 pattern=random (2,0) serial=10.9764423 batch=10.9764557 bits=0x412f9f82/0x412f9f90 ulp=14
+RESULT,original,17,16384,1,random,71,85,3.81469726562e-05,3.89786517956e-05,464,0,0,2.51961218964e-05,3.63446050642e-05
+RESULT,forced4,17,16384,1,random,0,85,0,0,0,0,0,2.51961218964e-05,2.51961218964e-05
+RESULT,forced2,17,16384,1,random,0,85,0,0,0,0,0,3.63446050642e-05,3.63446050642e-05
+MISMATCH original M=17 K=16384 seed=1 pattern=cancellation (0,0) serial=-0.00437998772 batch=-0.00439071655 bits=0xbb8f8600/0xbb8fe000 ulp=23040
+MISMATCH original M=17 K=16384 seed=1 pattern=cancellation (0,1) serial=-0.000411987305 batch=-0.000389099121 bits=0xb9d80000/0xb9cc0000 ulp=786432
+MISMATCH original M=17 K=16384 seed=1 pattern=cancellation (0,2) serial=0.0066947937 batch=0.00669288635 bits=0x3bdb6000/0x3bdb5000 ulp=4096
+MISMATCH original M=17 K=16384 seed=1 pattern=cancellation (0,3) serial=-0.0112922192 batch=-0.0112819672 bits=0xbc390300/0xbc38d800 ulp=11008
+MISMATCH original M=17 K=16384 seed=1 pattern=cancellation (0,4) serial=0.00497817993 batch=0.00498390198 bits=0x3ba32000/0x3ba35000 ulp=12288
+MISMATCH original M=17 K=16384 seed=1 pattern=cancellation (1,0) serial=0.00533866882 batch=0.00535202026 bits=0x3baef000/0x3baf6000 ulp=28672
+MISMATCH original M=17 K=16384 seed=1 pattern=cancellation (1,1) serial=0.00532913208 batch=0.00534629822 bits=0x3baea000/0x3baf3000 ulp=36864
+MISMATCH original M=17 K=16384 seed=1 pattern=cancellation (1,2) serial=0.0057964325 batch=0.0057888031 bits=0x3bbdf000/0x3bbdb000 ulp=16384
+MISMATCH original M=17 K=16384 seed=1 pattern=cancellation (1,3) serial=0.00528287888 batch=0.00528335571 bits=0x3bad1c00/0x3bad2000 ulp=1024
+MISMATCH original M=17 K=16384 seed=1 pattern=cancellation (1,4) serial=-0.000631332397 batch=-0.000628948212 bits=0xba258000/0xba24e000 ulp=40960
+RESULT,original,17,16384,1,cancellation,84,85,3.48091125488e-05,0.636363636364,11534336,0,0,2.74954665235e-05,2.96890595248e-05
+RESULT,forced4,17,16384,1,cancellation,0,85,0,0,0,0,0,2.74954665235e-05,2.74954665235e-05
+RESULT,forced2,17,16384,1,cancellation,0,85,0,0,0,0,0,2.96890595248e-05,2.96890595248e-05
+MISMATCH original M=17 K=16384 seed=1234 pattern=random (0,1) serial=6.8227663 batch=6.82275581 bits=0x40da541a/0x40da5404 ulp=22
+MISMATCH original M=17 K=16384 seed=1234 pattern=random (0,2) serial=36.8310966 batch=36.8311234 bits=0x4213530b/0x42135312 ulp=7
+MISMATCH original M=17 K=16384 seed=1234 pattern=random (0,3) serial=25.6582642 batch=25.6582527 bits=0x41cd4420/0x41cd441a ulp=6
+MISMATCH original M=17 K=16384 seed=1234 pattern=random (0,4) serial=10.6769276 batch=10.6769123 bits=0x412ad4b2/0x412ad4a2 ulp=16
+MISMATCH original M=17 K=16384 seed=1234 pattern=random (1,0) serial=-28.5052795 batch=-28.5053215 bits=0xc1e40ad0/0xc1e40ae6 ulp=22
+MISMATCH original M=17 K=16384 seed=1234 pattern=random (1,1) serial=4.85798025 batch=4.85798454 bits=0x409b7493/0x409b749c ulp=9
+MISMATCH original M=17 K=16384 seed=1234 pattern=random (1,2) serial=14.170145 batch=14.1701374 bits=0x4162b8ea/0x4162b8e2 ulp=8
+MISMATCH original M=17 K=16384 seed=1234 pattern=random (1,3) serial=-17.9666862 batch=-17.9666939 bits=0xc18fbbc6/0xc18fbbca ulp=4
+MISMATCH original M=17 K=16384 seed=1234 pattern=random (1,4) serial=-136.065933 batch=-136.065948 bits=0xc30810e1/0xc30810e2 ulp=1
+MISMATCH original M=17 K=16384 seed=1234 pattern=random (2,1) serial=-11.4886627 batch=-11.4886684 bits=0xc137d190/0xc137d196 ulp=6
+RESULT,original,17,16384,1234,random,78,85,4.19616699219e-05,1.85125762101e-05,192,0,0,2.40256512853e-05,4.19472453217e-05
+RESULT,forced4,17,16384,1234,random,0,85,0,0,0,0,0,2.40256512853e-05,2.40256512853e-05
+RESULT,forced2,17,16384,1234,random,0,85,0,0,0,0,0,4.19472453217e-05,4.19472453217e-05
+MISMATCH original M=17 K=16384 seed=1234 pattern=cancellation (0,0) serial=-0.00698637962 batch=-0.00697994232 bits=0xbbe4ee00/0xbbe4b800 ulp=13824
+MISMATCH original M=17 K=16384 seed=1234 pattern=cancellation (0,1) serial=0.00833535194 batch=0.00832557678 bits=0x3c089100/0x3c086800 ulp=10496
+MISMATCH original M=17 K=16384 seed=1234 pattern=cancellation (0,2) serial=0.00170946121 batch=0.00169992447 bits=0x3ae01000/0x3aded000 ulp=81920
+MISMATCH original M=17 K=16384 seed=1234 pattern=cancellation (0,3) serial=0.0132107735 batch=0.0132040977 bits=0x3c587200/0x3c585600 ulp=7168
+MISMATCH original M=17 K=16384 seed=1234 pattern=cancellation (0,4) serial=0.00590801239 batch=0.00590324402 bits=0x3bc19800/0x3bc17000 ulp=10240
+MISMATCH original M=17 K=16384 seed=1234 pattern=cancellation (1,0) serial=-0.01466465 batch=-0.0146942139 bits=0xbc704400/0xbc70c000 ulp=31744
+MISMATCH original M=17 K=16384 seed=1234 pattern=cancellation (1,1) serial=-0.00766217709 batch=-0.00765609741 bits=0xbbfb1300/0xbbfae000 ulp=13056
+MISMATCH original M=17 K=16384 seed=1234 pattern=cancellation (1,2) serial=0.0010638237 batch=0.00105667114 bits=0x3a8b7000/0x3a8a8000 ulp=61440
+MISMATCH original M=17 K=16384 seed=1234 pattern=cancellation (1,3) serial=0.00187683105 batch=0.00189971924 bits=0x3af60000/0x3af90000 ulp=196608
+MISMATCH original M=17 K=16384 seed=1234 pattern=cancellation (1,4) serial=0.0119113922 batch=0.0119132996 bits=0x3c432800/0x3c433000 ulp=2048
+RESULT,original,17,16384,1234,cancellation,84,85,4.57763671875e-05,0.2578125,4325376,0,0,2.14439460542e-05,3.49218660284e-05
+RESULT,forced4,17,16384,1234,cancellation,0,85,0,0,0,0,0,2.14439460542e-05,2.14439460542e-05
+RESULT,forced2,17,16384,1234,cancellation,0,85,0,0,0,0,0,3.49218660284e-05,3.49218660284e-05
+MISMATCH original M=17 K=16384 seed=8675309 pattern=random (0,0) serial=67.1452789 batch=67.145256 bits=0x42864a62/0x42864a5f ulp=3
+MISMATCH original M=17 K=16384 seed=8675309 pattern=random (0,1) serial=-56.1843872 batch=-56.1843948 bits=0xc260bcd0/0xc260bcd2 ulp=2
+MISMATCH original M=17 K=16384 seed=8675309 pattern=random (0,2) serial=-55.9727745 batch=-55.9727554 bits=0xc25fe41f/0xc25fe41a ulp=5
+MISMATCH original M=17 K=16384 seed=8675309 pattern=random (0,3) serial=-46.3828239 batch=-46.3828049 bits=0xc2398803/0xc23987fe ulp=5
+MISMATCH original M=17 K=16384 seed=8675309 pattern=random (0,4) serial=55.0836105 batch=55.0836258 bits=0x425c559e/0x425c55a2 ulp=4
+MISMATCH original M=17 K=16384 seed=8675309 pattern=random (1,1) serial=43.7217026 batch=43.721714 bits=0x422ee306/0x422ee309 ulp=3
+MISMATCH original M=17 K=16384 seed=8675309 pattern=random (1,2) serial=34.4127426 batch=34.4127579 bits=0x4209a6a6/0x4209a6aa ulp=4
+MISMATCH original M=17 K=16384 seed=8675309 pattern=random (1,3) serial=-78.5252533 batch=-78.5252228 bits=0xc29d0cee/0xc29d0cea ulp=4
+MISMATCH original M=17 K=16384 seed=8675309 pattern=random (2,0) serial=-25.1559563 batch=-25.1559677 bits=0xc1c93f66/0xc1c93f6c ulp=6
+MISMATCH original M=17 K=16384 seed=8675309 pattern=random (2,1) serial=13.7146091 batch=13.7145958 bits=0x415b6f0a/0x415b6efc ulp=14
+RESULT,original,17,16384,8675309,random,73,85,4.57763671875e-05,6.65188470067e-05,768,0,0,2.66092882129e-05,2.93902583621e-05
+RESULT,forced4,17,16384,8675309,random,0,85,0,0,0,0,0,2.66092882129e-05,2.66092882129e-05
+RESULT,forced2,17,16384,8675309,random,0,85,0,0,0,0,0,2.93902583621e-05,2.93902583621e-05
+MISMATCH original M=17 K=16384 seed=8675309 pattern=cancellation (0,0) serial=-0.00433349609 batch=-0.00434589386 bits=0xbb8e0000/0xbb8e6800 ulp=26624
+MISMATCH original M=17 K=16384 seed=8675309 pattern=cancellation (0,1) serial=-0.00331735611 batch=-0.0033531189 bits=0xbb596800/0xbb5bc000 ulp=153600
+MISMATCH original M=17 K=16384 seed=8675309 pattern=cancellation (0,2) serial=0.00366353989 batch=0.00364589691 bits=0x3b701800/0x3b6ef000 ulp=75776
+MISMATCH original M=17 K=16384 seed=8675309 pattern=cancellation (0,3) serial=0.00909662247 batch=0.00910377502 bits=0x3c150a00/0x3c152800 ulp=7680
+MISMATCH original M=17 K=16384 seed=8675309 pattern=cancellation (0,4) serial=0.00966930389 batch=0.00968742371 bits=0x3c1e6c00/0x3c1eb800 ulp=19456
+MISMATCH original M=17 K=16384 seed=8675309 pattern=cancellation (1,0) serial=0.0078701973 batch=0.00785827637 bits=0x3c00f200/0x3c00c000 ulp=12800
+MISMATCH original M=17 K=16384 seed=8675309 pattern=cancellation (1,2) serial=0.00443816185 batch=0.00444507599 bits=0x3b916e00/0x3b91a800 ulp=14848
+MISMATCH original M=17 K=16384 seed=8675309 pattern=cancellation (1,3) serial=-0.000351905823 batch=-0.000350952148 bits=0xb9b88000/0xb9b80000 ulp=32768
+MISMATCH original M=17 K=16384 seed=8675309 pattern=cancellation (1,4) serial=-0.00669670105 batch=-0.00667190552 bits=0xbbdb7000/0xbbdaa000 ulp=53248
+MISMATCH original M=17 K=16384 seed=8675309 pattern=cancellation (2,0) serial=-0.0096654892 batch=-0.00969171524 bits=0xbc1e5c00/0xbc1eca00 ulp=28160
+RESULT,original,17,16384,8675309,cancellation,82,85,4.14848327637e-05,0.25,4063232,0,0,2.99100302558e-05,4.60537705887e-05
+RESULT,forced4,17,16384,8675309,cancellation,0,85,0,0,0,0,0,2.99100302558e-05,2.99100302558e-05
+RESULT,forced2,17,16384,8675309,cancellation,0,85,0,0,0,0,0,4.60537705887e-05,4.60537705887e-05
+MISMATCH original M=64 K=1024 seed=1 pattern=random (0,0) serial=15.531394 batch=15.5313969 bits=0x41788097/0x4178809a ulp=3
+MISMATCH original M=64 K=1024 seed=1 pattern=random (0,1) serial=12.0498791 batch=12.0498781 bits=0x4140cc4e/0x4140cc4d ulp=1
+MISMATCH original M=64 K=1024 seed=1 pattern=random (0,2) serial=-4.58479643 batch=-4.58479786 bits=0xc092b6a7/0xc092b6aa ulp=3
+MISMATCH original M=64 K=1024 seed=1 pattern=random (0,4) serial=-12.6089802 batch=-12.6089783 bits=0xc149be62/0xc149be60 ulp=2
+MISMATCH original M=64 K=1024 seed=1 pattern=random (1,1) serial=-1.62061477 batch=-1.62061357 bits=0xbfcf704e/0xbfcf7044 ulp=10
+MISMATCH original M=64 K=1024 seed=1 pattern=random (1,2) serial=2.21343994 batch=2.21343827 bits=0x400da900/0x400da8f9 ulp=7
+MISMATCH original M=64 K=1024 seed=1 pattern=random (1,3) serial=-28.3786869 batch=-28.378685 bits=0xc1e3078d/0xc1e3078c ulp=1
+MISMATCH original M=64 K=1024 seed=1 pattern=random (1,4) serial=-20.621191 batch=-20.6211929 bits=0xc1a4f833/0xc1a4f834 ulp=1
+MISMATCH original M=64 K=1024 seed=1 pattern=random (2,0) serial=-15.4363174 batch=-15.4363194 bits=0xc176fb28/0xc176fb2a ulp=2
+MISMATCH original M=64 K=1024 seed=1 pattern=random (2,1) serial=1.24098444 batch=1.24098563 bits=0x3f9ed894/0x3f9ed89e ulp=10
+RESULT,original,64,1024,1,random,238,320,3.81469726562e-06,3.93767965663e-05,384,0,0,3.29300107182e-06,4.14038703411e-06
+RESULT,forced4,64,1024,1,random,0,320,0,0,0,0,0,3.29300107182e-06,3.29300107182e-06
+RESULT,forced2,64,1024,1,random,0,320,0,0,0,0,0,4.14038703411e-06,4.14038703411e-06
+MISMATCH original M=64 K=1024 seed=1 pattern=cancellation (0,0) serial=-0.00173401833 batch=-0.00173139572 bits=0xbae34800/0xbae2f000 ulp=22528
+MISMATCH original M=64 K=1024 seed=1 pattern=cancellation (0,1) serial=0.00143933296 batch=0.00143814087 bits=0x3abca800/0x3abc8000 ulp=10240
+MISMATCH original M=64 K=1024 seed=1 pattern=cancellation (0,2) serial=0.00302910805 batch=0.00302958488 bits=0x3b468400/0x3b468c00 ulp=2048
+MISMATCH original M=64 K=1024 seed=1 pattern=cancellation (0,3) serial=0.00031208992 batch=0.000309586525 bits=0x39a3a000/0x39a25000 ulp=86016
+MISMATCH original M=64 K=1024 seed=1 pattern=cancellation (0,4) serial=0.00237751007 batch=0.00237679482 bits=0x3b1bd000/0x3b1bc400 ulp=3072
+MISMATCH original M=64 K=1024 seed=1 pattern=cancellation (1,0) serial=0.00117969513 batch=0.00117921829 bits=0x3a9aa000/0x3a9a9000 ulp=4096
+MISMATCH original M=64 K=1024 seed=1 pattern=cancellation (1,1) serial=-0.00156998634 batch=-0.00156879425 bits=0xbacdc800/0xbacda000 ulp=10240
+MISMATCH original M=64 K=1024 seed=1 pattern=cancellation (1,2) serial=-0.000210106373 batch=-0.000210762024 bits=0xb95c5000/0xb95d0000 ulp=45056
+MISMATCH original M=64 K=1024 seed=1 pattern=cancellation (1,3) serial=0.00130271912 batch=0.00130414963 bits=0x3aaac000/0x3aaaf000 ulp=12288
+MISMATCH original M=64 K=1024 seed=1 pattern=cancellation (1,4) serial=-0.00218963623 batch=-0.00218975544 bits=0xbb0f8000/0xbb0f8200 ulp=512
+RESULT,original,64,1024,1,cancellation,304,320,4.41074371338e-06,0.26,3407872,0,0,2.76302312696e-06,3.28719197618e-06
+RESULT,forced4,64,1024,1,cancellation,0,320,0,0,0,0,0,2.76302312696e-06,2.76302312696e-06
+RESULT,forced2,64,1024,1,cancellation,0,320,0,0,0,0,0,3.28719197618e-06,3.28719197618e-06
+MISMATCH original M=64 K=1024 seed=1234 pattern=random (0,0) serial=3.10386181 batch=3.10386062 bits=0x4046a5ac/0x4046a5a7 ulp=5
+MISMATCH original M=64 K=1024 seed=1234 pattern=random (0,2) serial=11.3839998 batch=11.3840008 bits=0x413624dd/0x413624de ulp=1
+MISMATCH original M=64 K=1024 seed=1234 pattern=random (1,0) serial=13.3545036 batch=13.3545046 bits=0x4155ac0c/0x4155ac0d ulp=1
+MISMATCH original M=64 K=1024 seed=1234 pattern=random (1,1) serial=-9.12961197 batch=-9.12961292 bits=0xc11212e4/0xc11212e5 ulp=1
+MISMATCH original M=64 K=1024 seed=1234 pattern=random (1,2) serial=21.4799767 batch=21.4799786 bits=0x41abd6fe/0x41abd6ff ulp=1
+MISMATCH original M=64 K=1024 seed=1234 pattern=random (1,4) serial=6.93032742 batch=6.93032932 bits=0x40ddc53e/0x40ddc542 ulp=4
+MISMATCH original M=64 K=1024 seed=1234 pattern=random (2,0) serial=-1.6499871 batch=-1.64998436 bits=0xbfd332c7/0xbfd332b0 ulp=23
+MISMATCH original M=64 K=1024 seed=1234 pattern=random (2,3) serial=-21.1659107 batch=-21.1659126 bits=0xc1a953c9/0xc1a953ca ulp=1
+MISMATCH original M=64 K=1024 seed=1234 pattern=random (2,4) serial=5.57898331 batch=5.57898474 bits=0x40b28708/0x40b2870b ulp=3
+MISMATCH original M=64 K=1024 seed=1234 pattern=random (3,1) serial=-4.17684555 batch=-4.17684507 bits=0xc085a8b8/0xc085a8b7 ulp=1
+RESULT,original,64,1024,1234,random,249,320,3.81469726562e-06,2.95037469759e-05,288,0,0,3.21302663053e-06,3.38169635938e-06
+RESULT,forced4,64,1024,1234,random,0,320,0,0,0,0,0,3.21302663053e-06,3.21302663053e-06
+RESULT,forced2,64,1024,1234,random,0,320,0,0,0,0,0,3.38169635938e-06,3.38169635938e-06
+MISMATCH original M=64 K=1024 seed=1234 pattern=cancellation (0,0) serial=-0.005202353 batch=-0.00520408154 bits=0xbbaa7880/0xbbaa8700 ulp=3712
+MISMATCH original M=64 K=1024 seed=1234 pattern=cancellation (0,1) serial=-0.00211310387 batch=-0.00211405754 bits=0xbb0a7c00/0xbb0a8c00 ulp=4096
+MISMATCH original M=64 K=1024 seed=1234 pattern=cancellation (0,2) serial=0.00214982033 batch=0.002150774 bits=0x3b0ce400/0x3b0cf400 ulp=4096
+MISMATCH original M=64 K=1024 seed=1234 pattern=cancellation (0,3) serial=0.00156146288 batch=0.00156116486 bits=0x3accaa00/0x3acca000 ulp=2560
+MISMATCH original M=64 K=1024 seed=1234 pattern=cancellation (0,4) serial=-0.000934958458 batch=-0.000935316086 bits=0xba751800/0xba753000 ulp=6144
+MISMATCH original M=64 K=1024 seed=1234 pattern=cancellation (1,0) serial=-0.00451982021 batch=-0.00452041626 bits=0xbb941b00/0xbb942000 ulp=1280
+MISMATCH original M=64 K=1024 seed=1234 pattern=cancellation (1,1) serial=0.000594973564 batch=0.000593185425 bits=0x3a1bf800/0x3a1b8000 ulp=30720
+MISMATCH original M=64 K=1024 seed=1234 pattern=cancellation (1,2) serial=0.00185608864 batch=0.00185585022 bits=0x3af34800/0x3af34000 ulp=2048
+MISMATCH original M=64 K=1024 seed=1234 pattern=cancellation (1,3) serial=0.00141739845 batch=0.00141716003 bits=0x3ab9c800/0x3ab9c000 ulp=2048
+MISMATCH original M=64 K=1024 seed=1234 pattern=cancellation (1,4) serial=0.000718474388 batch=0.000722169876 bits=0x3a3c5800/0x3a3d5000 ulp=63488
+RESULT,original,64,1024,1234,cancellation,311,320,3.93390655518e-06,0.212121212121,3407872,0,0,2.26701474837e-06,2.87395917853e-06
+RESULT,forced4,64,1024,1234,cancellation,0,320,0,0,0,0,0,2.26701474837e-06,2.26701474837e-06
+RESULT,forced2,64,1024,1234,cancellation,0,320,0,0,0,0,0,2.87395917853e-06,2.87395917853e-06
+MISMATCH original M=64 K=1024 seed=8675309 pattern=random (0,0) serial=12.5654945 batch=12.5654926 bits=0x41490c44/0x41490c42 ulp=2
+MISMATCH original M=64 K=1024 seed=8675309 pattern=random (0,1) serial=2.99345899 batch=2.99345875 bits=0x403f94d5/0x403f94d4 ulp=1
+MISMATCH original M=64 K=1024 seed=8675309 pattern=random (0,3) serial=-10.9889994 batch=-10.9890003 bits=0xc12fd2f1/0xc12fd2f2 ulp=1
+MISMATCH original M=64 K=1024 seed=8675309 pattern=random (0,4) serial=13.5172138 batch=13.5172119 bits=0x41584682/0x41584680 ulp=2
+MISMATCH original M=64 K=1024 seed=8675309 pattern=random (1,1) serial=0.349459648 batch=0.349460602 bits=0x3eb2ec60/0x3eb2ec80 ulp=32
+MISMATCH original M=64 K=1024 seed=8675309 pattern=random (1,3) serial=-19.0661564 batch=-19.0661545 bits=0xc198877d/0xc198877c ulp=1
+MISMATCH original M=64 K=1024 seed=8675309 pattern=random (2,0) serial=0.717672825 batch=0.717674255 bits=0x3f37b968/0x3f37b980 ulp=24
+MISMATCH original M=64 K=1024 seed=8675309 pattern=random (2,1) serial=-11.4145269 batch=-11.4145279 bits=0xc136a1e7/0xc136a1e8 ulp=1
+MISMATCH original M=64 K=1024 seed=8675309 pattern=random (2,2) serial=-1.08411026 batch=-1.08411181 bits=0xbf8ac420/0xbf8ac42d ulp=13
+MISMATCH original M=64 K=1024 seed=8675309 pattern=random (2,3) serial=0.397764444 batch=0.397764206 bits=0x3ecba7c8/0x3ecba7c0 ulp=8
+RESULT,original,64,1024,8675309,random,249,320,5.72204589844e-06,7.8112388104e-05,960,0,0,3.4647780609e-06,3.49629588925e-06
+RESULT,forced4,64,1024,8675309,random,0,320,0,0,0,0,0,3.4647780609e-06,3.4647780609e-06
+RESULT,forced2,64,1024,8675309,random,0,320,0,0,0,0,0,3.49629588925e-06,3.49629588925e-06
+MISMATCH original M=64 K=1024 seed=8675309 pattern=cancellation (0,0) serial=-0.000330448151 batch=-0.000332355499 bits=0xb9ad4000/0xb9ae4000 ulp=65536
+MISMATCH original M=64 K=1024 seed=8675309 pattern=cancellation (0,1) serial=0.00110697746 batch=0.00110769272 bits=0x3a911800/0x3a913000 ulp=6144
+MISMATCH original M=64 K=1024 seed=8675309 pattern=cancellation (0,2) serial=0.00336992741 batch=0.00337052345 bits=0x3b5cda00/0x3b5ce400 ulp=2560
+MISMATCH original M=64 K=1024 seed=8675309 pattern=cancellation (0,3) serial=0.000177383423 batch=0.000175952911 bits=0x393a0000/0x39388000 ulp=98304
+MISMATCH original M=64 K=1024 seed=8675309 pattern=cancellation (0,4) serial=-0.0014578104 batch=-0.00145769119 bits=0xbabf1400/0xbabf1000 ulp=1024
+MISMATCH original M=64 K=1024 seed=8675309 pattern=cancellation (1,0) serial=0.000492155552 batch=0.000492930412 bits=0x3a010400/0x3a013800 ulp=13312
+MISMATCH original M=64 K=1024 seed=8675309 pattern=cancellation (1,1) serial=-0.00469398499 batch=-0.0046942234 bits=0xbb99d000/0xbb99d200 ulp=512
+MISMATCH original M=64 K=1024 seed=8675309 pattern=cancellation (1,2) serial=0.0024869442 batch=0.00248837471 bits=0x3b22fc00/0x3b231400 ulp=6144
+MISMATCH original M=64 K=1024 seed=8675309 pattern=cancellation (1,3) serial=-0.00147294998 batch=-0.00147247314 bits=0xbac11000/0xbac10000 ulp=4096
+MISMATCH original M=64 K=1024 seed=8675309 pattern=cancellation (1,4) serial=-0.000366330147 batch=-0.000363707542 bits=0xb9c01000/0xb9beb000 ulp=90112
+RESULT,original,64,1024,8675309,cancellation,308,320,3.57627868652e-06,1,893386752,0,0,2.40683962094e-06,3.17556882712e-06
+RESULT,forced4,64,1024,8675309,cancellation,0,320,0,0,0,0,0,2.40683962094e-06,2.40683962094e-06
+RESULT,forced2,64,1024,8675309,cancellation,0,320,0,0,0,0,0,3.17556882712e-06,3.17556882712e-06
+MISMATCH original M=64 K=4096 seed=1 pattern=random (0,0) serial=6.08571959 batch=6.08572054 bits=0x40c2be37/0x40c2be39 ulp=2
+MISMATCH original M=64 K=4096 seed=1 pattern=random (0,1) serial=-28.3208752 batch=-28.3208809 bits=0xc1e29127/0xc1e2912a ulp=3
+MISMATCH original M=64 K=4096 seed=1 pattern=random (0,2) serial=22.4859257 batch=22.4859276 bits=0x41b3e32d/0x41b3e32e ulp=1
+MISMATCH original M=64 K=4096 seed=1 pattern=random (0,3) serial=-27.9122849 batch=-27.9122944 bits=0xc1df4c5c/0xc1df4c61 ulp=5
+MISMATCH original M=64 K=4096 seed=1 pattern=random (0,4) serial=-11.2779732 batch=-11.2779808 bits=0xc1347294/0xc134729c ulp=8
+MISMATCH original M=64 K=4096 seed=1 pattern=random (1,0) serial=-37.1850891 batch=-37.1850853 bits=0xc214bd88/0xc214bd87 ulp=1
+MISMATCH original M=64 K=4096 seed=1 pattern=random (1,1) serial=-12.1998882 batch=-12.1998844 bits=0xc14332be/0xc14332ba ulp=4
+MISMATCH original M=64 K=4096 seed=1 pattern=random (1,2) serial=5.66068506 batch=5.66068172 bits=0x40b52455/0x40b5244e ulp=7
+MISMATCH original M=64 K=4096 seed=1 pattern=random (1,3) serial=2.73754883 batch=2.73755741 bits=0x402f3400/0x402f3424 ulp=36
+MISMATCH original M=64 K=4096 seed=1 pattern=random (1,4) serial=14.4583654 batch=14.4583645 bits=0x41675577/0x41675576 ulp=1
+RESULT,original,64,4096,1,random,265,320,1.33514404297e-05,7.73547488784e-05,704,0,0,8.50914830153e-06,8.85128405059e-06
+RESULT,forced4,64,4096,1,random,0,320,0,0,0,0,0,8.50914830153e-06,8.50914830153e-06
+RESULT,forced2,64,4096,1,random,0,320,0,0,0,0,0,8.85128405059e-06,8.85128405059e-06
+MISMATCH original M=64 K=4096 seed=1 pattern=cancellation (0,0) serial=-0.00204145908 batch=-0.0020403862 bits=0xbb05ca00/0xbb05b800 ulp=4608
+MISMATCH original M=64 K=4096 seed=1 pattern=cancellation (0,1) serial=-0.00351381302 batch=-0.00351428986 bits=0xbb664800/0xbb665000 ulp=2048
+MISMATCH original M=64 K=4096 seed=1 pattern=cancellation (0,2) serial=0.00324988365 batch=0.00324726105 bits=0x3b54fc00/0x3b54d000 ulp=11264
+MISMATCH original M=64 K=4096 seed=1 pattern=cancellation (0,3) serial=0.00131964684 batch=0.00131702423 bits=0x3aacf800/0x3aaca000 ulp=22528
+MISMATCH original M=64 K=4096 seed=1 pattern=cancellation (0,4) serial=0.0019505024 batch=0.0019493103 bits=0x3affa800/0x3aff8000 ulp=10240
+MISMATCH original M=64 K=4096 seed=1 pattern=cancellation (1,0) serial=-0.00270581245 batch=-0.00270080566 bits=0xbb315400/0xbb310000 ulp=21504
+MISMATCH original M=64 K=4096 seed=1 pattern=cancellation (1,1) serial=-0.00174856186 batch=-0.00174808502 bits=0xbae53000/0xbae52000 ulp=4096
+MISMATCH original M=64 K=4096 seed=1 pattern=cancellation (1,2) serial=-0.0010894537 batch=-0.00109648705 bits=0xba8ecc00/0xba8fb800 ulp=60416
+MISMATCH original M=64 K=4096 seed=1 pattern=cancellation (1,3) serial=0.00182533264 batch=0.0018286705 bits=0x3aef4000/0x3aefb000 ulp=28672
+MISMATCH original M=64 K=4096 seed=1 pattern=cancellation (1,4) serial=-0.00358319283 batch=-0.00358104706 bits=0xbb6ad400/0xbb6ab000 ulp=9216
+RESULT,original,64,4096,1,cancellation,313,320,1.18017196655e-05,0.121739130435,1835008,0,0,5.87631388083e-06,1.06634234356e-05
+RESULT,forced4,64,4096,1,cancellation,0,320,0,0,0,0,0,5.87631388083e-06,5.87631388083e-06
+RESULT,forced2,64,4096,1,cancellation,0,320,0,0,0,0,0,1.06634234356e-05,1.06634234356e-05
+MISMATCH original M=64 K=4096 seed=1234 pattern=random (0,0) serial=-39.1640205 batch=-39.1640244 bits=0xc21ca7f5/0xc21ca7f6 ulp=1
+MISMATCH original M=64 K=4096 seed=1234 pattern=random (0,1) serial=6.6416111 batch=6.64161968 bits=0x40d48814/0x40d48826 ulp=18
+MISMATCH original M=64 K=4096 seed=1234 pattern=random (0,2) serial=-23.3620872 batch=-23.3620834 bits=0xc1bae58e/0xc1bae58c ulp=2
+MISMATCH original M=64 K=4096 seed=1234 pattern=random (0,4) serial=-5.03456402 batch=-5.03455734 bits=0xc0a11b26/0xc0a11b18 ulp=14
+MISMATCH original M=64 K=4096 seed=1234 pattern=random (1,0) serial=-5.62869596 batch=-5.6286974 bits=0xc0b41e47/0xc0b41e4a ulp=3
+MISMATCH original M=64 K=4096 seed=1234 pattern=random (1,1) serial=-24.0115757 batch=-24.0115776 bits=0xc1c017b5/0xc1c017b6 ulp=1
+MISMATCH original M=64 K=4096 seed=1234 pattern=random (1,3) serial=-3.93382168 batch=-3.93382549 bits=0xc07bc3bc/0xc07bc3cc ulp=16
+MISMATCH original M=64 K=4096 seed=1234 pattern=random (1,4) serial=4.19583654 batch=4.19584179 bits=0x4086444b/0x40864456 ulp=11
+MISMATCH original M=64 K=4096 seed=1234 pattern=random (2,0) serial=17.2063274 batch=17.2063332 bits=0x4189a68f/0x4189a692 ulp=3
+MISMATCH original M=64 K=4096 seed=1234 pattern=random (2,1) serial=12.6554461 batch=12.6554451 bits=0x414a7cb5/0x414a7cb4 ulp=1
+RESULT,original,64,4096,1234,random,265,320,1.14440917969e-05,0.000176317088652,2560,0,0,7.83765733559e-06,9.17631409436e-06
+RESULT,forced4,64,4096,1234,random,0,320,0,0,0,0,0,7.83765733559e-06,7.83765733559e-06
+RESULT,forced2,64,4096,1234,random,0,320,0,0,0,0,0,9.17631409436e-06,9.17631409436e-06
+MISMATCH original M=64 K=4096 seed=1234 pattern=cancellation (0,0) serial=-0.00020813942 batch=-0.000212669373 bits=0xb95a4000/0xb95f0000 ulp=311296
+MISMATCH original M=64 K=4096 seed=1234 pattern=cancellation (0,1) serial=-0.00170063972 batch=-0.00169920921 bits=0xbadee800/0xbadeb800 ulp=12288
+MISMATCH original M=64 K=4096 seed=1234 pattern=cancellation (0,2) serial=-0.00241088867 batch=-0.00240516663 bits=0xbb1e0000/0xbb1da000 ulp=24576
+MISMATCH original M=64 K=4096 seed=1234 pattern=cancellation (0,3) serial=-0.000118732452 batch=-0.000120401382 bits=0xb8f90000/0xb8fc8000 ulp=229376
+MISMATCH original M=64 K=4096 seed=1234 pattern=cancellation (0,4) serial=-0.00398898125 batch=-0.00398445129 bits=0xbb82b600/0xbb829000 ulp=9728
+MISMATCH original M=64 K=4096 seed=1234 pattern=cancellation (1,0) serial=-0.00747919083 batch=-0.00747442245 bits=0xbbf51400/0xbbf4ec00 ulp=10240
+MISMATCH original M=64 K=4096 seed=1234 pattern=cancellation (1,1) serial=-0.00123757124 batch=-0.0012345314 bits=0xbaa23600/0xbaa1d000 ulp=26112
+MISMATCH original M=64 K=4096 seed=1234 pattern=cancellation (1,2) serial=-0.0061852932 batch=-0.00618267059 bits=0xbbcaae00/0xbbca9800 ulp=5632
+MISMATCH original M=64 K=4096 seed=1234 pattern=cancellation (1,3) serial=-0.00616085529 batch=-0.00616121292 bits=0xbbc9e100/0xbbc9e400 ulp=768
+MISMATCH original M=64 K=4096 seed=1234 pattern=cancellation (1,4) serial=0.000358581543 batch=0.000364303589 bits=0x39bc0000/0x39bf0000 ulp=196608
+RESULT,original,64,4096,1234,cancellation,311,320,1.21593475342e-05,1.2,1797259265,0,0,8.05019562078e-06,1.04588787213e-05
+RESULT,forced4,64,4096,1234,cancellation,0,320,0,0,0,0,0,8.05019562078e-06,8.05019562078e-06
+RESULT,forced2,64,4096,1234,cancellation,0,320,0,0,0,0,0,1.04588787213e-05,1.04588787213e-05
+MISMATCH original M=64 K=4096 seed=8675309 pattern=random (0,0) serial=1.45747471 batch=1.45747948 bits=0x3fba8e88/0x3fba8eb0 ulp=40
+MISMATCH original M=64 K=4096 seed=8675309 pattern=random (0,1) serial=-9.95547771 batch=-9.95547485 bits=0xc11f49a3/0xc11f49a0 ulp=3
+MISMATCH original M=64 K=4096 seed=8675309 pattern=random (0,2) serial=15.4674168 batch=15.4674149 bits=0x41777a8a/0x41777a88 ulp=2
+MISMATCH original M=64 K=4096 seed=8675309 pattern=random (0,4) serial=35.186615 batch=35.1866226 bits=0x420cbf18/0x420cbf1a ulp=2
+MISMATCH original M=64 K=4096 seed=8675309 pattern=random (1,1) serial=-2.36188269 batch=-2.36187553 bits=0xc0172916/0xc01728f8 ulp=30
+MISMATCH original M=64 K=4096 seed=8675309 pattern=random (1,2) serial=-8.81918812 batch=-8.81919289 bits=0xc10d1b65/0xc10d1b6a ulp=5
+MISMATCH original M=64 K=4096 seed=8675309 pattern=random (1,3) serial=-10.6860361 batch=-10.6860332 bits=0xc12afa01/0xc12af9fe ulp=3
+MISMATCH original M=64 K=4096 seed=8675309 pattern=random (1,4) serial=-20.0691032 batch=-20.069109 bits=0xc1a08d86/0xc1a08d89 ulp=3
+MISMATCH original M=64 K=4096 seed=8675309 pattern=random (2,1) serial=25.7819824 batch=25.7819862 bits=0x41ce4180/0x41ce4182 ulp=2
+MISMATCH original M=64 K=4096 seed=8675309 pattern=random (2,2) serial=35.3412132 batch=35.341217 bits=0x420d5d67/0x420d5d68 ulp=1
+RESULT,original,64,4096,8675309,random,263,320,2.09808349609e-05,0.000263527758257,3072,0,0,1.29446730028e-05,1.00644969763e-05
+RESULT,forced4,64,4096,8675309,random,0,320,0,0,0,0,0,1.29446730028e-05,1.29446730028e-05
+RESULT,forced2,64,4096,8675309,random,0,320,0,0,0,0,0,1.00644969763e-05,1.00644969763e-05
+MISMATCH original M=64 K=4096 seed=8675309 pattern=cancellation (0,0) serial=0.000782489777 batch=0.000785827637 bits=0x3a4d2000/0x3a4e0000 ulp=57344
+MISMATCH original M=64 K=4096 seed=8675309 pattern=cancellation (0,1) serial=0.00101280212 batch=0.00101947784 bits=0x3a84c000/0x3a85a000 ulp=57344
+MISMATCH original M=64 K=4096 seed=8675309 pattern=cancellation (0,3) serial=0.00160717964 batch=0.00160884857 bits=0x3ad2a800/0x3ad2e000 ulp=14336
+MISMATCH original M=64 K=4096 seed=8675309 pattern=cancellation (0,4) serial=-0.00263786316 batch=-0.00263500214 bits=0xbb2ce000/0xbb2cb000 ulp=12288
+MISMATCH original M=64 K=4096 seed=8675309 pattern=cancellation (1,0) serial=0.00175499916 batch=0.00175666809 bits=0x3ae60800/0x3ae64000 ulp=14336
+MISMATCH original M=64 K=4096 seed=8675309 pattern=cancellation (1,1) serial=-0.00367331505 batch=-0.00366926193 bits=0xbb70bc00/0xbb707800 ulp=17408
+MISMATCH original M=64 K=4096 seed=8675309 pattern=cancellation (1,2) serial=-0.00465250015 batch=-0.0046608448 bits=0xbb987400/0xbb98ba00 ulp=17920
+MISMATCH original M=64 K=4096 seed=8675309 pattern=cancellation (1,3) serial=-0.00211191177 batch=-0.00210666656 bits=0xbb0a6800/0xbb0a1000 ulp=22528
+MISMATCH original M=64 K=4096 seed=8675309 pattern=cancellation (1,4) serial=-0.0025062561 batch=-0.00250911713 bits=0xbb244000/0xbb247000 ulp=12288
+MISMATCH original M=64 K=4096 seed=8675309 pattern=cancellation (2,0) serial=-0.0004748106 batch=-0.000469207764 bits=0xb9f8f000/0xb9f60000 ulp=192512
+RESULT,original,64,4096,8675309,cancellation,311,320,1.21593475342e-05,0.477272727273,7864320,0,0,8.78804176707e-06,1.04266264397e-05
+RESULT,forced4,64,4096,8675309,cancellation,0,320,0,0,0,0,0,8.78804176707e-06,8.78804176707e-06
+RESULT,forced2,64,4096,8675309,cancellation,0,320,0,0,0,0,0,1.04266264397e-05,1.04266264397e-05
+MISMATCH original M=64 K=16384 seed=1 pattern=random (0,0) serial=-102.059753 batch=-102.059738 bits=0xc2cc1e98/0xc2cc1e96 ulp=2
+MISMATCH original M=64 K=16384 seed=1 pattern=random (0,1) serial=-5.7613039 batch=-5.76127958 bits=0xc0b85c9a/0xc0b85c67 ulp=51
+MISMATCH original M=64 K=16384 seed=1 pattern=random (0,2) serial=56.8439713 batch=56.8439751 bits=0x4263603a/0x4263603b ulp=1
+MISMATCH original M=64 K=16384 seed=1 pattern=random (0,3) serial=8.38505173 batch=8.38502121 bits=0x4106292c/0x4106290c ulp=32
+MISMATCH original M=64 K=16384 seed=1 pattern=random (0,4) serial=-59.905571 batch=-59.9055634 bits=0xc26f9f4e/0xc26f9f4c ulp=2
+MISMATCH original M=64 K=16384 seed=1 pattern=random (1,0) serial=-79.5459137 batch=-79.5459061 bits=0xc29f1782/0xc29f1781 ulp=1
+MISMATCH original M=64 K=16384 seed=1 pattern=random (1,1) serial=-6.56361771 batch=-6.563622 bits=0xc0d20928/0xc0d20931 ulp=9
+MISMATCH original M=64 K=16384 seed=1 pattern=random (1,2) serial=-29.6723595 batch=-29.6723614 bits=0xc1ed60fe/0xc1ed60ff ulp=1
+MISMATCH original M=64 K=16384 seed=1 pattern=random (1,3) serial=-30.2688293 batch=-30.2688255 bits=0xc1f22690/0xc1f2268e ulp=2
+MISMATCH original M=64 K=16384 seed=1 pattern=random (1,4) serial=-50.0725365 batch=-50.0725441 bits=0xc2484a47/0xc2484a49 ulp=2
+RESULT,original,64,16384,1,random,293,320,4.95910644531e-05,0.000226740231275,3072,0,0,2.91888427739e-05,4.16159185903e-05
+RESULT,forced4,64,16384,1,random,0,320,0,0,0,0,0,2.91888427739e-05,2.91888427739e-05
+RESULT,forced2,64,16384,1,random,0,320,0,0,0,0,0,4.16159185903e-05,4.16159185903e-05
+MISMATCH original M=64 K=16384 seed=1 pattern=cancellation (0,0) serial=0.00152683258 batch=0.0015335083 bits=0x3ac82000/0x3ac90000 ulp=57344
+MISMATCH original M=64 K=16384 seed=1 pattern=cancellation (0,1) serial=0.00985527039 batch=0.00986671448 bits=0x3c217800/0x3c21a800 ulp=12288
+MISMATCH original M=64 K=16384 seed=1 pattern=cancellation (0,2) serial=-0.0122938156 batch=-0.0122995377 bits=0xbc496c00/0xbc498400 ulp=6144
+MISMATCH original M=64 K=16384 seed=1 pattern=cancellation (0,3) serial=-0.00422763824 batch=-0.00423240662 bits=0xbb8a8800/0xbb8ab000 ulp=10240
+MISMATCH original M=64 K=16384 seed=1 pattern=cancellation (0,4) serial=-0.00107049942 batch=-0.00104427338 bits=0xba8c5000/0xba88e000 ulp=225280
+MISMATCH original M=64 K=16384 seed=1 pattern=cancellation (1,0) serial=0.00816345215 batch=0.00817012787 bits=0x3c05c000/0x3c05dc00 ulp=7168
+MISMATCH original M=64 K=16384 seed=1 pattern=cancellation (1,1) serial=0.00591254234 batch=0.00590181351 bits=0x3bc1be00/0x3bc16400 ulp=23040
+MISMATCH original M=64 K=16384 seed=1 pattern=cancellation (1,2) serial=-0.00520277023 batch=-0.00518989563 bits=0xbbaa7c00/0xbbaa1000 ulp=27648
+MISMATCH original M=64 K=16384 seed=1 pattern=cancellation (1,3) serial=-0.000400781631 batch=-0.000392913818 bits=0xb9d22000/0xb9ce0000 ulp=270336
+MISMATCH original M=64 K=16384 seed=1 pattern=cancellation (1,4) serial=0.00809574127 batch=0.0080871582 bits=0x3c04a400/0x3c048000 ulp=9216
+RESULT,original,64,16384,1,cancellation,317,320,4.52995300293e-05,0.21,2752512,0,0,2.94608818002e-05,3.46827094176e-05
+RESULT,forced4,64,16384,1,cancellation,0,320,0,0,0,0,0,2.94608818002e-05,2.94608818002e-05
+RESULT,forced2,64,16384,1,cancellation,0,320,0,0,0,0,0,3.46827094176e-05,3.46827094176e-05
+MISMATCH original M=64 K=16384 seed=1234 pattern=random (0,0) serial=66.4985199 batch=66.4985123 bits=0x4284ff3e/0x4284ff3d ulp=1
+MISMATCH original M=64 K=16384 seed=1234 pattern=random (0,2) serial=-14.1420555 batch=-14.1420631 bits=0xc16245dc/0xc16245e4 ulp=8
+MISMATCH original M=64 K=16384 seed=1234 pattern=random (0,3) serial=-37.5472183 batch=-37.5472031 bits=0xc216305a/0xc2163056 ulp=4
+MISMATCH original M=64 K=16384 seed=1234 pattern=random (0,4) serial=-54.8544731 batch=-54.8544769 bits=0xc25b6afb/0xc25b6afc ulp=1
+MISMATCH original M=64 K=16384 seed=1234 pattern=random (1,0) serial=-8.70441055 batch=-8.70443344 bits=0xc10b4544/0xc10b455c ulp=24
+MISMATCH original M=64 K=16384 seed=1234 pattern=random (1,1) serial=38.9713783 batch=38.9713898 bits=0x421be2b1/0x421be2b4 ulp=3
+MISMATCH original M=64 K=16384 seed=1234 pattern=random (1,3) serial=-6.99862576 batch=-6.99864197 bits=0xc0dff4be/0xc0dff4e0 ulp=34
+MISMATCH original M=64 K=16384 seed=1234 pattern=random (1,4) serial=-21.1650505 batch=-21.1650562 bits=0xc1a95206/0xc1a95209 ulp=3
+MISMATCH original M=64 K=16384 seed=1234 pattern=random (2,0) serial=3.0472641 batch=3.04724789 bits=0x40430660/0x4043061c ulp=68
+MISMATCH original M=64 K=16384 seed=1234 pattern=random (2,1) serial=12.6404991 batch=12.6404858 bits=0x414a3f7c/0x414a3f6e ulp=14
+RESULT,original,64,16384,1234,random,300,320,4.38690185547e-05,3.44280129921e-05,560,0,0,3.0856419059e-05,4.15680392507e-05
+RESULT,forced4,64,16384,1234,random,0,320,0,0,0,0,0,3.0856419059e-05,3.0856419059e-05
+RESULT,forced2,64,16384,1234,random,0,320,0,0,0,0,0,4.15680392507e-05,4.15680392507e-05
+MISMATCH original M=64 K=16384 seed=1234 pattern=cancellation (0,0) serial=0.00230884552 batch=0.00230121613 bits=0x3b175000/0x3b16d000 ulp=32768
+MISMATCH original M=64 K=16384 seed=1234 pattern=cancellation (0,1) serial=-0.0070271492 batch=-0.00702381134 bits=0xbbe64400/0xbbe62800 ulp=7168
+MISMATCH original M=64 K=16384 seed=1234 pattern=cancellation (0,3) serial=-0.00123786926 batch=-0.00120925903 bits=0xbaa24000/0xba9e8000 ulp=245760
+MISMATCH original M=64 K=16384 seed=1234 pattern=cancellation (0,4) serial=0.011324048 batch=0.0113148689 bits=0x3c398880/0x3c396200 ulp=9856
+MISMATCH original M=64 K=16384 seed=1234 pattern=cancellation (1,0) serial=-0.00950050354 batch=-0.00952529907 bits=0xbc1ba800/0xbc1c1000 ulp=26624
+MISMATCH original M=64 K=16384 seed=1234 pattern=cancellation (1,1) serial=0.00264978409 batch=0.00265693665 bits=0x3b2da800/0x3b2e2000 ulp=30720
+MISMATCH original M=64 K=16384 seed=1234 pattern=cancellation (1,2) serial=-0.0103187561 batch=-0.0103054047 bits=0xbc291000/0xbc28d800 ulp=14336
+MISMATCH original M=64 K=16384 seed=1234 pattern=cancellation (1,3) serial=0.000358104706 batch=0.000346183777 bits=0x39bbc000/0x39b58000 ulp=409600
+MISMATCH original M=64 K=16384 seed=1234 pattern=cancellation (1,4) serial=0.00495386124 batch=0.004945755 bits=0x3ba25400/0x3ba21000 ulp=17408
+MISMATCH original M=64 K=16384 seed=1234 pattern=cancellation (2,0) serial=0.0112044811 batch=0.0112085342 bits=0x3c379300/0x3c37a400 ulp=4352
+RESULT,original,64,16384,1234,cancellation,310,320,5.24520874023e-05,0.0658307210031,688128,0,0,2.51967413656e-05,4.47224844354e-05
+RESULT,forced4,64,16384,1234,cancellation,0,320,0,0,0,0,0,2.51967413656e-05,2.51967413656e-05
+RESULT,forced2,64,16384,1234,cancellation,0,320,0,0,0,0,0,4.47224844354e-05,4.47224844354e-05
+MISMATCH original M=64 K=16384 seed=8675309 pattern=random (0,0) serial=33.2109184 batch=33.2109299 bits=0x4204d7fb/0x4204d7fe ulp=3
+MISMATCH original M=64 K=16384 seed=8675309 pattern=random (0,1) serial=27.1756306 batch=27.1756268 bits=0x41d967b1/0x41d967af ulp=2
+MISMATCH original M=64 K=16384 seed=8675309 pattern=random (0,2) serial=-51.7975693 batch=-51.7975578 bits=0xc24f30b6/0xc24f30b3 ulp=3
+MISMATCH original M=64 K=16384 seed=8675309 pattern=random (0,3) serial=-36.5531998 batch=-36.5532036 bits=0xc212367a/0xc212367b ulp=1
+MISMATCH original M=64 K=16384 seed=8675309 pattern=random (0,4) serial=-53.668045 batch=-53.6680336 bits=0xc256ac14/0xc256ac11 ulp=3
+MISMATCH original M=64 K=16384 seed=8675309 pattern=random (1,0) serial=73.917984 batch=73.9179688 bits=0x4293d602/0x4293d600 ulp=2
+MISMATCH original M=64 K=16384 seed=8675309 pattern=random (1,1) serial=-66.2482224 batch=-66.2482071 bits=0xc2847f17/0xc2847f15 ulp=2
+MISMATCH original M=64 K=16384 seed=8675309 pattern=random (1,2) serial=12.1946011 batch=12.194622 bits=0x41431d16/0x41431d2c ulp=22
+MISMATCH original M=64 K=16384 seed=8675309 pattern=random (1,3) serial=46.4497223 batch=46.4497375 bits=0x4239cc84/0x4239cc88 ulp=4
+MISMATCH original M=64 K=16384 seed=8675309 pattern=random (1,4) serial=36.4460831 batch=36.4460754 bits=0x4211c8ca/0x4211c8c8 ulp=2
+RESULT,original,64,16384,8675309,random,289,320,4.95910644531e-05,3.42919848201e-05,368,0,0,2.76932948395e-05,3.95882391899e-05
+RESULT,forced4,64,16384,8675309,random,0,320,0,0,0,0,0,2.76932948395e-05,2.76932948395e-05
+RESULT,forced2,64,16384,8675309,random,0,320,0,0,0,0,0,3.95882391899e-05,3.95882391899e-05
+MISMATCH original M=64 K=16384 seed=8675309 pattern=cancellation (0,0) serial=0.00366067886 batch=0.00366640091 bits=0x3b6fe800/0x3b704800 ulp=24576
+MISMATCH original M=64 K=16384 seed=8675309 pattern=cancellation (0,1) serial=-0.000712871552 batch=-0.000724315643 bits=0xba3ae000/0xba3de000 ulp=196608
+MISMATCH original M=64 K=16384 seed=8675309 pattern=cancellation (0,2) serial=-0.0132188797 batch=-0.0132131577 bits=0xbc589400/0xbc587c00 ulp=6144
+MISMATCH original M=64 K=16384 seed=8675309 pattern=cancellation (0,3) serial=0.00811338425 batch=0.00811386108 bits=0x3c04ee00/0x3c04f000 ulp=512
+MISMATCH original M=64 K=16384 seed=8675309 pattern=cancellation (0,4) serial=-0.00293445587 batch=-0.00293922424 bits=0xbb405000/0xbb40a000 ulp=20480
+MISMATCH original M=64 K=16384 seed=8675309 pattern=cancellation (1,0) serial=0.00797462463 batch=0.00795841217 bits=0x3c02a800/0x3c026400 ulp=17408
+MISMATCH original M=64 K=16384 seed=8675309 pattern=cancellation (1,1) serial=-0.00368785858 batch=-0.00367546082 bits=0xbb71b000/0xbb70e000 ulp=53248
+MISMATCH original M=64 K=16384 seed=8675309 pattern=cancellation (1,2) serial=0.00273227692 batch=0.00275230408 bits=0x3b331000/0x3b346000 ulp=86016
+MISMATCH original M=64 K=16384 seed=8675309 pattern=cancellation (1,3) serial=-0.00575256348 batch=-0.00574874878 bits=0xbbbc8000/0xbbbc6000 ulp=8192
+MISMATCH original M=64 K=16384 seed=8675309 pattern=cancellation (1,4) serial=-0.00174546242 batch=-0.00174045563 bits=0xbae4c800/0xbae42000 ulp=43008
+RESULT,original,64,16384,8675309,cancellation,317,320,4.48226928711e-05,0.622047244094,12451840,0,0,3.76451808867e-05,3.7639329285e-05
+RESULT,forced4,64,16384,8675309,cancellation,0,320,0,0,0,0,0,3.76451808867e-05,3.76451808867e-05
+RESULT,forced2,64,16384,8675309,cancellation,0,320,0,0,0,0,0,3.7639329285e-05,3.7639329285e-05
+MISMATCH original M=65 K=1024 seed=1 pattern=random (0,0) serial=12.4142694 batch=12.4142666 bits=0x4146a0d9/0x4146a0d6 ulp=3
+MISMATCH original M=65 K=1024 seed=1 pattern=random (0,1) serial=-6.90330601 batch=-6.9033041 bits=0xc0dce7e2/0xc0dce7de ulp=4
+MISMATCH original M=65 K=1024 seed=1 pattern=random (0,2) serial=7.3264823 batch=7.32648134 bits=0x40ea728b/0x40ea7289 ulp=2
+MISMATCH original M=65 K=1024 seed=1 pattern=random (0,3) serial=-19.8506336 batch=-19.8506355 bits=0xc19ece19/0xc19ece1a ulp=1
+MISMATCH original M=65 K=1024 seed=1 pattern=random (1,2) serial=-13.6616411 batch=-13.6616402 bits=0xc15a9615/0xc15a9614 ulp=1
+MISMATCH original M=65 K=1024 seed=1 pattern=random (1,3) serial=9.99412632 batch=9.99412823 bits=0x411fe7f1/0x411fe7f3 ulp=2
+MISMATCH original M=65 K=1024 seed=1 pattern=random (1,4) serial=8.95931911 batch=8.95931816 bits=0x410f595f/0x410f595e ulp=1
+MISMATCH original M=65 K=1024 seed=1 pattern=random (2,0) serial=-2.02000427 batch=-2.02000332 bits=0xc00147c0/0xc00147bc ulp=4
+MISMATCH original M=65 K=1024 seed=1 pattern=random (2,1) serial=19.2149239 batch=19.214922 bits=0x4199b82a/0x4199b829 ulp=1
+MISMATCH original M=65 K=1024 seed=1 pattern=random (2,2) serial=4.34728765 batch=4.34728718 bits=0x408b1cfb/0x408b1cfa ulp=1
+RESULT,original,65,1024,1,random,257,325,3.81469726562e-06,0.000399607657936,5632,0,0,2.6746843389e-06,2.85988632243e-06
+RESULT,forced4,65,1024,1,random,0,325,0,0,0,0,0,2.6746843389e-06,2.6746843389e-06
+RESULT,forced2,65,1024,1,random,0,325,0,0,0,0,0,2.85988632243e-06,2.85988632243e-06
+MISMATCH original M=65 K=1024 seed=1 pattern=cancellation (0,0) serial=0.0046724081 batch=0.00467205048 bits=0x3b991b00/0x3b991800 ulp=768
+MISMATCH original M=65 K=1024 seed=1 pattern=cancellation (0,1) serial=-0.00167679787 batch=-0.00167608261 bits=0xbadbc800/0xbadbb000 ulp=6144
+MISMATCH original M=65 K=1024 seed=1 pattern=cancellation (0,2) serial=0.000703632832 batch=0.000704526901 bits=0x3a387400/0x3a38b000 ulp=15360
+MISMATCH original M=65 K=1024 seed=1 pattern=cancellation (0,3) serial=0.00071144104 batch=0.000709533691 bits=0x3a3a8000/0x3a3a0000 ulp=32768
+MISMATCH original M=65 K=1024 seed=1 pattern=cancellation (0,4) serial=0.000195503235 batch=0.000194787979 bits=0x394d0000/0x394c4000 ulp=49152
+MISMATCH original M=65 K=1024 seed=1 pattern=cancellation (1,0) serial=9.58442688e-05 batch=9.56654549e-05 bits=0x38c90000/0x38c8a000 ulp=24576
+MISMATCH original M=65 K=1024 seed=1 pattern=cancellation (1,1) serial=0.00199687481 batch=0.00199568272 bits=0x3b02de00/0x3b02ca00 ulp=5120
+MISMATCH original M=65 K=1024 seed=1 pattern=cancellation (1,2) serial=-0.00156331062 batch=-0.00156486034 bits=0xbacce800/0xbacd1c00 ulp=13312
+MISMATCH original M=65 K=1024 seed=1 pattern=cancellation (1,3) serial=-0.003937006 batch=-0.00393587351 bits=0xbb810200/0xbb80f880 ulp=2432
+MISMATCH original M=65 K=1024 seed=1 pattern=cancellation (1,4) serial=-0.000891566277 batch=-0.000891685486 bits=0xba69b800/0xba69c000 ulp=2048
+RESULT,original,65,1024,1,cancellation,314,325,3.57627868652e-06,0.189873417722,2359296,0,0,2.65737374738e-06,3.69706840031e-06
+RESULT,forced4,65,1024,1,cancellation,0,325,0,0,0,0,0,2.65737374738e-06,2.65737374738e-06
+RESULT,forced2,65,1024,1,cancellation,0,325,0,0,0,0,0,3.69706840031e-06,3.69706840031e-06
+MISMATCH original M=65 K=1024 seed=1234 pattern=random (0,0) serial=-0.0254474878 batch=-0.0254480839 bits=0xbcd07740/0xbcd07880 ulp=320
+MISMATCH original M=65 K=1024 seed=1234 pattern=random (0,2) serial=8.28108788 batch=8.28108978 bits=0x41047f56/0x41047f58 ulp=2
+MISMATCH original M=65 K=1024 seed=1234 pattern=random (0,3) serial=4.12530994 batch=4.12531233 bits=0x4084028a/0x4084028f ulp=5
+MISMATCH original M=65 K=1024 seed=1234 pattern=random (0,4) serial=-13.2178326 batch=-13.2178307 bits=0xc1537c3e/0xc1537c3c ulp=2
+MISMATCH original M=65 K=1024 seed=1234 pattern=random (1,1) serial=4.49422312 batch=4.49422264 bits=0x408fd0ad/0x408fd0ac ulp=1
+MISMATCH original M=65 K=1024 seed=1234 pattern=random (1,2) serial=2.78927112 batch=2.7892704 bits=0x4032836b/0x40328368 ulp=3
+MISMATCH original M=65 K=1024 seed=1234 pattern=random (1,4) serial=-5.96338606 batch=-5.96338558 bits=0xc0bed40f/0xc0bed40e ulp=1
+MISMATCH original M=65 K=1024 seed=1234 pattern=random (2,0) serial=-2.89398336 batch=-2.89398289 bits=0xc0393706/0xc0393704 ulp=2
+MISMATCH original M=65 K=1024 seed=1234 pattern=random (2,1) serial=2.83337092 batch=2.83337021 bits=0x403555f3/0x403555f0 ulp=3
+MISMATCH original M=65 K=1024 seed=1234 pattern=random (2,2) serial=2.93493176 batch=2.93492937 bits=0x403bd5ec/0x403bd5e2 ulp=10
+RESULT,original,65,1024,1234,random,249,325,4.29153442383e-06,2.37164461696e-05,384,0,0,2.95951885221e-06,3.74860529462e-06
+RESULT,forced4,65,1024,1234,random,0,325,0,0,0,0,0,2.95951885221e-06,2.95951885221e-06
+RESULT,forced2,65,1024,1234,random,0,325,0,0,0,0,0,3.74860529462e-06,3.74860529462e-06
+MISMATCH original M=65 K=1024 seed=1234 pattern=cancellation (0,0) serial=-0.00052011013 batch=-0.000520825386 bits=0xba085800/0xba088800 ulp=12288
+MISMATCH original M=65 K=1024 seed=1234 pattern=cancellation (0,1) serial=-0.004155159 batch=-0.00415372849 bits=0xbb882800/0xbb881c00 ulp=3072
+MISMATCH original M=65 K=1024 seed=1234 pattern=cancellation (0,2) serial=-0.000348091125 batch=-0.000347614288 bits=0xb9b68000/0xb9b64000 ulp=16384
+MISMATCH original M=65 K=1024 seed=1234 pattern=cancellation (0,3) serial=0.00236821175 batch=0.00237035751 bits=0x3b1b3400/0x3b1b5800 ulp=9216
+MISMATCH original M=65 K=1024 seed=1234 pattern=cancellation (0,4) serial=0.0025780201 batch=0.00257778168 bits=0x3b28f400/0x3b28f000 ulp=1024
+MISMATCH original M=65 K=1024 seed=1234 pattern=cancellation (1,0) serial=0.00217032433 batch=0.00217103958 bits=0x3b0e3c00/0x3b0e4800 ulp=3072
+MISMATCH original M=65 K=1024 seed=1234 pattern=cancellation (1,1) serial=0.00166362524 batch=0.00166249275 bits=0x3ada0e00/0x3ad9e800 ulp=9728
+MISMATCH original M=65 K=1024 seed=1234 pattern=cancellation (1,2) serial=-0.00307941437 batch=-0.00308227539 bits=0xbb49d000/0xbb4a0000 ulp=12288
+MISMATCH original M=65 K=1024 seed=1234 pattern=cancellation (1,3) serial=-0.000998973846 batch=-0.000998139381 bits=0xba82f000/0xba82d400 ulp=7168
+MISMATCH original M=65 K=1024 seed=1234 pattern=cancellation (2,1) serial=0.00294357538 batch=0.00294232368 bits=0x3b40e900/0x3b40d400 ulp=5376
+RESULT,original,65,1024,1234,cancellation,313,325,4.29153442383e-06,0.0594900849858,688128,0,0,2.00272378326e-06,3.46485324998e-06
+RESULT,forced4,65,1024,1234,cancellation,0,325,0,0,0,0,0,2.00272378326e-06,2.00272378326e-06
+RESULT,forced2,65,1024,1234,cancellation,0,325,0,0,0,0,0,3.46485324998e-06,3.46485324998e-06
+MISMATCH original M=65 K=1024 seed=8675309 pattern=random (0,1) serial=3.28209162 batch=3.28209209 bits=0x40520dca/0x40520dcc ulp=2
+MISMATCH original M=65 K=1024 seed=8675309 pattern=random (0,2) serial=-1.28509378 batch=-1.28509426 bits=0xbfa47df4/0xbfa47df8 ulp=4
+MISMATCH original M=65 K=1024 seed=8675309 pattern=random (0,4) serial=-24.2267876 batch=-24.2267895 bits=0xc1c1d076/0xc1c1d077 ulp=1
+MISMATCH original M=65 K=1024 seed=8675309 pattern=random (1,0) serial=2.58040071 batch=2.58039856 bits=0x40252549/0x40252540 ulp=9
+MISMATCH original M=65 K=1024 seed=8675309 pattern=random (1,1) serial=-3.93221951 batch=-3.93221879 bits=0xc07ba97c/0xc07ba979 ulp=3
+MISMATCH original M=65 K=1024 seed=8675309 pattern=random (1,3) serial=-16.1843014 batch=-16.1843033 bits=0xc1817973/0xc1817974 ulp=1
+MISMATCH original M=65 K=1024 seed=8675309 pattern=random (1,4) serial=9.52334976 batch=9.52334881 bits=0x41185fa4/0x41185fa3 ulp=1
+MISMATCH original M=65 K=1024 seed=8675309 pattern=random (2,0) serial=0.382451534 batch=0.382452488 bits=0x3ec3d0b0/0x3ec3d0d0 ulp=32
+MISMATCH original M=65 K=1024 seed=8675309 pattern=random (2,1) serial=7.73256302 batch=7.73256397 bits=0x40f77128/0x40f7712a ulp=2
+MISMATCH original M=65 K=1024 seed=8675309 pattern=random (2,2) serial=-2.75911856 batch=-2.7591176 bits=0xc0309566/0xc0309562 ulp=4
+RESULT,original,65,1024,8675309,random,248,325,3.81469726562e-06,1.43923409718e-05,160,0,0,3.24736910784e-06,3.62548270516e-06
+RESULT,forced4,65,1024,8675309,random,0,325,0,0,0,0,0,3.24736910784e-06,3.24736910784e-06
+RESULT,forced2,65,1024,8675309,random,0,325,0,0,0,0,0,3.62548270516e-06,3.62548270516e-06
+MISMATCH original M=65 K=1024 seed=8675309 pattern=cancellation (0,0) serial=-0.000596642494 batch=-0.000598430634 bits=0xba1c6800/0xba1ce000 ulp=30720
+MISMATCH original M=65 K=1024 seed=8675309 pattern=cancellation (0,1) serial=-0.000516176224 batch=-0.000516891479 bits=0xba075000/0xba078000 ulp=12288
+MISMATCH original M=65 K=1024 seed=8675309 pattern=cancellation (0,2) serial=-0.00143623352 batch=-0.00143408775 bits=0xbabc4000/0xbabbf800 ulp=18432
+MISMATCH original M=65 K=1024 seed=8675309 pattern=cancellation (0,3) serial=-0.00123536587 batch=-0.00123643875 bits=0xbaa1ec00/0xbaa21000 ulp=9216
+MISMATCH original M=65 K=1024 seed=8675309 pattern=cancellation (0,4) serial=-0.000877380371 batch=-0.000878095627 bits=0xba660000/0xba663000 ulp=12288
+MISMATCH original M=65 K=1024 seed=8675309 pattern=cancellation (1,0) serial=-0.000750243664 batch=-0.000751495361 bits=0xba44ac00/0xba450000 ulp=21504
+MISMATCH original M=65 K=1024 seed=8675309 pattern=cancellation (1,1) serial=-0.000543951988 batch=-0.00054499507 bits=0xba0e9800/0xba0ede00 ulp=17920
+MISMATCH original M=65 K=1024 seed=8675309 pattern=cancellation (1,2) serial=-0.0012370348 batch=-0.00123643875 bits=0xbaa22400/0xbaa21000 ulp=5120
+MISMATCH original M=65 K=1024 seed=8675309 pattern=cancellation (1,3) serial=0.000331103802 batch=0.000330448151 bits=0x39ad9800/0x39ad4000 ulp=22528
+MISMATCH original M=65 K=1024 seed=8675309 pattern=cancellation (1,4) serial=-0.000967264175 batch=-0.000966310501 bits=0xba7d9000/0xba7d5000 ulp=16384
+RESULT,original,65,1024,8675309,cancellation,314,325,4.52995300293e-06,0.125,2097152,0,0,2.11698265984e-06,3.1270035088e-06
+RESULT,forced4,65,1024,8675309,cancellation,0,325,0,0,0,0,0,2.11698265984e-06,2.11698265984e-06
+RESULT,forced2,65,1024,8675309,cancellation,0,325,0,0,0,0,0,3.1270035088e-06,3.1270035088e-06
+MISMATCH original M=65 K=4096 seed=1 pattern=random (0,0) serial=18.5083847 batch=18.5083809 bits=0x4194112c/0x4194112a ulp=2
+MISMATCH original M=65 K=4096 seed=1 pattern=random (0,1) serial=4.8532176 batch=4.85322189 bits=0x409b4d8f/0x409b4d98 ulp=9
+MISMATCH original M=65 K=4096 seed=1 pattern=random (0,2) serial=11.0700188 batch=11.0700169 bits=0x41311ecc/0x41311eca ulp=2
+MISMATCH original M=65 K=4096 seed=1 pattern=random (0,3) serial=-6.98710251 batch=-6.98710918 bits=0xc0df9658/0xc0df9666 ulp=14
+MISMATCH original M=65 K=4096 seed=1 pattern=random (0,4) serial=16.3722572 batch=16.3722591 bits=0x4182fa62/0x4182fa63 ulp=1
+MISMATCH original M=65 K=4096 seed=1 pattern=random (1,0) serial=1.48499489 batch=1.48499298 bits=0x3fbe1450/0x3fbe1440 ulp=16
+MISMATCH original M=65 K=4096 seed=1 pattern=random (1,1) serial=-15.169239 batch=-15.1692352 bits=0xc172b534/0xc172b530 ulp=4
+MISMATCH original M=65 K=4096 seed=1 pattern=random (1,2) serial=0.100367546 batch=0.100359917 bits=0x3dcd8d80/0x3dcd8980 ulp=1024
+MISMATCH original M=65 K=4096 seed=1 pattern=random (1,3) serial=-19.423399 batch=-19.4234047 bits=0xc19b631f/0xc19b6322 ulp=3
+MISMATCH original M=65 K=4096 seed=1 pattern=random (1,4) serial=-11.246913 batch=-11.2469082 bits=0xc133f35b/0xc133f356 ulp=5
+RESULT,original,65,4096,1,random,286,325,1.52587890625e-05,7.60145567876e-05,1024,0,0,9.8363635459e-06,1.13958741963e-05
+RESULT,forced4,65,4096,1,random,0,325,0,0,0,0,0,9.8363635459e-06,9.8363635459e-06
+RESULT,forced2,65,4096,1,random,0,325,0,0,0,0,0,1.13958741963e-05,1.13958741963e-05
+MISMATCH original M=65 K=4096 seed=1 pattern=cancellation (0,0) serial=-0.000218391418 batch=-0.00021648407 bits=0xb9650000/0xb9630000 ulp=131072
+MISMATCH original M=65 K=4096 seed=1 pattern=cancellation (0,1) serial=0.00668954849 batch=0.00669288635 bits=0x3bdb3400/0x3bdb5000 ulp=7168
+MISMATCH original M=65 K=4096 seed=1 pattern=cancellation (0,2) serial=-0.00186920166 batch=-0.00187563896 bits=0xbaf50000/0xbaf5d800 ulp=55296
+MISMATCH original M=65 K=4096 seed=1 pattern=cancellation (0,3) serial=0.000435829163 batch=0.000430107117 bits=0x39e48000/0x39e18000 ulp=196608
+MISMATCH original M=65 K=4096 seed=1 pattern=cancellation (0,4) serial=0.00404083729 batch=0.00404071808 bits=0x3b846900/0x3b846800 ulp=256
+MISMATCH original M=65 K=4096 seed=1 pattern=cancellation (1,1) serial=-0.00474786758 batch=-0.00474882126 bits=0xbb9b9400/0xbb9b9c00 ulp=2048
+MISMATCH original M=65 K=4096 seed=1 pattern=cancellation (1,2) serial=0.00116276741 batch=0.00115835667 bits=0x3a986800/0x3a97d400 ulp=37888
+MISMATCH original M=65 K=4096 seed=1 pattern=cancellation (1,3) serial=0.000981807709 batch=0.000980854034 bits=0x3a80b000/0x3a809000 ulp=8192
+MISMATCH original M=65 K=4096 seed=1 pattern=cancellation (1,4) serial=0.00224971771 batch=0.00225353241 bits=0x3b137000/0x3b13b000 ulp=16384
+MISMATCH original M=65 K=4096 seed=1 pattern=cancellation (2,0) serial=0.00235891342 batch=0.00235795975 bits=0x3b1a9800/0x3b1a8800 ulp=4096
+RESULT,original,65,4096,1,cancellation,314,325,1.21593475342e-05,0.2,3145728,0,0,8.57543874677e-06,1.01393336636e-05
+RESULT,forced4,65,4096,1,cancellation,0,325,0,0,0,0,0,8.57543874677e-06,8.57543874677e-06
+RESULT,forced2,65,4096,1,cancellation,0,325,0,0,0,0,0,1.01393336636e-05,1.01393336636e-05
+MISMATCH original M=65 K=4096 seed=1234 pattern=random (0,0) serial=0.888570666 batch=0.888572693 bits=0x3f63795e/0x3f637980 ulp=34
+MISMATCH original M=65 K=4096 seed=1234 pattern=random (0,1) serial=34.2932968 batch=34.293293 bits=0x42092c56/0x42092c55 ulp=1
+MISMATCH original M=65 K=4096 seed=1234 pattern=random (0,2) serial=-4.4782753 batch=-4.47827721 bits=0xc08f4e08/0xc08f4e0c ulp=4
+MISMATCH original M=65 K=4096 seed=1234 pattern=random (0,3) serial=11.9224033 batch=11.9224072 bits=0x413ec22a/0x413ec22e ulp=4
+MISMATCH original M=65 K=4096 seed=1234 pattern=random (0,4) serial=-10.7867441 batch=-10.7867403 bits=0xc12c9681/0xc12c967d ulp=4
+MISMATCH original M=65 K=4096 seed=1234 pattern=random (1,0) serial=16.3259869 batch=16.3259888 bits=0x41829b9f/0x41829ba0 ulp=1
+MISMATCH original M=65 K=4096 seed=1234 pattern=random (1,1) serial=-20.9462318 batch=-20.9462357 bits=0xc1a791e2/0xc1a791e4 ulp=2
+MISMATCH original M=65 K=4096 seed=1234 pattern=random (1,2) serial=14.7629137 batch=14.7629185 bits=0x416c34e5/0x416c34ea ulp=5
+MISMATCH original M=65 K=4096 seed=1234 pattern=random (1,3) serial=-11.5813904 batch=-11.5813961 bits=0xc1394d60/0xc1394d66 ulp=6
+MISMATCH original M=65 K=4096 seed=1234 pattern=random (1,4) serial=-4.0831604 batch=-4.08315563 bits=0xc082a940/0xc082a936 ulp=10
+RESULT,original,65,4096,1234,random,268,325,1.23977661133e-05,8.68042997063e-05,768,0,0,7.87152804094e-06,1.05129155514e-05
+RESULT,forced4,65,4096,1234,random,0,325,0,0,0,0,0,7.87152804094e-06,7.87152804094e-06
+RESULT,forced2,65,4096,1234,random,0,325,0,0,0,0,0,1.05129155514e-05,1.05129155514e-05
+MISMATCH original M=65 K=4096 seed=1234 pattern=cancellation (0,0) serial=-0.00964021683 batch=-0.00964403152 bits=0xbc1df200/0xbc1e0200 ulp=4096
+MISMATCH original M=65 K=4096 seed=1234 pattern=cancellation (0,1) serial=0.0036945343 batch=0.00369310379 bits=0x3b722000/0x3b720800 ulp=6144
+MISMATCH original M=65 K=4096 seed=1234 pattern=cancellation (0,2) serial=0.00526046753 batch=0.00526237488 bits=0x3bac6000/0x3bac7000 ulp=4096
+MISMATCH original M=65 K=4096 seed=1234 pattern=cancellation (0,3) serial=-0.000784397125 batch=-0.000781059265 bits=0xba4da000/0xba4cc000 ulp=57344
+MISMATCH original M=65 K=4096 seed=1234 pattern=cancellation (0,4) serial=0.00330591202 batch=0.00331020355 bits=0x3b58a800/0x3b58f000 ulp=18432
+MISMATCH original M=65 K=4096 seed=1234 pattern=cancellation (1,0) serial=-0.00347304344 batch=-0.00348043442 bits=0xbb639c00/0xbb641800 ulp=31744
+MISMATCH original M=65 K=4096 seed=1234 pattern=cancellation (1,1) serial=-7.67707825e-05 batch=-7.86781311e-05 bits=0xb8a10000/0xb8a50000 ulp=262144
+MISMATCH original M=65 K=4096 seed=1234 pattern=cancellation (1,2) serial=0.00308322906 batch=0.00308704376 bits=0x3b4a1000/0x3b4a5000 ulp=16384
+MISMATCH original M=65 K=4096 seed=1234 pattern=cancellation (1,3) serial=0.0019671917 batch=0.00196552277 bits=0x3b00ec00/0x3b00d000 ulp=7168
+MISMATCH original M=65 K=4096 seed=1234 pattern=cancellation (1,4) serial=0.00581502914 batch=0.00581741333 bits=0x3bbe8c00/0x3bbea000 ulp=5120
+RESULT,original,65,4096,1234,cancellation,317,325,1.28746032715e-05,0.246575342466,3538944,0,0,7.01003594816e-06,1.12078845584e-05
+RESULT,forced4,65,4096,1234,cancellation,0,325,0,0,0,0,0,7.01003594816e-06,7.01003594816e-06
+RESULT,forced2,65,4096,1234,cancellation,0,325,0,0,0,0,0,1.12078845584e-05,1.12078845584e-05
+MISMATCH original M=65 K=4096 seed=8675309 pattern=random (0,0) serial=-21.6378784 batch=-21.6378822 bits=0xc1ad1a60/0xc1ad1a62 ulp=2
+MISMATCH original M=65 K=4096 seed=8675309 pattern=random (0,1) serial=4.57093143 batch=4.57092667 bits=0x40924512/0x40924508 ulp=10
+MISMATCH original M=65 K=4096 seed=8675309 pattern=random (0,2) serial=4.93369198 batch=4.93368912 bits=0x409de0ce/0x409de0c8 ulp=6
+MISMATCH original M=65 K=4096 seed=8675309 pattern=random (0,3) serial=22.3961449 batch=22.3961487 bits=0x41b32b4e/0x41b32b50 ulp=2
+MISMATCH original M=65 K=4096 seed=8675309 pattern=random (0,4) serial=-5.69894791 batch=-5.69895363 bits=0xc0b65dc8/0xc0b65dd4 ulp=12
+MISMATCH original M=65 K=4096 seed=8675309 pattern=random (1,0) serial=41.9791946 batch=41.9792023 bits=0x4227eab2/0x4227eab4 ulp=2
+MISMATCH original M=65 K=4096 seed=8675309 pattern=random (1,2) serial=8.07227898 batch=8.0722723 bits=0x4101280e/0x41012807 ulp=7
+MISMATCH original M=65 K=4096 seed=8675309 pattern=random (1,3) serial=-10.4736919 batch=-10.473691 bits=0xc127943e/0xc127943d ulp=1
+MISMATCH original M=65 K=4096 seed=8675309 pattern=random (1,4) serial=-7.61944485 batch=-7.61944723 bits=0xc0f3d27e/0xc0f3d283 ulp=5
+MISMATCH original M=65 K=4096 seed=8675309 pattern=random (2,0) serial=-8.18791676 batch=-8.18792343 bits=0xc10301b5/0xc10301bc ulp=7
+RESULT,original,65,4096,8675309,random,277,325,1.14440917969e-05,0.000521956990744,7680,0,0,8.57567151513e-06,1.14060238445e-05
+RESULT,forced4,65,4096,8675309,random,0,325,0,0,0,0,0,8.57567151513e-06,8.57567151513e-06
+RESULT,forced2,65,4096,8675309,random,0,325,0,0,0,0,0,1.14060238445e-05,1.14060238445e-05
+MISMATCH original M=65 K=4096 seed=8675309 pattern=cancellation (0,0) serial=0.000624537468 batch=0.00062251091 bits=0x3a23b800/0x3a233000 ulp=34816
+MISMATCH original M=65 K=4096 seed=8675309 pattern=cancellation (0,1) serial=-0.00353693962 batch=-0.00353860855 bits=0xbb67cc00/0xbb67e800 ulp=7168
+MISMATCH original M=65 K=4096 seed=8675309 pattern=cancellation (0,2) serial=0.00463151932 batch=0.00463104248 bits=0x3b97c400/0x3b97c000 ulp=1024
+MISMATCH original M=65 K=4096 seed=8675309 pattern=cancellation (0,3) serial=0.00214028358 batch=0.00214576721 bits=0x3b0c4400/0x3b0ca000 ulp=23552
+MISMATCH original M=65 K=4096 seed=8675309 pattern=cancellation (0,4) serial=0.00527358055 batch=0.00527191162 bits=0x3bacce00/0x3bacc000 ulp=3584
+MISMATCH original M=65 K=4096 seed=8675309 pattern=cancellation (1,0) serial=0.000591278076 batch=0.000593662262 bits=0x3a1b0000/0x3a1ba000 ulp=40960
+MISMATCH original M=65 K=4096 seed=8675309 pattern=cancellation (1,1) serial=0.00720977783 batch=0.00719928741 bits=0x3bec4000/0x3bebe800 ulp=22528
+MISMATCH original M=65 K=4096 seed=8675309 pattern=cancellation (1,2) serial=-0.000997543335 batch=-0.00099670887 bits=0xba82c000/0xba82a400 ulp=7168
+MISMATCH original M=65 K=4096 seed=8675309 pattern=cancellation (1,3) serial=0.000343799591 batch=0.00034570694 bits=0x39b44000/0x39b54000 ulp=65536
+MISMATCH original M=65 K=4096 seed=8675309 pattern=cancellation (1,4) serial=-0.00653290749 batch=-0.00653648376 bits=0xbbd61200/0xbbd63000 ulp=7680
+RESULT,original,65,4096,8675309,cancellation,318,325,1.52587890625e-05,0.110481586402,1277952,0,0,6.41219405784e-06,1.18141639611e-05
+RESULT,forced4,65,4096,8675309,cancellation,0,325,0,0,0,0,0,6.41219405784e-06,6.41219405784e-06
+RESULT,forced2,65,4096,8675309,cancellation,0,325,0,0,0,0,0,1.18141639611e-05,1.18141639611e-05
+MISMATCH original M=65 K=16384 seed=1 pattern=random (0,0) serial=-52.9337769 batch=-52.9337654 bits=0xc253bc30/0xc253bc2d ulp=3
+MISMATCH original M=65 K=16384 seed=1 pattern=random (0,1) serial=-104.0019 batch=-104.001884 bits=0xc2d000f9/0xc2d000f7 ulp=2
+MISMATCH original M=65 K=16384 seed=1 pattern=random (0,2) serial=1.81992149 batch=1.81991911 bits=0x3fe8f330/0x3fe8f31c ulp=20
+MISMATCH original M=65 K=16384 seed=1 pattern=random (0,4) serial=-77.4714432 batch=-77.471405 bits=0xc29af161/0xc29af15c ulp=5
+MISMATCH original M=65 K=16384 seed=1 pattern=random (1,0) serial=-28.7021275 batch=-28.7021103 bits=0xc1e59df5/0xc1e59dec ulp=9
+MISMATCH original M=65 K=16384 seed=1 pattern=random (1,2) serial=-35.8293877 batch=-35.8293686 bits=0xc20f514b/0xc20f5146 ulp=5
+MISMATCH original M=65 K=16384 seed=1 pattern=random (1,3) serial=-12.8716383 batch=-12.8716612 bits=0xc14df23b/0xc14df253 ulp=24
+MISMATCH original M=65 K=16384 seed=1 pattern=random (1,4) serial=-51.2183151 batch=-51.2183418 bits=0xc24cdf8e/0xc24cdf95 ulp=7
+MISMATCH original M=65 K=16384 seed=1 pattern=random (2,2) serial=-79.8543015 batch=-79.8542786 bits=0xc29fb567/0xc29fb564 ulp=3
+MISMATCH original M=65 K=16384 seed=1 pattern=random (2,3) serial=74.1751404 batch=74.1751633 bits=0x429459ac/0x429459af ulp=3
+RESULT,original,65,16384,1,random,298,325,5.34057617188e-05,0.000206460885047,2464,0,0,2.7806284848e-05,5.47469902443e-05
+RESULT,forced4,65,16384,1,random,0,325,0,0,0,0,0,2.7806284848e-05,2.7806284848e-05
+RESULT,forced2,65,16384,1,random,0,325,0,0,0,0,0,5.47469902443e-05,5.47469902443e-05
+MISMATCH original M=65 K=16384 seed=1 pattern=cancellation (0,0) serial=-0.00315093994 batch=-0.00310897827 bits=0xbb4e8000/0xbb4bc000 ulp=180224
+MISMATCH original M=65 K=16384 seed=1 pattern=cancellation (0,1) serial=0.00591611862 batch=0.00591850281 bits=0x3bc1dc00/0x3bc1f000 ulp=5120
+MISMATCH original M=65 K=16384 seed=1 pattern=cancellation (0,2) serial=0.00838518143 batch=0.00838422775 bits=0x3c096200/0x3c095e00 ulp=1024
+MISMATCH original M=65 K=16384 seed=1 pattern=cancellation (0,3) serial=-0.00571846962 batch=-0.00572109222 bits=0xbbbb6200/0xbbbb7800 ulp=5632
+MISMATCH original M=65 K=16384 seed=1 pattern=cancellation (0,4) serial=0.00447130203 batch=0.00447845459 bits=0x3b928400/0x3b92c000 ulp=15360
+MISMATCH original M=65 K=16384 seed=1 pattern=cancellation (1,0) serial=0.00873303413 batch=0.0087480545 bits=0x3c0f1500/0x3c0f5400 ulp=16128
+MISMATCH original M=65 K=16384 seed=1 pattern=cancellation (1,1) serial=-0.0182342529 batch=-0.0182247162 bits=0xbc956000/0xbc954c00 ulp=5120
+MISMATCH original M=65 K=16384 seed=1 pattern=cancellation (1,2) serial=-0.00521588326 batch=-0.00519943237 bits=0xbbaaea00/0xbbaa6000 ulp=35328
+MISMATCH original M=65 K=16384 seed=1 pattern=cancellation (1,3) serial=-0.00265264511 batch=-0.00266456604 bits=0xbb2dd800/0xbb2ea000 ulp=51200
+MISMATCH original M=65 K=16384 seed=1 pattern=cancellation (1,4) serial=-0.0117502213 batch=-0.0117731094 bits=0xbc408400/0xbc40e400 ulp=24576
+RESULT,original,65,16384,1,cancellation,322,325,5.22136688232e-05,0.5,8388608,0,0,2.51268283985e-05,3.79826767831e-05
+RESULT,forced4,65,16384,1,cancellation,0,325,0,0,0,0,0,2.51268283985e-05,2.51268283985e-05
+RESULT,forced2,65,16384,1,cancellation,0,325,0,0,0,0,0,3.79826767831e-05,3.79826767831e-05
+MISMATCH original M=65 K=16384 seed=1234 pattern=random (0,0) serial=59.9745636 batch=59.974556 bits=0x426fe5f4/0x426fe5f2 ulp=2
+MISMATCH original M=65 K=16384 seed=1234 pattern=random (0,1) serial=-65.7329559 batch=-65.7329712 bits=0xc2837746/0xc2837748 ulp=2
+MISMATCH original M=65 K=16384 seed=1234 pattern=random (0,2) serial=40.9363632 batch=40.936367 bits=0x4223bed6/0x4223bed7 ulp=1
+MISMATCH original M=65 K=16384 seed=1234 pattern=random (0,3) serial=-25.6062889 batch=-25.6063004 bits=0xc1ccd9ae/0xc1ccd9b4 ulp=6
+MISMATCH original M=65 K=16384 seed=1234 pattern=random (0,4) serial=-54.8162575 batch=-54.8162537 bits=0xc25b43d9/0xc25b43d8 ulp=1
+MISMATCH original M=65 K=16384 seed=1234 pattern=random (1,0) serial=27.7851143 batch=27.7850914 bits=0x41de47ea/0x41de47de ulp=12
+MISMATCH original M=65 K=16384 seed=1234 pattern=random (1,1) serial=-17.1165352 batch=-17.1165314 bits=0xc188eeaa/0xc188eea8 ulp=2
+MISMATCH original M=65 K=16384 seed=1234 pattern=random (1,2) serial=-21.7462692 batch=-21.7462711 bits=0xc1adf85c/0xc1adf85d ulp=1
+MISMATCH original M=65 K=16384 seed=1234 pattern=random (1,3) serial=39.5901337 batch=39.5901566 bits=0x421e5c4c/0x421e5c52 ulp=6
+MISMATCH original M=65 K=16384 seed=1234 pattern=random (1,4) serial=-37.187336 batch=-37.1873398 bits=0xc214bfd5/0xc214bfd6 ulp=1
+RESULT,original,65,16384,1234,random,290,325,4.67300415039e-05,0.000154561343019,1664,0,0,3.08014952424e-05,4.33980458752e-05
+RESULT,forced4,65,16384,1234,random,0,325,0,0,0,0,0,3.08014952424e-05,3.08014952424e-05
+RESULT,forced2,65,16384,1234,random,0,325,0,0,0,0,0,4.33980458752e-05,4.33980458752e-05
+MISMATCH original M=65 K=16384 seed=1234 pattern=cancellation (0,0) serial=0.00848960876 batch=0.00848388672 bits=0x3c0b1800/0x3c0b0000 ulp=6144
+MISMATCH original M=65 K=16384 seed=1234 pattern=cancellation (0,1) serial=0.00378322601 batch=0.0037689209 bits=0x3b77f000/0x3b770000 ulp=61440
+MISMATCH original M=65 K=16384 seed=1234 pattern=cancellation (0,2) serial=0.00535964966 batch=0.0053730011 bits=0x3bafa000/0x3bb01000 ulp=28672
+MISMATCH original M=65 K=16384 seed=1234 pattern=cancellation (0,3) serial=-0.007604599 batch=-0.00762367249 bits=0xbbf93000/0xbbf9d000 ulp=40960
+MISMATCH original M=65 K=16384 seed=1234 pattern=cancellation (0,4) serial=0.0033197403 batch=0.00330924988 bits=0x3b599000/0x3b58e000 ulp=45056
+MISMATCH original M=65 K=16384 seed=1234 pattern=cancellation (1,0) serial=-0.000211715698 batch=-0.00022315979 bits=0xb95e0000/0xb96a0000 ulp=786432
+MISMATCH original M=65 K=16384 seed=1234 pattern=cancellation (1,1) serial=-0.0124988556 batch=-0.0125031471 bits=0xbc4cc800/0xbc4cda00 ulp=4608
+MISMATCH original M=65 K=16384 seed=1234 pattern=cancellation (1,2) serial=-0.00563907623 batch=-0.00562858582 bits=0xbbb8c800/0xbbb87000 ulp=22528
+MISMATCH original M=65 K=16384 seed=1234 pattern=cancellation (1,3) serial=0.00702762604 batch=0.00702857971 bits=0x3be64800/0x3be65000 ulp=2048
+MISMATCH original M=65 K=16384 seed=1234 pattern=cancellation (1,4) serial=-0.00703048706 batch=-0.00701761246 bits=0xbbe66000/0xbbe5f400 ulp=27648
+RESULT,original,65,16384,1234,cancellation,323,325,5.34057617188e-05,1.59615384615,1850212353,0,0,2.79133648593e-05,4.37115479429e-05
+RESULT,forced4,65,16384,1234,cancellation,0,325,0,0,0,0,0,2.79133648593e-05,2.79133648593e-05
+RESULT,forced2,65,16384,1234,cancellation,0,325,0,0,0,0,0,4.37115479429e-05,4.37115479429e-05
+MISMATCH original M=65 K=16384 seed=8675309 pattern=random (0,0) serial=11.6900606 batch=11.6900673 bits=0x413b0a7d/0x413b0a84 ulp=7
+MISMATCH original M=65 K=16384 seed=8675309 pattern=random (0,1) serial=63.3548584 batch=63.3548508 bits=0x427d6b60/0x427d6b5e ulp=2
+MISMATCH original M=65 K=16384 seed=8675309 pattern=random (0,2) serial=-46.8537903 batch=-46.8538017 bits=0xc23b6a48/0xc23b6a4b ulp=3
+MISMATCH original M=65 K=16384 seed=8675309 pattern=random (0,3) serial=8.68142891 batch=8.68142509 bits=0x410ae722/0x410ae71e ulp=4
+MISMATCH original M=65 K=16384 seed=8675309 pattern=random (0,4) serial=-17.8639069 batch=-17.8639221 bits=0xc18ee948/0xc18ee950 ulp=8
+MISMATCH original M=65 K=16384 seed=8675309 pattern=random (1,0) serial=-17.78512 batch=-17.7851143 bits=0xc18e47ed/0xc18e47ea ulp=3
+MISMATCH original M=65 K=16384 seed=8675309 pattern=random (1,1) serial=62.8353539 batch=62.8353386 bits=0x427b5767/0x427b5763 ulp=4
+MISMATCH original M=65 K=16384 seed=8675309 pattern=random (1,2) serial=36.4916534 batch=36.4916611 bits=0x4211f774/0x4211f776 ulp=2
+MISMATCH original M=65 K=16384 seed=8675309 pattern=random (1,4) serial=-98.3994827 batch=-98.3994904 bits=0xc2c4cc89/0xc2c4cc8a ulp=1
+MISMATCH original M=65 K=16384 seed=8675309 pattern=random (2,0) serial=-8.68661499 batch=-8.68662739 bits=0xc10afc60/0xc10afc6d ulp=13
+RESULT,original,65,16384,8675309,random,287,325,3.81469726562e-05,9.5852004505e-05,1024,0,0,2.83924488542e-05,3.78263750349e-05
+RESULT,forced4,65,16384,8675309,random,0,325,0,0,0,0,0,2.83924488542e-05,2.83924488542e-05
+RESULT,forced2,65,16384,8675309,random,0,325,0,0,0,0,0,3.78263750349e-05,3.78263750349e-05
+MISMATCH original M=65 K=16384 seed=8675309 pattern=cancellation (0,0) serial=-0.0004093647 batch=-0.000390052795 bits=0xb9d6a000/0xb9cc8000 ulp=663552
+MISMATCH original M=65 K=16384 seed=8675309 pattern=cancellation (0,1) serial=-0.00280332565 batch=-0.00280570984 bits=0xbb37b800/0xbb37e000 ulp=10240
+MISMATCH original M=65 K=16384 seed=8675309 pattern=cancellation (0,2) serial=-0.0065677166 batch=-0.00656318665 bits=0xbbd73600/0xbbd71000 ulp=9728
+MISMATCH original M=65 K=16384 seed=8675309 pattern=cancellation (0,3) serial=0.00128221512 batch=0.00129413605 bits=0x3aa81000/0x3aa9a000 ulp=102400
+MISMATCH original M=65 K=16384 seed=8675309 pattern=cancellation (0,4) serial=0.00154829025 batch=0.00153255463 bits=0x3acaf000/0x3ac8e000 ulp=135168
+MISMATCH original M=65 K=16384 seed=8675309 pattern=cancellation (1,0) serial=-0.00856399536 batch=-0.00857830048 bits=0xbc0c5000/0xbc0c8c00 ulp=15360
+MISMATCH original M=65 K=16384 seed=8675309 pattern=cancellation (1,1) serial=-0.00355386734 batch=-0.00354814529 bits=0xbb68e800/0xbb688800 ulp=24576
+MISMATCH original M=65 K=16384 seed=8675309 pattern=cancellation (1,2) serial=-0.00262451172 batch=-0.00262093544 bits=0xbb2c0000/0xbb2bc400 ulp=15360
+MISMATCH original M=65 K=16384 seed=8675309 pattern=cancellation (1,3) serial=0.000757694244 batch=0.000778198242 bits=0x3a46a000/0x3a4c0000 ulp=352256
+MISMATCH original M=65 K=16384 seed=8675309 pattern=cancellation (1,4) serial=0.00389862061 batch=0.00387763977 bits=0x3b7f8000/0x3b7e2000 ulp=90112
+RESULT,original,65,16384,8675309,cancellation,324,325,4.38690185547e-05,0.291139240506,4063232,0,0,3.39926085179e-05,3.38777952116e-05
+RESULT,forced4,65,16384,8675309,cancellation,0,325,0,0,0,0,0,3.39926085179e-05,3.39926085179e-05
+RESULT,forced2,65,16384,8675309,cancellation,0,325,0,0,0,0,0,3.38777952116e-05,3.38777952116e-05

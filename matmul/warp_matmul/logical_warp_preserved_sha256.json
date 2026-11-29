@@ -1,0 +1,14 @@
+{
+  "BATCH_INVARIANCE.md": "e5e1502b29a35199bb893da417753bea18586293a7431ddf41d4352319658bf6",
+  "REDUCTION_ORDER.md": "3a4fcc18d7070ec259ff404ba11a998afab8f055a0c0a71b0e6885d482fff4b3",
+  "batch_invariance_results.csv": "a2bdf66a73dcab968a24afdb932de6d32814d58cb27c21a5496f98a71563fc64",
+  "batch_invariance_results.log": "61f6964158ea51aae7b528485176f7a047d5db17bcec362d5622253512459c4c",
+  "main.cpp": "23b29c719b67919cbf0f5299a7b23b62112b1034c34ad5b1c24d21e139e32c1e",
+  "reduction_order_experiment.cu": "be947f20f95f3dc3bed244f7e5303bdc40febd5bd17683e34de2215b9489b918",
+  "reduction_order_memcheck.log": "e75c37c86d53bd08b6006ff285a29a288ca3e215051fc9ef9c98a6716d1c2f9d",
+  "reduction_order_racecheck.log": "48c83c425eb36352ce6cea8f23db3366225c224588152199cd248058473bd9f5",
+  "reduction_order_results.csv": "cb70f5a2318fe9e73864e517a0756b45149271eacc2ceb7d5f0992a062216fa7",
+  "reduction_order_results.log": "c447f1940866177bf71089da52a4db2eba11c9077d07c86f0e01b158b6cd65bb",
+  "reduction_order_synccheck.log": "e75c37c86d53bd08b6006ff285a29a288ca3e215051fc9ef9c98a6716d1c2f9d",
+  "source.cu": "dbc2b97d8b1e6909b25a4f4b4e60947fca6a73c708e38dd8d3a31bab7f0144c3"
+}
