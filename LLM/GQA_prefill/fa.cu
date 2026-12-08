@@ -1,4 +1,4 @@
-// Single-head scaled dot-product attention with row-major float inputs.
+// Unmasked grouped-query attention with token-major float inputs.
 
 #include <cuda_runtime.h>
 
@@ -21,19 +21,11 @@
     }                                                                  \
   } while (0)
 
-// =========================
-// Assuming:
-// N = 128 tokens
-// D = 64 features per token
-// A single attention head for now
-// Q, K (non-transposed), V already computed --> each is 128 x 64
-
-constexpr int N = 4096;
 constexpr int D = 128;
 constexpr int H_Q = 32;
-constexpr int H_KV = 8;     // cause GQA
-constexpr int H_QKV = H_Q;  // cause MHA
+constexpr int H_KV = 8;
 constexpr int D_Q = D * H_Q;
+constexpr int D_KV = D * H_KV;
 constexpr int G = H_Q / H_KV;
 
 constexpr int WARP_SIZE = 32;
@@ -47,7 +39,8 @@ __global__ void attention(const float* __restrict__ Q,
                           size_t N) {
   const int warp = blockIdx.y;
   const int lane = threadIdx.x;
-  const int head = blockIdx.x;
+  const int head_q = blockIdx.x;
+  const int head_kv = head_q / G;
 
   // Each warp calculates one output row
   // online attention requirements:
@@ -64,8 +57,8 @@ __global__ void attention(const float* __restrict__ Q,
   for (int k = 0; k < N; ++k) {
     s = 0.0f;
     for (int q = 0; q < D; q += threads_per_block) {
-      s += Q[warp * D_Q + head * D + lane + q] *
-           K[k * D * H_QKV + head * D + lane + q];
+      s += Q[warp * D_Q + head_q * D + lane + q] *
+           K[k * D * H_KV + head_kv * D + lane + q];
     }
 
     // reduce accross all 32 lanes
@@ -90,13 +83,13 @@ __global__ void attention(const float* __restrict__ Q,
 
     for (int q = 0; q < D; q += threads_per_block) {
       int d = lane + q;
-      a[d] = alpha * a[d] + p * V[k * D * H_QKV + head * D + lane + q];
+      a[d] = alpha * a[d] + p * V[k * D * H_KV + head_kv * D + lane + q];
     }
   }
 
   for (int q = 0; q < D; q += threads_per_block) {
     int d = lane + q;
-    O[warp * D_Q + head * D + d] = a[d] / l;
+    O[warp * D_Q + head_q * D + d] = a[d] / l;
   }
 }
 
@@ -108,11 +101,11 @@ std::vector<double> attention_reference(const std::vector<float>& Q,
   std::vector<double> output(static_cast<size_t>(N) * D_Q, 0.0);
   std::vector<double> scores(N);
   for (int i = 0; i < N; ++i) {
-    for (int head = 0; head < H_QKV; ++head) {
-      const int head_offset = head * D;
-      const size_t query_offset = static_cast<size_t>(i) * D_Q + head_offset;
+    for (int head_q = 0; head_q < H_Q; ++head_q) {
+      const int head_kv = head_q / G;
+      const size_t query_offset = static_cast<size_t>(i) * D_Q + head_q * D;
       for (int j = 0; j < N; ++j) {
-        const size_t key_offset = static_cast<size_t>(j) * D_Q + head_offset;
+        const size_t key_offset = static_cast<size_t>(j) * D_KV + head_kv * D;
         double dot = 0.0;
         for (int d = 0; d < D; ++d) {
           dot += static_cast<double>(Q[query_offset + d]) * K[key_offset + d];
@@ -127,7 +120,7 @@ std::vector<double> attention_reference(const std::vector<float>& Q,
         total += score;
       }
       for (int j = 0; j < N; ++j) {
-        const size_t value_offset = static_cast<size_t>(j) * D_Q + head_offset;
+        const size_t value_offset = static_cast<size_t>(j) * D_KV + head_kv * D;
         const double weight = scores[j] / total;
         for (int d = 0; d < D; ++d) {
           output[query_offset + d] += weight * V[value_offset + d];
@@ -141,27 +134,28 @@ std::vector<double> attention_reference(const std::vector<float>& Q,
 std::vector<float> run_kernel(const std::vector<float>& Q,
                               const std::vector<float>& K,
                               const std::vector<float>& V, int N) {
-  const size_t bytes = Q.size() * sizeof(float);
+  const size_t q_bytes = Q.size() * sizeof(float);
+  const size_t kv_bytes = K.size() * sizeof(float);
   float *device_q, *device_k, *device_v, *device_o;
-  CUDA_CHECK(cudaMalloc(&device_q, bytes));
-  CUDA_CHECK(cudaMalloc(&device_k, bytes));
-  CUDA_CHECK(cudaMalloc(&device_v, bytes));
-  CUDA_CHECK(cudaMalloc(&device_o, bytes));
-  CUDA_CHECK(cudaMemcpy(device_q, Q.data(), bytes, cudaMemcpyHostToDevice));
-  CUDA_CHECK(cudaMemcpy(device_k, K.data(), bytes, cudaMemcpyHostToDevice));
-  CUDA_CHECK(cudaMemcpy(device_v, V.data(), bytes, cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMalloc(&device_q, q_bytes));
+  CUDA_CHECK(cudaMalloc(&device_k, kv_bytes));
+  CUDA_CHECK(cudaMalloc(&device_v, kv_bytes));
+  CUDA_CHECK(cudaMalloc(&device_o, q_bytes));
+  CUDA_CHECK(cudaMemcpy(device_q, Q.data(), q_bytes, cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(device_k, K.data(), kv_bytes, cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(device_v, V.data(), kv_bytes, cudaMemcpyHostToDevice));
   // Initialize output to NaNs so missing writes fail the comparison.
-  CUDA_CHECK(cudaMemset(device_o, 0xff, bytes));
+  CUDA_CHECK(cudaMemset(device_o, 0xff, q_bytes));
 
   const dim3 block(threads_per_block);
-  const dim3 grid(H_QKV, static_cast<unsigned int>(N));
+  const dim3 grid(H_Q, static_cast<unsigned int>(N));
 
   attention<D><<<grid, block>>>(device_q, device_k, device_v, device_o, N);
   CUDA_CHECK(cudaGetLastError());
   CUDA_CHECK(cudaDeviceSynchronize());
   std::vector<float> output(Q.size());
   CUDA_CHECK(
-      cudaMemcpy(output.data(), device_o, bytes, cudaMemcpyDeviceToHost));
+      cudaMemcpy(output.data(), device_o, q_bytes, cudaMemcpyDeviceToHost));
   CUDA_CHECK(cudaFree(device_o));
   CUDA_CHECK(cudaFree(device_v));
   CUDA_CHECK(cudaFree(device_k));
@@ -212,48 +206,60 @@ int main(int argc, char** argv) {
   std::uniform_real_distribution<float> uniform(-1.0f, 1.0f);
   bool passed = true;
   for (const int N : {1, 3, 17, 128}) {
-    const size_t elements = static_cast<size_t>(N) * D_Q;
-    std::vector<float> Q(elements), K(elements), V(elements);
-    for (size_t i = 0; i < elements; ++i) {
-      Q[i] = uniform(rng);
+    const size_t q_elements = static_cast<size_t>(N) * D_Q;
+    const size_t kv_elements = static_cast<size_t>(N) * D_KV;
+    std::vector<float> Q(q_elements), K(kv_elements), V(kv_elements);
+    for (float& q : Q) {
+      q = uniform(rng);
+    }
+    for (size_t i = 0; i < kv_elements; ++i) {
       K[i] = uniform(rng);
       V[i] = uniform(rng);
     }
 
     const char* name = "random inputs";
-    std::vector<double> expected;
+    std::vector<double> expected_kv;
     if (N == 1) {
       name = "single token";
-      expected.assign(V.begin(), V.end());
+      // Give each KV head a distinct first feature to check the grouping.
+      for (int head = 0; head < H_KV; ++head) {
+        V[head * D] = static_cast<float>(head);
+      }
+      expected_kv.assign(V.begin(), V.end());
     } else if (N == 3) {
       name = "uniform scores";
       std::fill(Q.begin(), Q.end(), 0.0f);
-      expected.resize(elements);
-      for (int d = 0; d < D_Q; ++d) {
-        const double mean =
-            (static_cast<double>(V[d]) + V[D_Q + d] + V[2 * D_Q + d]) / 3.0;
-        for (int i = 0; i < N; ++i) {
-          expected[static_cast<size_t>(i) * D_Q + d] = mean;
-        }
+      expected_kv.resize(D_KV);
+      for (int d = 0; d < D_KV; ++d) {
+        expected_kv[d] =
+            (static_cast<double>(V[d]) + V[D_KV + d] + V[2 * D_KV + d]) / 3.0;
       }
     } else if (N == 17) {
       name = "large scores";
       std::fill(Q.begin(), Q.end(), 16.0f);
-      const auto last_key = K.end() - D_Q;
+      const auto last_key = K.end() - D_KV;
       std::fill(K.begin(), last_key, -16.0f);
       std::fill(last_key, K.end(), 16.0f);
       // The last token's score dominates the softmax for every head.
-      expected.reserve(elements);
-      for (int i = 0; i < N; ++i) {
-        expected.insert(expected.end(), V.end() - D_Q, V.end());
-      }
+      expected_kv.assign(V.end() - D_KV, V.end());
     }
 
-    if (cpu_only && expected.empty()) {
+    if (cpu_only && expected_kv.empty()) {
       continue;
     }
     const auto reference = attention_reference(Q, K, V, N);
-    if (!expected.empty()) {
+    if (!expected_kv.empty()) {
+      // Each KV result appears in four consecutive query heads of every token.
+      std::vector<double> expected;
+      expected.reserve(q_elements);
+      for (int token = 0; token < N; ++token) {
+        for (int head = 0; head < H_KV; ++head) {
+          const auto values = expected_kv.begin() + head * D;
+          for (int group_index = 0; group_index < G; ++group_index) {
+            expected.insert(expected.end(), values, values + D);
+          }
+        }
+      }
       std::printf("CPU reference: ");
       passed &= check_output(name, N, reference, expected, 1e-12, 0.0);
     }

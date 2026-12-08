@@ -10,7 +10,7 @@ if(NOT DEFINED CMAKE_CUDA_COMPILER AND EXISTS /usr/local/cuda/bin/nvcc)
     set(CMAKE_CUDA_COMPILER /usr/local/cuda/bin/nvcc)
 endif()
 
-project(gqa_decode LANGUAGES CXX CUDA)
+project(gqa_prefill LANGUAGES CXX CUDA)
 
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
@@ -20,6 +20,6 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CUDA_STANDARD 17)
 set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 
-add_executable(gqa_decode main.cu)
-target_compile_options(gqa_decode PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-lineinfo>)
+add_executable(gqa_prefill fa.cu)
+target_compile_options(gqa_prefill PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-lineinfo>)
 
