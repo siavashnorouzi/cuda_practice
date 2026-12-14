@@ -72,7 +72,7 @@ void callMatMul() {
 	c_host = (float*) malloc(threads_per_block * sizeof(float));	
 	CUDA_CHECK(cudaMalloc(&c_d, sizeof(float) * threads_per_block));	
 
-	MatMul<<<blocks_per_grid, threads_per_block, shared_mem_bytes>>>(a_d, b_d, c_d, array_size);
+	MatMulKernel<<<blocks_per_grid, threads_per_block, shared_mem_bytes>>>(a_d, b_d, c_d, array_size);
 
 	CUDA_CHECK(cudaGetLastError());
   CUDA_CHECK(cudaDeviceSynchronize());

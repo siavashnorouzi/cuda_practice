@@ -60,43 +60,30 @@ __global__ void MatMulKernel_shmem(const float* __restrict__ A,
 	// A: M x N
 	// B: N x P
 	// C: M x P 
-	int col = blockDim.x * blockIdx.x + threadIdx.x;
-	int row = blockDim.y * blockIdx.y + threadIdx.y;
+	const int row = blockDim.y * blockIdx.y + threadIdx.y;
+  const int col = blockDim.x * blockIdx.x + threadIdx.x;
+  const int tx = threadIdx.x;
+  const int ty = threadIdx.y;
 
-	if (col >= P || row >= M) return;
-	
-	__shared__ float As[BLOCK_SIZE][BLOCK_SIZE + 1];
-	__shared__ float Bs[BLOCK_SIZE][BLOCK_SIZE + 1];
-	
-	float acc = 0.0;
+  __shared__ float As[BLOCK_SIZE][BLOCK_SIZE + 1];
+  __shared__ float Bs[BLOCK_SIZE][BLOCK_SIZE + 1];
+  float sum = 0.0f;
 
-	for (int i = 0; i < N; i += BLOCK_SIZE) {
-    int txx = threadIdx.x + i;
-    int tyy = threadIdx.y + i;
-
-    if (txx < N) {
-      As[threadIdx.y][threadIdx.x] = A[row * N + txx];
-    } else {
-      As[threadIdx.y][threadIdx.x] = 0.0;
-    }
-
-    if (tyy < N) {
-      Bs[threadIdx.y][threadIdx.x] = B[tyy * P + col];
-    } else {
-      Bs[threadIdx.y][threadIdx.x] = 0.0f;
-    }
+  for (int k = 0; k < N; k += BLOCK_SIZE)
+  {
+    As[ty][tx] = A[row * N + k + tx];
+    Bs[ty][tx] = B[(k + ty) * P + col];
 
     __syncthreads();
 
-    #pragma unroll
-    for (int k = 0; k < BLOCK_SIZE; ++k) {
-      acc += As[threadIdx.y][k] * Bs[k][threadIdx.x];
+    for (int i = 0; i < BLOCK_SIZE; ++i)
+    {
+      sum += As[ty][i] * Bs[i][tx];
     }
-
     __syncthreads();
-	}
+  }
 
-  C[row * P + col] = acc;
+  C[row * P + col] = sum;
 }
 
 /// Boilerplate function to launch the kernel
