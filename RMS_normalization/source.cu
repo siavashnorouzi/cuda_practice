@@ -1,209 +1,223 @@
-#include "source.cuh"
 #include <cassert>
 #include <iostream>
 #include <vector>
 
-#define BS 1024
+#include "source.cuh"
 
-#define CUDA_CHECK(x) do { \
-  cudaError_t err = (x); \
-  if (err != cudaSuccess) { \
-    fprintf(stderr, "CUDA error %s:%d: %s\n", __FILE__, __LINE__, cudaGetErrorString(err)); \
-    std::exit(1); \
-  } \
-} while(0)
+__global__ void rmsnorm_thread_per_row(const float* __restrict__ X,
+                                       const float* __restrict__ gamma,
+                                       float* __restrict__ Y, int M, int K,
+                                       float eps) {
+  // X: M x K
+  // gamma: 1 x K
+  // Not a GEMM or GEMV
 
-__inline__ __device__
-float warpReduceSum(float val) {
-	for (int offset = 16; offset > 0; offset >>= 1) {
-		val += __shfl_down_sync(0xffffffff, val, offset);
-	}
+  const int row = blockDim.y * blockIdx.y + threadIdx.y;
+  if (row >= M) return;
 
-	//printf("Returning val for threadIdx.x = %d, \t blockIdx.x = %d \t, val = %f\n", threadIdx.x, blockIdx.x, val);
-	return val;
-}
-
-// Only good when N = BS
-__global__ void rmsNorm1D(
-    const float* __restrict__ input,
-    float* __restrict__ output,
-    const float* __restrict__ gamma,  // optional scale (can be nullptr)
-    int N,
-    float epsilon
-) {
-  int idx = blockDim.x * blockIdx.x + threadIdx.x;
-
-  float init_val = 0.0f;
-
-  if (idx < N) {
-    init_val = input[idx];
-  }
-  float sq_val = init_val * init_val;
-  sq_val = warpReduceSum(sq_val);
-
-  __shared__ float shmem[BS];
-
-  if ((threadIdx.x & 31) == 0) {
-    shmem[threadIdx.x >> 5] = sq_val;
+  float squared_sum = 0.0f;
+  for (int k = 0; k < K; ++k) {
+    float x = X[row * K + k];
+    squared_sum += x * x;
   }
 
-  __syncthreads();
+  float denom = rsqrtf(squared_sum / K + eps);
 
-  if (threadIdx.x < (blockDim.x >> 5)) {
-    sq_val = shmem[threadIdx.x];
-    sq_val = warpReduceSum(sq_val);
-  }
-
-  __shared__ float global_rms;
-
-  if (threadIdx.x == 0) {
-    global_rms = sqrtf(sq_val / static_cast<float>(N) + epsilon);
-  }
-
-  __syncthreads();
-
-  if (global_rms != 0.0f && (idx < N)) {
-    output[idx] = init_val / global_rms;
+  for (int k = 0; k < K; ++k) {
+    Y[row * K + k] = (X[row * K + k]) * gamma[k] * denom;
   }
 }
 
-// For when N > BS
-__global__ void rmsNorm1D_2(
-    const float* __restrict__ input,
-    float* __restrict__ output,
-    const float* __restrict__ gamma,  // optional scale (can be nullptr)
-    int N,
-    float epsilon
-) {
-  int idx = blockDim.x * blockIdx.x + threadIdx.x;
+constexpr int WARP_SIZE = 32;
 
-  float init_value = 0.0f;
+__device__ __forceinline__ float warp_reduce_sum(float v) {
+#pragma unroll
+  for (int offset = WARP_SIZE / 2; offset > 0; offset >>= 1)
+    v += __shfl_down_sync(0xffffffffu, v, offset);
+  return v;
+}
 
-  if (idx < N) {
-    init_value = input[idx];
+__device__ __forceinline__ float warp_broadcast(float v, int src_lane = 0) {
+  return __shfl_sync(0xffffffffu, v, src_lane);
+}
+
+constexpr int threads_per_warp = 32;
+constexpr int warps_per_block = 1;
+
+__global__ void rmsnorm_warp_per_row(const float* __restrict__ X,
+                                     const float* __restrict__ gamma,
+                                     float* __restrict__ Y, int M, int K,
+                                     float eps) {
+  const int row = blockDim.y * blockIdx.y + threadIdx.y;
+  const int lane = threadIdx.x;
+
+  if (row >= M) return;
+
+  float squared_sum = 0.0f;
+  
+  for (int k = 0; k < K; k += warps_per_block * threads_per_warp) {
+    float x = X[row * K + k + lane];
+    squared_sum += x * x;
   }
 
-  float sq_val = 0.0f;
+  squared_sum = warp_reduce_sum(squared_sum);
 
-  for (int i = threadIdx.x; i < N; i += blockDim.x) {
-    float in = input[i];
-    sq_val += in * in;
+  squared_sum = warp_broadcast(squared_sum);
+
+  float denom = rsqrtf(squared_sum / K + eps);
+
+  for (int k = 0; k < K; k += warps_per_block * threads_per_warp) {
+    Y[row * K + k + lane] = (X[row * K + k + lane]) * gamma[k + lane] * denom;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Harness
+// ---------------------------------------------------------------------------
+
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <random>
+
+#define CUDA_CHECK(call)                                          \
+  do {                                                            \
+    cudaError_t err_ = (call);                                    \
+    if (err_ != cudaSuccess) {                                    \
+      std::fprintf(stderr, "CUDA error %s at %s:%d\n",            \
+                   cudaGetErrorString(err_), __FILE__, __LINE__); \
+      std::exit(EXIT_FAILURE);                                    \
+    }                                                             \
+  } while (0)
+
+// Reference RMSNorm: Y[r, k] = X[r, k] / sqrt(mean_k(X[r, :]^2) + eps) *
+// gamma[k]
+static void rmsnorm_cpu(const std::vector<float>& X,
+                        const std::vector<float>& gamma, std::vector<float>& Y,
+                        int M, int K, float eps) {
+  for (int r = 0; r < M; ++r) {
+    double sq = 0.0;
+    for (int k = 0; k < K; ++k) {
+      double x = X[r * K + k];
+      sq += x * x;
+    }
+    double inv_rms = 1.0 / std::sqrt(sq / K + eps);
+    for (int k = 0; k < K; ++k) {
+      Y[r * K + k] = static_cast<float>(X[r * K + k] * inv_rms * gamma[k]);
+    }
+  }
+}
+
+// Runs `launch` (warmup + timed iterations), copies Y back and compares it to
+// the CPU reference.
+template <typename Launch>
+static void run_and_check(const char* name, Launch launch, float* d_Y,
+                          const std::vector<float>& h_ref, int M, int K) {
+  std::vector<float> h_Y(h_ref.size());
+
+  // Poison output so unwritten elements show up as mismatches.
+  CUDA_CHECK(cudaMemset(d_Y, 0xFF, h_Y.size() * sizeof(float)));
+
+  // Warmup (its output is the one checked)
+  launch();
+  CUDA_CHECK(cudaGetLastError());
+  CUDA_CHECK(cudaDeviceSynchronize());
+  CUDA_CHECK(cudaMemcpy(h_Y.data(), d_Y, h_Y.size() * sizeof(float),
+                        cudaMemcpyDeviceToHost));
+
+  // Timed runs
+  cudaEvent_t start, stop;
+  CUDA_CHECK(cudaEventCreate(&start));
+  CUDA_CHECK(cudaEventCreate(&stop));
+  const int iters = 20;
+  CUDA_CHECK(cudaEventRecord(start));
+  for (int i = 0; i < iters; ++i) launch();
+  CUDA_CHECK(cudaEventRecord(stop));
+  CUDA_CHECK(cudaEventSynchronize(stop));
+  CUDA_CHECK(cudaGetLastError());
+  float ms = 0.0f;
+  CUDA_CHECK(cudaEventElapsedTime(&ms, start, stop));
+  ms /= iters;
+
+  std::printf("=== %s ===\n", name);
+  const float atol = 1e-4f, rtol = 1e-4f;
+  size_t mismatches = 0;
+  double max_abs_err = 0.0;
+  for (size_t i = 0; i < h_Y.size(); ++i) {
+    double err = std::fabs(static_cast<double>(h_Y[i]) - h_ref[i]);
+    if (!(err <= max_abs_err)) max_abs_err = err;  // also catches NaN
+    if (!(err <= atol + rtol * std::fabs(h_ref[i]))) {
+      if (mismatches < 10) {
+        std::printf("Mismatch at [%zu, %zu]: gpu=%f ref=%f\n", i / K, i % K,
+                    h_Y[i], h_ref[i]);
+      }
+      ++mismatches;
+    }
   }
 
-  sq_val = warpReduceSum(sq_val);
+  // Bytes moved: read X once + write Y once (gamma negligible / cached).
+  double bytes = 2.0 * static_cast<double>(M) * K * sizeof(float);
+  std::printf("M=%d K=%d  time=%.4f ms  BW=%.2f GB/s\n", M, K, ms,
+              bytes / (ms * 1e-3) / 1e9);
+  std::printf("max_abs_err=%g  mismatches=%zu / %zu  -> %s\n\n", max_abs_err,
+              mismatches, h_Y.size(), mismatches == 0 ? "PASS" : "FAIL");
 
-  __shared__ float shmem[BS];
-
-  if ((threadIdx.x & 31) == 0) {
-    shmem[threadIdx.x >> 5] = sq_val;
-  }
-
-  __syncthreads();
-
-  if (threadIdx.x < (blockDim.x >> 5)) {
-    sq_val = shmem[threadIdx.x];
-    sq_val = warpReduceSum(sq_val);
-  }
-
-  __shared__ float global_rms;
-
-  if (threadIdx.x == 0) {
-    global_rms = sqrtf(sq_val / static_cast<float>(N) + epsilon);
-  }
-
-  __syncthreads();
-
-  for (int i = threadIdx.x; i < N; i += blockDim.x) {
-    output[i] = init_value / global_rms;
-  }
-
+  CUDA_CHECK(cudaEventDestroy(start));
+  CUDA_CHECK(cudaEventDestroy(stop));
 }
 
 void callKernel() {
-  // -----------------------------
-  // Problem configuration
-  // -----------------------------
-  const int N = BS;
-  const float epsilon = 1e-5f;
+  const int M = 1024;
+  const int K = 4096;
+  const float eps = 1e-6f;
 
-  // -----------------------------
-  // Host allocations
-  // -----------------------------
-  std::vector<float> h_input(N);
-  std::vector<float> h_output(N);
-  std::vector<float> h_gamma(N);
+  std::mt19937 rng(42);
+  std::uniform_real_distribution<float> dist_x(-2.0f, 2.0f);
+  std::uniform_real_distribution<float> dist_g(0.5f, 1.5f);
 
-  // Initialize host data
-  for (int i = 0; i < N; ++i) {
-      h_input[i] = static_cast<float>(i % 13 - 6);  // arbitrary values
-      h_gamma[i] = 1.0f;                            // identity scale
+  std::vector<float> h_X(static_cast<size_t>(M) * K);
+  std::vector<float> h_gamma(K);
+  std::vector<float> h_ref(static_cast<size_t>(M) * K);
+  for (auto& v : h_X) v = dist_x(rng);
+  for (auto& v : h_gamma) v = dist_g(rng);
+
+  rmsnorm_cpu(h_X, h_gamma, h_ref, M, K, eps);
+
+  float *d_X, *d_gamma, *d_Y;
+  CUDA_CHECK(cudaMalloc(&d_X, h_X.size() * sizeof(float)));
+  CUDA_CHECK(cudaMalloc(&d_gamma, h_gamma.size() * sizeof(float)));
+  CUDA_CHECK(cudaMalloc(&d_Y, h_X.size() * sizeof(float)));
+  CUDA_CHECK(cudaMemcpy(d_X, h_X.data(), h_X.size() * sizeof(float),
+                        cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(d_gamma, h_gamma.data(), h_gamma.size() * sizeof(float),
+                        cudaMemcpyHostToDevice));
+
+  // Kernel 1: one thread per row
+  {
+    dim3 block(1, 32);
+    dim3 grid(1, (M + block.y - 1) / block.y);
+    run_and_check(
+        "rmsnorm_thread_per_row",
+        [&] {
+          rmsnorm_thread_per_row<<<grid, block>>>(d_X, d_gamma, d_Y, M, K,
+                                                  eps);
+        },
+        d_Y, h_ref, M, K);
   }
 
-  // -----------------------------
-  // Device allocations
-  // -----------------------------
-  float* d_input  = nullptr;
-  float* d_output = nullptr;
-  float* d_gamma  = nullptr;
-
-  cudaMalloc(&d_input,  N * sizeof(float));
-  cudaMalloc(&d_output, N * sizeof(float));
-  cudaMalloc(&d_gamma,  N * sizeof(float));
-
-  // -----------------------------
-  // Copy host → device
-  // -----------------------------
-  cudaMemcpy(d_input, h_input.data(), N * sizeof(float), cudaMemcpyHostToDevice);
-  cudaMemcpy(d_gamma, h_gamma.data(), N * sizeof(float), cudaMemcpyHostToDevice);
-
-  // -----------------------------
-  // Kernel launch
-  // -----------------------------
-  const int threadsPerBlock = BS;
-  const int blocks = (N + threadsPerBlock - 1) / threadsPerBlock;
-
-  // rmsNorm1D<<<blocks, threadsPerBlock>>>(
-  //     d_input,
-  //     d_output,
-  //     d_gamma,
-  //     N,
-  //     epsilon
-  // );
-
-  rmsNorm1D_2<<<blocks, threadsPerBlock>>>(
-      d_input,
-      d_output,
-      d_gamma,
-      N,
-      epsilon
-  );
-
-  // -----------------------------
-  // Error handling & sync
-  // -----------------------------
-  cudaError_t err = cudaGetLastError();
-  assert(err == cudaSuccess);
-
-  cudaDeviceSynchronize();
-
-  // -----------------------------
-  // Copy device → host
-  // -----------------------------
-  cudaMemcpy(h_output.data(), d_output, N * sizeof(float), cudaMemcpyDeviceToHost);
-
-  // -----------------------------
-  // (Optional) sanity print
-  // -----------------------------
-  std::cout << "Output[0..4]: ";
-  for (int i = 0; i < 5; ++i) {
-      std::cout << h_output[i] << " ";
+  // Kernel 2: one warp per row
+  {
+    dim3 block(32);
+    dim3 grid(1, M);
+    run_and_check(
+        "rmsnorm_warp_per_row",
+        [&] {
+          rmsnorm_warp_per_row<<<grid, block>>>(d_X, d_gamma, d_Y, M, K, eps);
+        },
+        d_Y, h_ref, M, K);
   }
-  std::cout << std::endl;
 
-  // -----------------------------
-  // Cleanup
-  // -----------------------------
-  cudaFree(d_input);
-  cudaFree(d_output);
-  cudaFree(d_gamma);
+  CUDA_CHECK(cudaFree(d_X));
+  CUDA_CHECK(cudaFree(d_gamma));
+  CUDA_CHECK(cudaFree(d_Y));
 }
