@@ -1,23 +1,22 @@
-#include "source.cuh"
 #include <cmath>
 #include <iostream>
 #include <random>
 #include <vector>
 
+#include "source.cuh"
 
 #define BLOCK_SIZE 16
 
-#define CUDA_CHECK(call) \
-	do { \
-		cudaError_t err = call; \
-		if (err != cudaSuccess) { \
-			std::cerr << "Error!\n"; \
-			exit(1); \
-		} \
-	} while(0)
+#define CUDA_CHECK(call)       \
+  do {                         \
+    cudaError_t err = call;    \
+    if (err != cudaSuccess) {  \
+      std::cerr << "Error!\n"; \
+      exit(1);                 \
+    }                          \
+  } while (0)
 
-void matmul_cpu(const float* A, const float* B, float* C,
-                int M, int K, int N) {
+void matmul_cpu(const float* A, const float* B, float* C, int M, int K, int N) {
   for (int i = 0; i < M; ++i) {
     for (int j = 0; j < N; ++j) {
       float acc = 0.0f;
@@ -27,53 +26,49 @@ void matmul_cpu(const float* A, const float* B, float* C,
       C[i * N + j] = acc;
     }
   }
-}	
+}
 
 __global__ void MatMulKernel(const float* __restrict__ A,
-														 const float* __restrict__ B,
-														 float* __restrict__ C,
-														 int M, int N, int P) {
+                             const float* __restrict__ B, float* __restrict__ C,
+                             int M, int N, int P) {
   // A: M x N
-	// B: N x P
-	// C: M x P 
-	int col = blockDim.x * blockIdx.x + threadIdx.x;
-	int row = blockDim.y * blockIdx.y + threadIdx.y;
+  // B: N x P
+  // C: M x P
+  int col = blockDim.x * blockIdx.x + threadIdx.x;
+  int row = blockDim.y * blockIdx.y + threadIdx.y;
 
-	if (col >= P || row >= M) return;
+  if (col >= P || row >= M) return;
 
-	// A[row * N + i]
-	// B[i * P + col]
-	// C[row * P + col]
+  // A[row * N + i]
+  // B[i * P + col]
+  // C[row * P + col]
 
-	float res = 0.0;
-	for (int i = 0; i < N; ++i) {
-		res += A[row * N + i] * B[i * P + col]; 
-	}
-	C[row * P + col] = res;
-
+  float res = 0.0;
+  for (int i = 0; i < N; ++i) {
+    res += A[row * N + i] * B[i * P + col];
+  }
+  C[row * P + col] = res;
 }
 
 __global__ void MatMulKernel_shmem(const float* __restrict__ A,
-														 const float* __restrict__ B,
-														 float* __restrict__ C,
-														 int M, int N, int P) {
-	// A: M x N
-	// B: N x P
-	// C: M x P 
-	const int row = blockDim.y * blockIdx.y + threadIdx.y;
+                                   const float* __restrict__ B,
+                                   float* __restrict__ C, int M, int N, int P) {
+  // A: M x N
+  // B: N x P
+  // C: M x P
+  const int row = blockDim.y * blockIdx.y + threadIdx.y;
   const int col = blockDim.x * blockIdx.x + threadIdx.x;
   const int tx = threadIdx.x;
   const int ty = threadIdx.y;
 
   __shared__ float As[BLOCK_SIZE][BLOCK_SIZE + 1];
-  __shared__ float Bs[BLOCK_SIZE][BLOCK_SIZE + 1];
+  __shared__ float Bs[BLOCK_SIZE][BLOCK_SIZE + 1];  
   float sum = 0.0f;
 
-  for (int k = 0; k < N; k += BLOCK_SIZE)
+  for (int n = 0; n < N; n += BLOCK_SIZE)
   {
-    As[ty][tx] = A[row * N + k + tx];
-    Bs[ty][tx] = B[(k + ty) * P + col];
-
+    As[ty][tx] = A[row * N + n + tx];
+    Bs[ty][tx] = B[(n + ty) * P + col];
     __syncthreads();
 
     for (int i = 0; i < BLOCK_SIZE; ++i)
@@ -87,27 +82,25 @@ __global__ void MatMulKernel_shmem(const float* __restrict__ A,
 }
 
 /// Boilerplate function to launch the kernel
-void matmul_gpu(const float* d_A, const float* d_B, float* d_C,
-                int M, int K, int N) {
+void matmul_gpu(const float* d_A, const float* d_B, float* d_C, int M, int K,
+                int N) {
   // 16x16 is a common block size for matmul boilerplate
   dim3 block(16, 16);
-  dim3 grid((N + block.x - 1) / block.x,
-            (M + block.y - 1) / block.y);
+  dim3 grid((N + block.x - 1) / block.x, (M + block.y - 1) / block.y);
 
-  //MatMulKernel<<<grid, block>>>(d_A, d_B, d_C, M, K, N);
-	MatMulKernel_shmem<<<grid, block>>>(d_A, d_B, d_C, M, K, N);
+  // MatMulKernel<<<grid, block>>>(d_A, d_B, d_C, M, K, N);
+  MatMulKernel_shmem<<<grid, block>>>(d_A, d_B, d_C, M, K, N);
   CUDA_CHECK(cudaGetLastError());
 }
 
 void callMatMul() {
-	// Problem sizes: C(MxN) = A(MxK) * B(KxN)
+  // Problem sizes: C(MxN) = A(MxK) * B(KxN)
   int M = 256;
   int K = 128;
   int N = 512;
 
-  std::cout << "Matrix multiply: (" << M << "x" << K
-            << ") * (" << K << "x" << N << ") = ("
-            << M << "x" << N << ")\n";
+  std::cout << "Matrix multiply: (" << M << "x" << K << ") * (" << K << "x" << N
+            << ") = (" << M << "x" << N << ")\n";
 
   size_t sizeA = static_cast<size_t>(M) * K;
   size_t sizeB = static_cast<size_t>(K) * N;
@@ -140,14 +133,17 @@ void callMatMul() {
   CUDA_CHECK(cudaMalloc(&d_C, sizeC * sizeof(float)));
 
   // Copy A and B to device
-  CUDA_CHECK(cudaMemcpy(d_A, h_A.data(), sizeA * sizeof(float), cudaMemcpyHostToDevice));
-  CUDA_CHECK(cudaMemcpy(d_B, h_B.data(), sizeB * sizeof(float), cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(d_A, h_A.data(), sizeA * sizeof(float),
+                        cudaMemcpyHostToDevice));
+  CUDA_CHECK(cudaMemcpy(d_B, h_B.data(), sizeB * sizeof(float),
+                        cudaMemcpyHostToDevice));
 
   // Run GPU matmul
   matmul_gpu(d_A, d_B, d_C, M, K, N);
 
   // Copy result back to host
-  CUDA_CHECK(cudaMemcpy(h_C_gpu.data(), d_C, sizeC * sizeof(float), cudaMemcpyDeviceToHost));
+  CUDA_CHECK(cudaMemcpy(h_C_gpu.data(), d_C, sizeC * sizeof(float),
+                        cudaMemcpyDeviceToHost));
 
   // Run CPU reference
   matmul_cpu(h_A.data(), h_B.data(), h_C_cpu.data(), M, K, N);

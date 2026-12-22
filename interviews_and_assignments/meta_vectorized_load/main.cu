@@ -29,15 +29,14 @@ __global__ void vector_add_float2(const float* __restrict__ A,
                                   const float* __restrict__ B,
                                   float* __restrict__ C, int n) {
   const size_t i = blockDim.x * blockIdx.x + threadIdx.x;
-
   if (i >= n / 2) return;
 
-  const float2* A2 = reinterpret_cast<const float2*>(A);
-  const float2* B2 = reinterpret_cast<const float2*>(B);
-  float2* C2 = reinterpret_cast<float2*>(C);
+  const float2* A_2 = reinterpret_cast<const float2*>(A);
+  const float2* B_2 = reinterpret_cast<const float2*>(B);
+  float2* C_2 = reinterpret_cast<float2*>(C);
 
-  C2[i].x = A2[i].x + B2[i].x;
-  C2[i].y = A2[i].y + B2[i].y;
+  C_2[i].x = A_2[i].x + B_2[i].x;
+  C_2[i].y = A_2[i].y + B_2[i].y;
 }
 
 __global__ void vector_add_float3(const float* __restrict__ A,
