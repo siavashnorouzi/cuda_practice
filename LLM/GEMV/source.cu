@@ -106,7 +106,9 @@ __global__ void gemv_warps(const float* __restrict__ A,
   // A: M x K
   // x: K x 1
   // y: M x 1
-  const int row = blockIdx.y;
+  const int row = blockIdx.x;  // Choosing x over y because CUDA limits the
+                               // grid's Y dimension to 65,535, whereas the X
+                               // dimension supports up to 2^31 - 1 blocks.
   const int lane = threadIdx.x;
   const int base_row = row * K;
 
@@ -137,7 +139,8 @@ __global__ void gemv_warps_per_block_per_row(const float* __restrict__ A,
   const int lane = threadIdx.x % 32;
   const int base_row = row * K;
   const int base_col = (threadIdx.x / 32) * 32;
-  const int warps_per_block = 1;// blockDim.x / threads_per_warp;  // 128 / 32 = 4
+  const int warps_per_block =
+      1;  // blockDim.x / threads_per_warp;  // 128 / 32 = 4
   const int warp = threadIdx.x / 32;
 
   if (row >= M) return;
@@ -179,7 +182,9 @@ static void get_launch_config_warps(int M, int K, dim3& grid, dim3& block) {
   (void)M;
   (void)K;
   block = dim3(threads_per_warp);
-  grid = dim3(1, M);
+  grid = dim3(M);  // Going x major over y because CUDA limits the
+                   // grid's Y dimension to 65,535, whereas the X
+                   // dimension supports up to 2^31 - 1 blocks.
 }
 
 static void get_launch_config_warps_per_block_per_row(int M, int K, dim3& grid,
